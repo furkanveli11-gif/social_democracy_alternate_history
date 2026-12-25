@@ -1,0 +1,56 @@
+title: 1996 koalisyon pazarlığı
+subtitle: 550 sandalye, tek başına çoğunluk yok.
+new-page: true
+tags: event
+view-if: secim_oldu = 1 and yeni_hukumet = 0
+on-arrival: year = 1996; month = 3 if anayol_denendi = 0
+
+= 1996 pazarlığı
+
+DYP'nin [+ dyp_sandalye +], RP'nin [+ rp_sandalye +], ANAP'ın [+ anap_sandalye +] sandalyesi var.
+
+- @anayol: ANAP ile ortaklık, DSP çekimser (Anayol)
+- @refahyol: RP ile ortaklık (Refahyol)
+
+@anayol
+view-if: anayol_denendi = 0
+on-arrival: {!
+Q.anayol_denendi = 1;
+// 10 firar oyun dengesi varsayımıdır; DSP çekimser kalır
+Q.kabul = Q.dyp_sandalye + Q.anap_sandalye - 10;
+Q.cekimser = Q.dsp_sandalye;
+Q.ret = 550 - Q.dyp_sandalye - Q.anap_sandalye - Q.dsp_sandalye;
+Q.gecti = (Q.kabul * 2 > Q.kabul + Q.ret + Q.cekimser) ? 1 : 0;
+if (Q.gecti) { Q.hukumet = "ANAP-DYP"; Q.yeni_hukumet = 1; }
+!}
+
+= Güvenoylaması
+
+Kabul: [+ kabul +] | Ret: [+ ret +] | Çekimser: [+ cekimser +]
+
+[? if gecti = 1 : Hükümet güvenoyu aldı. ?][? if gecti = 0 : Kabul oyları katılanların yarısını geçmedi. Anayasa Mahkemesi güvenoyunu iptal etti. ?]
+
+- @root.main: Devam et
+
+@refahyol
+on-arrival: {!
+Q.month = 6;
+Q.kabul = Q.dyp_sandalye + Q.rp_sandalye - 15;
+Q.ret = 550 - Q.dyp_sandalye - Q.rp_sandalye;
+Q.gecti = (Q.kabul > Q.ret) ? 1 : 0;
+if (Q.gecti) {
+    Q.hukumet = "RP-DYP";
+    Q.yeni_hukumet = 1;
+    Q.ordu_iliskisi -= 30;
+    Q.muhafazakar_dyp += 6;
+    Q.kentli_dyp -= 8;
+}
+!}
+
+= Güvenoylaması
+
+Kabul: [+ kabul +] | Ret: [+ ret +]
+
+[? if gecti = 1 : Erbakan başbakan oldu. Ordu ile ilişkiler sert biçimde geriliyor. ?][? if gecti = 0 : Hükümet güvenoyu alamadı. ?]
+
+- @root.main: Devam et
