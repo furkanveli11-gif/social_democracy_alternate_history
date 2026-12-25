@@ -1,0 +1,43 @@
+title: Koalisyon pazarlığı
+subtitle: 450 sandalyede güvenoyu için 226 gerekiyor.
+new-page: true
+tags: event
+view-if: year = 1991 and koalisyon_kuruldu = 0
+max-visits: 1
+
+= Koalisyon pazarlığı
+
+DYP'nin [+ dyp_sandalye +] sandalyesi var. Demirel hükümeti kurmak için bir ortak bulmak zorunda.
+
+- @shp: SHP ile masaya otur
+- @anap: ANAP ile merkez sağı birleştir
+- @rp: RP'nin kapısını çal
+
+@shp
+title: DYP-SHP koalisyonu (266 sandalye)
+subtitle: Geniş taban, pahalı vaatler.
+on-arrival: hukumet = "DYP-SHP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 65; huzur += 8; butce -= 8; isci_dyp += 4; kurt_dyp += 3; muhafazakar_dyp -= 2
+
+İnönü ile protokol imzalandı. Demokratikleşme ve sosyal haklar sözü verildi.
+
+- @root.main: Güvenoyuna git
+
+@anap
+title: DYP-ANAP koalisyonu (293 sandalye)
+subtitle: Liderler arasındaki rekabet çok sert.
+choose-if: ordu_iliskisi >= 70
+unavailable-subtitle: Seçim kampanyasındaki düşmanlık henüz taze.
+on-arrival: hukumet = "DYP-ANAP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 30; butce += 5
+
+Ortaklık kâğıt üzerinde güçlü, içeride kırılgan.
+
+- @root.main: Güvenoyuna git
+
+@rp
+title: DYP-RP koalisyonu (240 sandalye)
+subtitle: Ordu ve bürokrasi tedirgin olur.
+on-arrival: hukumet = "DYP-RP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 45; ordu_iliskisi -= 25; muhafazakar_dyp += 6; kentli_dyp -= 6
+
+Erbakan teklifi kabul etti. Genelkurmay'dan gelen sessizlik dikkat çekici.
+
+- @root.main: Güvenoyuna git
