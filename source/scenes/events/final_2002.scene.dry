@@ -1,0 +1,25 @@
+title: 3 Kasım 2002 Genel Seçimi (Final)
+tags: event
+view-if: year = 2002 and month = 11 and final_oldu = 0
+max-visits: 1
+on-arrival: {!
+Q.final_oldu = 1;
+Q.alternatif_son = (Q.huzur >= 45 && Q.enflasyon <= 65 && Q.butce >= 30) ? 1 : 0;
+!}
+
+= 3 Kasım 2002 Genel Seçimi
+
+On bir yıllık fırtınalı bir dönemin ardından sandıklar açıldı.
+
+[? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
+[? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %9,54 ile baraj altında kaldı; 1990'ların tüm koalisyon partileri Meclis dışında kalırken Türkiye siyasetinde yepyeni bir dönem başladı. ?]
+
+**Final Karnesi:**
+- Enflasyon: %[+ enflasyon +]
+- Bütçe: [+ butce +]
+- Ordu İlişkisi: [+ ordu_iliskisi +]
+- Toplumsal Huzur: [+ huzur +]
+
+1991–2002 simülasyonunun ilk tam sürümünü tamamladın!
+
+- @root.main: Ana ekrana dön

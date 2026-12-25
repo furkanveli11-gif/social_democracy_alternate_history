@@ -1,0 +1,31 @@
+title: Şubat 2001 Ekonomik Krizi
+tags: event
+view-if: year = 2001 and month = 2 and kriz_2001_oldu = 0
+max-visits: 1
+on-arrival: {!
+Q.kriz_2001_oldu = 1;
+Q.enflasyon += 25;
+Q.butce -= 15;
+Q.huzur -= 10;
+!}
+
+= Şubat 2001 Ekonomik Krizi
+
+MGK toplantısında yaşanan anayasa kitapçığı geriliminin ardından piyasalar çöktü. Gecelik faizler rekor kırdı, Türk Lirası dalgalanmaya bırakıldı. Hükümet ekonomiyi toparlamak için Kemal Derviş'i göreve çağırdı.
+
+- @erken_secim: Derhal erken seçim çağrısı yap
+- @reform: Bankacılık ve ekonomi reformlarına şartlı destek ver
+
+@erken_secim
+on-arrival: huzur -= 5; kirsal_dyp += 3
+
+Erken seçim talebi meydanlarda karşılık buldu, ancak ekonomideki belirsizlik derinleşti.
+
+- @root.main: Devam et
+
+@reform
+on-arrival: butce += 8; enflasyon -= 5; huzur += 3
+
+Kritik yasaların Meclis'ten geçmesine destek verdin. Piyasalar bir nebze nefes aldı.
+
+- @root.main: Devam et

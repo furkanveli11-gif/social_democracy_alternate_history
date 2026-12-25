@@ -1,0 +1,36 @@
+title: 18 Nisan 1999 Genel Seçimi
+tags: event
+view-if: year = 1999 and month = 4 and secim_1999_oldu = 0
+max-visits: 1
+on-arrival: {!
+Q.secim_1999_oldu = 1;
+Q.hukumet = "DSP-MHP-ANAP";
+Q.dyp_sandalye = 85;
+Q.anap_sandalye = 86;
+Q.dsp_sandalye = 136;
+Q.rp_sandalye = 111;
+Q.shp_sandalye = 0;
+!}
+
+= 18 Nisan 1999 Genel Seçimi
+
+28 Şubat sürecinin gölgesinde gidilen seçimde tablo kökten değişti. DSP ve MHP yükselişe geçerken CHP baraj altında kaldı. Bülent Ecevit başbakanlığında **DSP-MHP-ANAP** koalisyonu kuruldu.
+
+DYP ise 85 sandalyeyle ana muhalefet sıralarında. Şimdi nasıl bir muhalefet izleyeceksin?
+
+- @sert: Hükümete karşı sert muhalefet yürüt
+- @merkez: Merkez sağı toparlamaya ve tabanı korumaya odaklan
+
+@sert
+on-arrival: huzur -= 4; kirsal_dyp += 4
+
+Meclis kürsüsünden sert eleştiriler yükseldi. Taban hareketlendi ama siyasi gerilim arttı.
+
+- @root.main: Devam et
+
+@merkez
+on-arrival: huzur += 4; kentli_dyp += 4
+
+Daha dengeli bir dil benimsendi. Kentli seçmenle bağlar kısmen toparlandı.
+
+- @root.main: Devam et

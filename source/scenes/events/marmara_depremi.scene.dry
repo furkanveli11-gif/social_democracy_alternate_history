@@ -1,0 +1,30 @@
+title: 17 Ağustos 1999 Marmara Depremi
+tags: event
+view-if: year = 1999 and month = 8 and deprem_oldu = 0
+max-visits: 1
+on-arrival: {!
+Q.deprem_oldu = 1;
+Q.butce -= 15;
+Q.huzur -= 15;
+!}
+
+= 17 Ağustos 1999 Marmara Depremi
+
+Gece 03:02'de Gölcük merkezli 7,4 büyüklüğündeki deprem Marmara'yı sarstı. On binlerce insan hayatını kaybetti, sanayi bölgesi ağır hasar aldı ve devletin ilk müdahaledeki yetersizliği büyük tepki çekti.
+
+- @ortak: Siyaseti askıya al, hükümetle ortak kriz masası öner
+- @elestir: Kriz yönetimindeki yetersizliği sertçe eleştir
+
+@ortak
+on-arrival: huzur += 6
+
+Toplumun yaralarını sarmak için ortak çalışma çağrısı yaptın. Kamuoyunda olumlu karşılandı.
+
+- @root.main: Devam et
+
+@elestir
+on-arrival: huzur -= 4; kentli_dyp += 2
+
+Hükümetin koordinasyon eksikliğini gündeme taşıdın. Kutuplaşma artsa da muhalif seçmenin ilgisini çektin.
+
+- @root.main: Devam et
