@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="140" viewBox="0 0 120 140">
+  <rect width="120" height="140" fill="#2b303a" rx="8"/>
+  <circle cx="60" cy="48" r="24" fill="#6c7587"/>
+  <path d="M22 125 C22 92 98 92 98 125" fill="#6c7587"/>
+  <text x="60" y="135" font-family="sans-serif" font-size="11" fill="#e0e6ed" text-anchor="middle">cindoruk</text>
+</svg>

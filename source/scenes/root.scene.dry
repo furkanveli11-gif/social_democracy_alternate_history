@@ -33,12 +33,22 @@ Q.kurt_dyp = 16; Q.kurt_anap = 14; Q.kurt_shp = 42; Q.kurt_rp = 24; Q.kurt_dsp =
 // Başlangıç tahmini oy oranları
 Q.dyp_oy = 27; Q.anap_oy = 24; Q.shp_oy = 21; Q.rp_oy = 17; Q.dsp_oy = 11;
 
-// Hükümet ve olay bayrakları
+// Hükümet, danışman ve olay bayrakları
 Q.hukumet = "henüz yok";
 Q.koalisyon_uyumu = 0;
 Q.koalisyon_kuruldu = 0;
 Q.ozal_oldu = 0;
+Q.kriz_oldu = 0;
+Q.gb_oldu = 0;
+Q.secim_oldu = 0;
+Q.yeni_hukumet = 0;
+Q.susurluk_oldu = 0;
+Q.subat_oldu = 0;
+Q.secim_1999_oldu = 0;
+Q.deprem_oldu = 0;
+Q.kriz_2001_oldu = 0;
 Q.final_oldu = 0;
+Q.danisman_bekleme = 0;
 !}
 
 = Ankara, Kasım 1991
@@ -59,87 +69,5 @@ Hükümet: **[+ hukumet +]**
 Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] | Huzur: [+ huzur +]
 
 - #event
-- @ilerle: Sonraki gelişmeye kadar ilerle
-- @ilerle2: Sonraki gelişmeye ilerle
-- @ilerle3: Sonraki döneme ilerle
-
-@ilerle
-view-if: koalisyon_kuruldu = 1 and secim_oldu = 0
-on-arrival: {!
-var hedef = !Q.ozal_oldu ? [1993, 4] : !Q.kriz_oldu ? [1994, 4] : !Q.gb_oldu ? [1995, 3] : [1995, 12];
-while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
-    Q.month += 1;
-    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-
-    // Göstergelerin birbirine etkisi
-    if (Q.butce < 30) { Q.enflasyon += 0.8; }
-    else if (Q.butce < 45) { Q.enflasyon += 0.3; }
-    else { Q.enflasyon -= 0.3; }
-
-    // Yüksek enflasyon işçi ve kentli seçmeni DYP'den koparır
-    if (Q.enflasyon > 70) {
-        Q.isci_dyp = Math.max(5, Q.isci_dyp - 0.4);
-        Q.kentli_dyp = Math.max(5, Q.kentli_dyp - 0.3);
-        Q.isci_rp += 0.3;
-        Q.isci_dsp += 0.2;
-        Q.huzur = Math.max(10, Q.huzur - 0.3);
-    }
-
-    // Düşük huzur kırsal, muhafazakar ve milliyetçi seçmeni etkiler
-    if (Q.huzur < 40) {
-        Q.kirsal_dyp = Math.max(5, Q.kirsal_dyp - 0.3);
-        Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.4);
-        Q.muhafazakar_rp += 0.4;
-        Q.milliyetci_rp += 0.3;
-    }
-
-    // Ordu ilişkisi zayıflarsa milliyetçi seçmen uzaklaşır
-    if (Q.ordu_iliskisi < 45) {
-        Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.3);
-        Q.milliyetci_anap += 0.2;
-    }
-}
-Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
-Q.huzur = Math.round(Math.max(0, Math.min(100, Q.huzur)));
-Q.butce = Math.round(Math.max(0, Math.min(100, Q.butce)));
-
-// 6 grup için ağırlıklı oy hesabı (Kırsal %25, Kentli %20, İşçi %18, Muhafazakar %14, Milliyetçi %13, Kürt %10)
-var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
-var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp'];
-var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0 };
-for (var g of gruplar) {
-    var gTop = 0;
-    for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);
-    if (gTop > 0) {
-        for (var p of partiler) toplamlar[p] += ((Math.max(0, Q[g[0] + '_' + p] || 0) / gTop) * 100) * g[1];
-    }
-}
-for (var p of partiler) Q[p + '_oy'] = Math.round(toplamlar[p]);
-!}
-go-to: main
-
-@ilerle2
-view-if: yeni_hukumet = 1 and subat_oldu = 0
-on-arrival: {!
-var hedef = !Q.susurluk_oldu ? [1996, 11] : [1997, 2];
-while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
-    Q.month += 1;
-    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-    if (Q.ordu_iliskisi < 40) { Q.huzur = Math.max(10, Q.huzur - 0.5); }
-}
-Q.huzur = Math.round(Q.huzur);
-!}
-go-to: main
-
-@ilerle3
-view-if: subat_oldu = 1 and final_oldu = 0
-on-arrival: {!
-var hedef = !Q.secim_1999_oldu ? [1999, 4] : !Q.deprem_oldu ? [1999, 8] : !Q.kriz_2001_oldu ? [2001, 2] : [2002, 11];
-while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
-    Q.month += 1;
-    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-    Q.enflasyon += (Q.butce < 40) ? 0.4 : -0.2;
-}
-Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
-!}
-go-to: main
+- @aylik.menu: Bu ayın siyasi kararını ver (1 ay ilerler)
+- @danismanlar.menu: Danışmanlar — [? if danisman_bekleme = 0 : Hazır (İsteğe bağlı) ?][? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]

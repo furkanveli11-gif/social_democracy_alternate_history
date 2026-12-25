@@ -1,0 +1,86 @@
+title: Aylık Karar
+new-page: true
+
+@menu
+view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and (secim_oldu = 0 or yeni_hukumet = 1)
+new-page: true
+
+= [+ month +]/[+ year +] — Aylık Gündem
+
+Bu ay hükümetin ve partinin önceliği ne olacak? (Seçimin ardından takvim 1 ay ilerler.)
+
+- @ekonomi: Mali disiplin ve enflasyonla mücadele (+Bütçe, -Enflasyon, -İşçi)
+- @miting: Anadolu mitingleri ve teşkilat turu (+Kırsal, +Milliyetçi, -Bütçe)
+- @sosyal: İşçi ve memura ek iyileştirme (+İşçi, +Huzur, -Bütçe)
+- @diplomasi: Meclis ve bürokrasi temasları (+Ordu, +Huzur, +Kentli)
+- @bekle: Gündemi izle, mevcut politikayı koru (Dengeli 1 ay)
+- @root.main: Geri dön
+
+@ekonomi
+on-arrival: butce += 3; enflasyon -= 2; isci_dyp -= 2
+go-to: ay_ilerlet
+
+@miting
+on-arrival: kirsal_dyp += 3; milliyetci_dyp += 2; butce -= 2
+go-to: ay_ilerlet
+
+@sosyal
+on-arrival: isci_dyp += 3; huzur += 3; butce -= 3
+go-to: ay_ilerlet
+
+@diplomasi
+on-arrival: ordu_iliskisi += 3; huzur += 2; kentli_dyp += 2
+go-to: ay_ilerlet
+
+@bekle
+on-arrival: huzur += 1
+go-to: ay_ilerlet
+
+@ay_ilerlet
+on-arrival: {!
+Q.month += 1;
+if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+if (Q.danisman_bekleme > 0) Q.danisman_bekleme -= 1;
+
+if (Q.butce < 30) { Q.enflasyon += 0.8; }
+else if (Q.butce < 45) { Q.enflasyon += 0.3; }
+else { Q.enflasyon -= 0.3; }
+
+if (Q.enflasyon > 70) {
+    Q.isci_dyp = Math.max(5, Q.isci_dyp - 0.5);
+    Q.kentli_dyp = Math.max(5, Q.kentli_dyp - 0.4);
+    Q.isci_rp += 0.4;
+    Q.isci_dsp += 0.3;
+    Q.huzur = Math.max(10, Q.huzur - 0.4);
+}
+
+if (Q.huzur < 40) {
+    Q.kirsal_dyp = Math.max(5, Q.kirsal_dyp - 0.4);
+    Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.5);
+    Q.muhafazakar_rp += 0.5;
+    Q.milliyetci_rp += 0.4;
+}
+
+if (Q.ordu_iliskisi < 45) {
+    Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.4);
+    Q.milliyetci_anap += 0.3;
+}
+
+Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
+Q.huzur = Math.round(Math.max(0, Math.min(100, Q.huzur)));
+Q.butce = Math.round(Math.max(0, Math.min(100, Q.butce)));
+Q.ordu_iliskisi = Math.round(Math.max(0, Math.min(100, Q.ordu_iliskisi)));
+
+var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
+var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp'];
+var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0 };
+for (var g of gruplar) {
+    var gTop = 0;
+    for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);
+    if (gTop > 0) {
+        for (var p of partiler) toplamlar[p] += ((Math.max(0, Q[g[0] + '_' + p] || 0) / gTop) * 100) * g[1];
+    }
+}
+for (var p of partiler) Q[p + '_oy'] = Math.round(toplamlar[p]);
+!}
+go-to: root.main
