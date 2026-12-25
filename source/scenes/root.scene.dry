@@ -63,12 +63,30 @@ Enflasyon %66 seviyesinde, bütçe açık veriyor ve kamuoyu istikrarlı bir hü
 @main
 new-page: true
 
-= [+ month +]/[+ year +]
+<div class="brifing-baslik">
+  <div class="brifing-tarih">ANKARA BRİFİNGİ — [+ month +]/[+ year +]</div>
+  <div class="brifing-rozet">Hükümet: [+ hukumet +]</div>
+</div>
 
-Hükümet: **[+ hukumet +]**
-
-Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] | Huzur: [+ huzur +]
+<div class="gosterge-grid">
+  <div class="gosterge-kart [? if enflasyon >= 80 : kritik ?]">
+    <div class="gosterge-etiket">Enflasyon</div>
+    <div class="gosterge-deger">%[+ enflasyon +]</div>
+  </div>
+  <div class="gosterge-kart [? if butce <= 30 : kritik ?]">
+    <div class="gosterge-etiket">Bütçe</div>
+    <div class="gosterge-deger">[+ butce +]</div>
+  </div>
+  <div class="gosterge-kart [? if ordu_iliskisi <= 35 : kritik ?]">
+    <div class="gosterge-etiket">Ordu İlişkisi</div>
+    <div class="gosterge-deger">[+ ordu_iliskisi +]</div>
+  </div>
+  <div class="gosterge-kart [? if huzur <= 35 : kritik ?]">
+    <div class="gosterge-etiket">Huzur</div>
+    <div class="gosterge-deger">[+ huzur +]</div>
+  </div>
+</div>
 
 - #event
-- @aylik.menu: Bu ayın siyasi kararını ver (1 ay ilerler)
+- @aylik.menu: Aylık Siyasi Karar (1 ay ilerler)
 - @danismanlar.menu: Danışmanlar — [? if danisman_bekleme = 0 : Hazır (İsteğe bağlı) ?][? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]
