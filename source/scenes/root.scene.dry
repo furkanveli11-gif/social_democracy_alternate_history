@@ -33,6 +33,7 @@ Q.kurt_dyp = 15;
 Q.hukumet = "henüz yok";
 Q.koalisyon_uyumu = 0;
 Q.koalisyon_kuruldu = 0;
+Q.ozal_oldu = 0;
 !}
 
 = Ankara, Kasım 1991
@@ -51,3 +52,18 @@ Hükümet: [+ hukumet +]
 Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] | Huzur: [+ huzur +]
 
 - #event
+- @ilerle: Sonraki gelişmeye kadar ilerle
+
+@ilerle
+view-if: koalisyon_kuruldu = 1 and ozal_oldu = 0
+on-arrival: {!
+// Özal'ın vefatına (Nisan 1993) kadar ay ay ilerle
+while (Q.year < 1993 || (Q.year === 1993 && Q.month < 4)) {
+    Q.month += 1;
+    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+    // Oyun dengesi varsayımı: bütçe zayıfsa enflasyon yükselir
+    Q.enflasyon += (Q.butce < 40) ? 0.5 : -0.2;
+}
+Q.enflasyon = Math.round(Q.enflasyon);
+!}
+go-to: main

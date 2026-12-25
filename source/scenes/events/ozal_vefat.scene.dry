@@ -1,0 +1,26 @@
+title: Özal'ın vefatı
+subtitle: Köşk boşaldı.
+new-page: true
+tags: event
+view-if: year = 1993 and month >= 4 and ozal_oldu = 0 and koalisyon_kuruldu = 1
+
+= Nisan 1993
+
+Cumhurbaşkanı Turgut Özal hayatını kaybetti. Gözler Demirel'de.
+
+- @aday: Demirel Köşk'e aday olsun
+- @kal: Demirel başbakanlıkta kalsın
+
+@aday
+on-arrival: ozal_oldu = 1; month = 5; huzur += 3; koalisyon_uyumu -= 10
+
+Demirel cumhurbaşkanı seçildi. DYP'de genel başkanlık yarışını Tansu Çiller kazanacak.
+
+- @root.main: Devam et
+
+@kal
+on-arrival: ozal_oldu = 1; koalisyon_uyumu += 5; muhafazakar_dyp -= 2
+
+Tarihten ayrıldın: Demirel hükümetin başında kalıyor.
+
+- @root.main: Devam et
