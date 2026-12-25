@@ -18,6 +18,7 @@ is-special: true
 - [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]
 - RP: [+ rp_sandalye +]
 - DSP: [+ dsp_sandalye +]
+- MHP: [+ mhp_sandalye +]
 
 **Güncel Anket (Tahmini Oy)**
 - DYP: %[+ dyp_oy +]
@@ -25,3 +26,4 @@ is-special: true
 - [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: %[+ shp_oy +]
 - RP: %[+ rp_oy +]
 - DSP: %[+ dsp_oy +]
+- MHP: %[+ mhp_oy +]

@@ -4,22 +4,44 @@ view-if: year = 2002 and month = 11 and final_oldu = 0
 max-visits: 1
 on-arrival: {!
 Q.final_oldu = 1;
-Q.alternatif_son = (Q.huzur >= 45 && Q.enflasyon <= 65 && Q.butce >= 30) ? 1 : 0;
+var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+var gecenler = [];
+var gecenToplam = 0;
+for (var p of partiler) {
+    if ((Q[p + '_oy'] || 0) >= 10) {
+        gecenler.push(p);
+        gecenToplam += Q[p + '_oy'];
+    } else {
+        Q[p + '_sandalye'] = 0;
+    }
+}
+var dagitilan = 0;
+for (var i = 0; i < gecenler.length; i++) {
+    var p = gecenler[i];
+    if (i === gecenler.length - 1) {
+        Q[p + '_sandalye'] = 550 - dagitilan;
+    } else {
+        var s = Math.round((Q[p + '_oy'] / gecenToplam) * 550);
+        Q[p + '_sandalye'] = s;
+        dagitilan += s;
+    }
+}
+Q.alternatif_son = (Q.dyp_oy >= 10) ? 1 : 0;
 !}
 
-= 3 Kasım 2002 Genel Seçimi
+= 3 Kasım 2002 Genel Seçimi (Final)
 
 On bir yıllık fırtınalı bir dönemin ardından sandıklar açıldı.
 
-[? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
-[? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %9,54 ile baraj altında kaldı; 1990'ların tüm koalisyon partileri Meclis dışında kalırken Türkiye siyasetinde yepyeni bir dönem başladı. ?]
+**Final Oy ve Sandalye Dağılımı (%10 Barajlı):**
+- **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
+- **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
+- **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
+- **RP/Geleneği:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
+- **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
+- **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
 
-**Final Karnesi:**
-- Enflasyon: %[+ enflasyon +]
-- Bütçe: [+ butce +]
-- Ordu İlişkisi: [+ ordu_iliskisi +]
-- Toplumsal Huzur: [+ huzur +]
-
-1991–2002 simülasyonunun ilk tam sürümünü tamamladın!
+[? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %[+ dyp_oy +] oyla %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
+[? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %[+ dyp_oy +] ile %10 barajının altında kaldı; Türkiye siyasetinde yepyeni bir dönem başladı. ?]
 
 - @root.main: Ana ekrana dön

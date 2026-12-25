@@ -9,12 +9,13 @@ Q.started = 1;
 Q.year = 1991;
 Q.month = 11;
 
-// Meclis: 450 sandalye (20 Ekim 1991)
+// Meclis: 450 sandalye (20 Ekim 1991 - MÇP, RP listesinden girdi)
 Q.dyp_sandalye = 178;
 Q.anap_sandalye = 115;
 Q.shp_sandalye = 88;
 Q.rp_sandalye = 62;
 Q.dsp_sandalye = 7;
+Q.mhp_sandalye = 0;
 
 // Göstergeler (0-100)
 Q.enflasyon = 66;
@@ -22,16 +23,16 @@ Q.butce = 40;
 Q.ordu_iliskisi = 60;
 Q.huzur = 50;
 
-// 6 Seçmen grubu (DYP, ANAP, SHP/CHP, RP, DSP)
-Q.kirsal_dyp = 36; Q.kirsal_anap = 24; Q.kirsal_shp = 14; Q.kirsal_rp = 18; Q.kirsal_dsp = 8;
-Q.kentli_dyp = 24; Q.kentli_anap = 28; Q.kentli_shp = 24; Q.kentli_rp = 10; Q.kentli_dsp = 14;
-Q.isci_dyp = 18; Q.isci_anap = 16; Q.isci_shp = 30; Q.isci_rp = 16; Q.isci_dsp = 20;
-Q.muhafazakar_dyp = 22; Q.muhafazakar_anap = 20; Q.muhafazakar_shp = 6; Q.muhafazakar_rp = 46; Q.muhafazakar_dsp = 6;
-Q.milliyetci_dyp = 26; Q.milliyetci_anap = 22; Q.milliyetci_shp = 6; Q.milliyetci_rp = 38; Q.milliyetci_dsp = 8;
-Q.kurt_dyp = 16; Q.kurt_anap = 14; Q.kurt_shp = 42; Q.kurt_rp = 24; Q.kurt_dsp = 4;
+// 6 Seçmen grubu x 6 Parti (DYP, ANAP, SHP/CHP, RP, DSP, MHP)
+Q.kirsal_dyp = 34; Q.kirsal_anap = 22; Q.kirsal_shp = 13; Q.kirsal_rp = 16; Q.kirsal_dsp = 8; Q.kirsal_mhp = 7;
+Q.kentli_dyp = 24; Q.kentli_anap = 27; Q.kentli_shp = 23; Q.kentli_rp = 9; Q.kentli_dsp = 13; Q.kentli_mhp = 4;
+Q.isci_dyp = 18; Q.isci_anap = 15; Q.isci_shp = 28; Q.isci_rp = 15; Q.isci_dsp = 19; Q.isci_mhp = 5;
+Q.muhafazakar_dyp = 21; Q.muhafazakar_anap = 18; Q.muhafazakar_shp = 5; Q.muhafazakar_rp = 42; Q.muhafazakar_dsp = 5; Q.muhafazakar_mhp = 9;
+Q.milliyetci_dyp = 22; Q.milliyetci_anap = 18; Q.milliyetci_shp = 5; Q.milliyetci_rp = 15; Q.milliyetci_dsp = 8; Q.milliyetci_mhp = 32;
+Q.kurt_dyp = 16; Q.kurt_anap = 14; Q.kurt_shp = 42; Q.kurt_rp = 23; Q.kurt_dsp = 4; Q.kurt_mhp = 1;
 
 // Başlangıç tahmini oy oranları
-Q.dyp_oy = 27; Q.anap_oy = 24; Q.shp_oy = 21; Q.rp_oy = 17; Q.dsp_oy = 11;
+Q.dyp_oy = 25; Q.anap_oy = 21; Q.shp_oy = 19; Q.rp_oy = 18; Q.dsp_oy = 10; Q.mhp_oy = 7;
 
 // Hükümet, danışman ve olay bayrakları
 Q.hukumet = "henüz yok";

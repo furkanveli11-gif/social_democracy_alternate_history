@@ -47,23 +47,23 @@ else if (Q.butce < 45) { Q.enflasyon += 0.3; }
 else { Q.enflasyon -= 0.3; }
 
 if (Q.enflasyon > 70) {
-    Q.isci_dyp = Math.max(5, Q.isci_dyp - 0.5);
-    Q.kentli_dyp = Math.max(5, Q.kentli_dyp - 0.4);
+    Q.isci_dyp = Math.max(4, Q.isci_dyp - 0.5);
+    Q.kentli_dyp = Math.max(4, Q.kentli_dyp - 0.4);
     Q.isci_rp += 0.4;
     Q.isci_dsp += 0.3;
     Q.huzur = Math.max(10, Q.huzur - 0.4);
 }
 
 if (Q.huzur < 40) {
-    Q.kirsal_dyp = Math.max(5, Q.kirsal_dyp - 0.4);
-    Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.5);
+    Q.kirsal_dyp = Math.max(4, Q.kirsal_dyp - 0.4);
+    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.5);
     Q.muhafazakar_rp += 0.5;
-    Q.milliyetci_rp += 0.4;
+    Q.milliyetci_mhp += 0.6;
 }
 
 if (Q.ordu_iliskisi < 45) {
-    Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.4);
-    Q.milliyetci_anap += 0.3;
+    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.4);
+    Q.milliyetci_mhp += 0.4;
 }
 
 Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
@@ -72,8 +72,8 @@ Q.butce = Math.round(Math.max(0, Math.min(100, Q.butce)));
 Q.ordu_iliskisi = Math.round(Math.max(0, Math.min(100, Q.ordu_iliskisi)));
 
 var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
-var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp'];
-var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0 };
+var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0, mhp: 0 };
 for (var g of gruplar) {
     var gTop = 0;
     for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);

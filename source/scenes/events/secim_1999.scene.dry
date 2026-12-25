@@ -5,18 +5,42 @@ max-visits: 1
 on-arrival: {!
 Q.secim_1999_oldu = 1;
 Q.hukumet = "DSP-MHP-ANAP";
-Q.dyp_sandalye = 85;
-Q.anap_sandalye = 86;
-Q.dsp_sandalye = 136;
-Q.rp_sandalye = 111;
-Q.shp_sandalye = 0;
+var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+var gecenler = [];
+var gecenToplam = 0;
+for (var p of partiler) {
+    if ((Q[p + '_oy'] || 0) >= 10) {
+        gecenler.push(p);
+        gecenToplam += Q[p + '_oy'];
+    } else {
+        Q[p + '_sandalye'] = 0;
+    }
+}
+var dagitilan = 0;
+for (var i = 0; i < gecenler.length; i++) {
+    var p = gecenler[i];
+    if (i === gecenler.length - 1) {
+        Q[p + '_sandalye'] = 550 - dagitilan;
+    } else {
+        var s = Math.round((Q[p + '_oy'] / gecenToplam) * 550);
+        Q[p + '_sandalye'] = s;
+        dagitilan += s;
+    }
+}
 !}
 
 = 18 Nisan 1999 Genel Seçimi
 
-28 Şubat sürecinin gölgesinde gidilen seçimde tablo kökten değişti. DSP ve MHP yükselişe geçerken CHP baraj altında kaldı. Bülent Ecevit başbakanlığında **DSP-MHP-ANAP** koalisyonu kuruldu.
+28 Şubat sürecinin ardından gidilen seçimde **%10 barajı** yeni Meclis'i şekillendirdi:
 
-DYP ise 85 sandalyeyle ana muhalefet sıralarında. Şimdi nasıl bir muhalefet izleyeceksin?
+- **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
+- **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
+- **RP/FP:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
+- **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
+- **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
+- **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
+
+Seçim sonrası Bülent Ecevit liderliğinde **DSP-MHP-ANAP** koalisyonu kuruldu. Nasıl bir muhalefet izleyeceksin?
 
 - @sert: Hükümete karşı sert muhalefet yürüt
 - @merkez: Merkez sağı toparlamaya ve tabanı korumaya odaklan
