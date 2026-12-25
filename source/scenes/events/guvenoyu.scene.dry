@@ -1,0 +1,35 @@
+title: Güvenoyu
+new-page: true
+on-arrival: {!
+var ortaklar = {
+  "DYP-SHP": Q.dyp_sandalye + Q.shp_sandalye,
+  "DYP-ANAP": Q.dyp_sandalye + Q.anap_sandalye,
+  "DYP-RP": Q.dyp_sandalye + Q.rp_sandalye,
+  "DYP azınlık": Q.dyp_sandalye
+};
+// Uyum düştükçe oylamaya gelmeyen vekil sayısı artar (oyun dengesi varsayımı)
+Q.firar = Math.round((100 - Q.koalisyon_uyumu) / 10);
+Q.kabul = ortaklar[Q.hukumet] - Q.firar;
+Q.ret = 450 - ortaklar[Q.hukumet];
+Q.katilan = Q.kabul + Q.ret;
+// Göreve başlarken: kabul, oylamaya katılanların yarısından fazla olmalı
+Q.gecti = (Q.kabul * 2 > Q.katilan) ? 1 : 0;
+!}
+
+= Güvenoyu oylaması
+
+Kabul: [+ kabul +] | Ret: [+ ret +] | Oylamaya gelmeyen: [+ firar +]
+
+[? if gecti = 1 : Hükümet güvenoyu aldı. ?][? if gecti = 0 : Hükümet güvenoyu alamadı. ?]
+
+- @oldu: Göreve başla
+- @olmadi: Pazarlığa geri dön
+
+@oldu
+view-if: gecti = 1
+go-to: root.main
+
+@olmadi
+view-if: gecti = 0
+on-arrival: hukumet = "henüz yok"; koalisyon_kuruldu = 0; koalisyon_uyumu = 0
+go-to: koalisyon_1991

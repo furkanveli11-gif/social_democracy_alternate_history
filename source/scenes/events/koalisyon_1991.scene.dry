@@ -1,9 +1,8 @@
 title: Koalisyon pazarlığı
-subtitle: 450 sandalyede güvenoyu için 226 gerekiyor.
+subtitle: Meclis güvenoyu vermezse hükümet kurulamaz.
 new-page: true
 tags: event
 view-if: year = 1991 and koalisyon_kuruldu = 0
-max-visits: 1
 
 = Koalisyon pazarlığı
 
@@ -12,6 +11,7 @@ DYP'nin [+ dyp_sandalye +] sandalyesi var. Demirel hükümeti kurmak için bir o
 - @shp: SHP ile masaya otur
 - @anap: ANAP ile merkez sağı birleştir
 - @rp: RP'nin kapısını çal
+- @azinlik: Tek başına azınlık hükümeti kur
 
 @shp
 title: DYP-SHP koalisyonu (266 sandalye)
@@ -20,7 +20,7 @@ on-arrival: hukumet = "DYP-SHP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 65; hu
 
 İnönü ile protokol imzalandı. Demokratikleşme ve sosyal haklar sözü verildi.
 
-- @root.main: Güvenoyuna git
+- @guvenoyu: Güvenoyuna git
 
 @anap
 title: DYP-ANAP koalisyonu (293 sandalye)
@@ -31,7 +31,7 @@ on-arrival: hukumet = "DYP-ANAP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 30; b
 
 Ortaklık kâğıt üzerinde güçlü, içeride kırılgan.
 
-- @root.main: Güvenoyuna git
+- @guvenoyu: Güvenoyuna git
 
 @rp
 title: DYP-RP koalisyonu (240 sandalye)
@@ -40,4 +40,13 @@ on-arrival: hukumet = "DYP-RP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 45; ord
 
 Erbakan teklifi kabul etti. Genelkurmay'dan gelen sessizlik dikkat çekici.
 
-- @root.main: Güvenoyuna git
+- @guvenoyu: Güvenoyuna git
+
+@azinlik
+title: DYP azınlık hükümeti (178 sandalye)
+subtitle: Muhalefet birleşirse düşersin.
+on-arrival: hukumet = "DYP azınlık"; koalisyon_kuruldu = 1; koalisyon_uyumu = 90
+
+Demirel ortaksız bir kabine listesi hazırladı.
+
+- @guvenoyu: Güvenoyuna git
