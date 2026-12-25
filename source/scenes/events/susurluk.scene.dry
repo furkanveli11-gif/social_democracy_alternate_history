@@ -1,0 +1,26 @@
+title: Susurluk kazası
+subtitle: Devlet, siyaset ve suç dünyası aynı arabada.
+new-page: true
+tags: event
+view-if: year = 1996 and month >= 11 and yeni_hukumet = 1 and susurluk_oldu = 0
+
+= Kasım 1996
+
+Susurluk yakınındaki bir kazada bir emniyet müdürü ile aranan bir firari, Abdullah Çatlı, aynı araçtan çıktı. Araçtaki bir DYP milletvekili yaralı kurtuldu. Gözler İçişleri Bakanı Mehmet Ağar'da.
+
+- @istifa: Ağar istifa etsin, Meclis araştırsın
+- @sahip: Bakanının arkasında dur
+
+@istifa
+on-arrival: susurluk_oldu = 1; kentli_dyp += 2; huzur += 2; koalisyon_uyumu -= 3
+
+Ağar görevden ayrıldı, Meclis araştırma komisyonu kuruldu.
+
+- @root.main: Devam et
+
+@sahip
+on-arrival: susurluk_oldu = 1; kentli_dyp -= 6; huzur -= 8; koalisyon_uyumu += 3
+
+Sokakta ışıklar her akşam bir dakika sönüyor.
+
+- @root.main: Devam et

@@ -53,6 +53,7 @@ Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] |
 
 - #event
 - @ilerle: Sonraki gelişmeye kadar ilerle
+- @ilerle2: Sonraki gelişmeye ilerle
 
 @ilerle
 view-if: koalisyon_kuruldu = 1 and secim_oldu = 0
@@ -66,5 +67,17 @@ while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
     Q.enflasyon += (Q.butce < 40) ? 0.5 : -0.2;
 }
 Q.enflasyon = Math.round(Q.enflasyon);
+!}
+go-to: main
+
+@ilerle2
+view-if: yeni_hukumet = 1 and subat_oldu = 0
+on-arrival: {!
+// Refahyol dönemi: Susurluk (Kasım 1996), sonra 28 Şubat (1997)
+var hedef = !Q.susurluk_oldu ? [1996, 11] : [1997, 2];
+while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
+    Q.month += 1;
+    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+}
 !}
 go-to: main

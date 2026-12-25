@@ -1,0 +1,26 @@
+title: 28 Şubat
+subtitle: Millî Güvenlik Kurulu toplandı.
+new-page: true
+tags: event
+view-if: year = 1997 and month >= 2 and susurluk_oldu = 1 and subat_oldu = 0
+
+= 28 Şubat 1997
+
+MGK, laiklik vurgusuyla bir dizi önlem istiyor. Koalisyonun küçük ortağı olarak DYP'nin tavrı hükümetin kaderini belirleyecek.
+
+- @imza: Kararlar imzalansın, hükümet sürsün
+- @cekil: Hükümetten çekil
+
+@imza
+on-arrival: subat_oldu = 1; month = 6; hukumet = "ANASOL-D (DYP muhalefette)"; ordu_iliskisi += 5; muhafazakar_dyp -= 4; kentli_dyp -= 3
+
+Kararlar imzalandı ama gerilim bitmedi. Haziran'da Erbakan istifa etti. Demirel görevi Çiller'e değil Mesut Yılmaz'a verdi.
+
+- @root.main: Devam et
+
+@cekil
+on-arrival: subat_oldu = 1; month = 3; hukumet = "ANASOL-D (DYP muhalefette)"; ordu_iliskisi += 20; muhafazakar_dyp -= 8; kentli_dyp += 5
+
+Refahyol dağıldı. Yılmaz yeni hükümeti kurdu (alternatif tarih).
+
+- @root.main: Devam et
