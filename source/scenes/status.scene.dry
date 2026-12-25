@@ -6,24 +6,88 @@ is-special: true
 
 **Hükümet:** [+ hukumet +]
 
-**Göstergeler**
-• Enflasyon: %[+ enflasyon +]
-• Bütçe Dengesi: [+ butce +]/100
-• Ordu İlişkisi: [+ ordu_iliskisi +]/100
-• Toplumsal Huzur: [+ huzur +]/100
+<div style="margin:12px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size:13px;">
+  <div style="font-weight:bold; color:#1d3557; margin-bottom:6px; border-bottom:1px solid #d8d0c0; padding-bottom:3px;">Göstergeler</div>
 
-**Meclis Sandalyeleri**
-• DYP: [+ dyp_sandalye +]
-• ANAP: [+ anap_sandalye +]
-• [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]
-• RP: [+ rp_sandalye +]
-• DSP: [+ dsp_sandalye +]
-• MHP: [+ mhp_sandalye +]
+  <div style="margin-bottom:7px;">
+    <div style="display:flex; justify-content:space-between;"><span>Enflasyon</span><strong>%[+ enflasyon +]</strong></div>
+    <div style="background:#e5e0d5; height:8px; border-radius:4px; overflow:hidden;">
+      <div style="background:#c1121f; height:100%; width:[+ enflasyon +]%; max-width:100%;"></div>
+    </div>
+  </div>
 
-**Güncel Anket (Tahmini Oy)**
-• DYP: %[+ dyp_oy +]
-• ANAP: %[+ anap_oy +]
-• [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: %[+ shp_oy +]
-• RP: %[+ rp_oy +]
-• DSP: %[+ dsp_oy +]
-• MHP: %[+ mhp_oy +]
+  <div style="margin-bottom:7px;">
+    <div style="display:flex; justify-content:space-between;"><span>Bütçe Dengesi</span><strong>[+ butce +]/100</strong></div>
+    <div style="background:#e5e0d5; height:8px; border-radius:4px; overflow:hidden;">
+      <div style="background:#2a9d8f; height:100%; width:[+ butce +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:7px;">
+    <div style="display:flex; justify-content:space-between;"><span>Ordu İlişkisi</span><strong>[+ ordu_iliskisi +]/100</strong></div>
+    <div style="background:#e5e0d5; height:8px; border-radius:4px; overflow:hidden;">
+      <div style="background:#457b9d; height:100%; width:[+ ordu_iliskisi +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between;"><span>Toplumsal Huzur</span><strong>[+ huzur +]/100</strong></div>
+    <div style="background:#e5e0d5; height:8px; border-radius:4px; overflow:hidden;">
+      <div style="background:#1d3557; height:100%; width:[+ huzur +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="font-weight:bold; color:#1d3557; margin-bottom:6px; border-bottom:1px solid #d8d0c0; padding-bottom:3px;">Güncel Anket (Tahmini Oy)</div>
+
+  <div style="margin-bottom:5px;">
+    <div style="display:flex; justify-content:space-between;"><span>DYP</span><strong>%[+ dyp_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#d62828; height:100%; width:[+ dyp_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:5px;">
+    <div style="display:flex; justify-content:space-between;"><span>ANAP</span><strong>%[+ anap_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#e9c46a; height:100%; width:[+ anap_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:5px;">
+    <div style="display:flex; justify-content:space-between;"><span>[? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]</span><strong>%[+ shp_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#9b2226; height:100%; width:[+ shp_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:5px;">
+    <div style="display:flex; justify-content:space-between;"><span>RP</span><strong>%[+ rp_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#2b9348; height:100%; width:[+ rp_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:5px;">
+    <div style="display:flex; justify-content:space-between;"><span>DSP</span><strong>%[+ dsp_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#0096c7; height:100%; width:[+ dsp_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between;"><span>MHP</span><strong>%[+ mhp_oy +]</strong></div>
+    <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
+      <div style="background:#6a040f; height:100%; width:[+ mhp_oy +]%; max-width:100%;"></div>
+    </div>
+  </div>
+
+  <div style="font-weight:bold; color:#1d3557; margin-bottom:6px; border-bottom:1px solid #d8d0c0; padding-bottom:3px;">Meclis Sandalyeleri</div>
+  <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:12px;">
+    <span style="background:#d62828; color:#fff; padding:2px 7px; border-radius:4px;">DYP: [+ dyp_sandalye +]</span>
+    <span style="background:#e9c46a; color:#111; padding:2px 7px; border-radius:4px;">ANAP: [+ anap_sandalye +]</span>
+    <span style="background:#9b2226; color:#fff; padding:2px 7px; border-radius:4px;">[? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]</span>
+    <span style="background:#2b9348; color:#fff; padding:2px 7px; border-radius:4px;">RP: [+ rp_sandalye +]</span>
+    <span style="background:#0096c7; color:#fff; padding:2px 7px; border-radius:4px;">DSP: [+ dsp_sandalye +]</span>
+    <span style="background:#6a040f; color:#fff; padding:2px 7px; border-radius:4px;">MHP: [+ mhp_sandalye +]</span>
+  </div>
+</div>
