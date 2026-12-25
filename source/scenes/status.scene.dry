@@ -4,6 +4,6 @@ is-special: true
 
 = Meclis
 
-DYP [+ dyp_sandalye +] | ANAP [+ anap_sandalye +] | SHP [+ shp_sandalye +] | RP [+ rp_sandalye +] | DSP [+ dsp_sandalye +]
+DYP [+ dyp_sandalye +] | ANAP [+ anap_sandalye +] | [? if chp = 0 : SHP ?][? if chp = 1 : CHP ?] [+ shp_sandalye +] | RP [+ rp_sandalye +] | DSP [+ dsp_sandalye +]
 
 Hükümet: [+ hukumet +]

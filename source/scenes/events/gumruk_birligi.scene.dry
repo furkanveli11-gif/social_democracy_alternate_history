@@ -1,0 +1,31 @@
+title: Gümrük Birliği
+subtitle: Avrupa kapıyı araladı.
+new-page: true
+tags: event
+view-if: year = 1995 and month >= 3 and gb_oldu = 0 and kriz_oldu = 1
+on-arrival: {!
+// Şubat 1995: SHP, CHP çatısı altında birleşti
+Q.chp = 1;
+if (Q.hukumet === "DYP-SHP") { Q.hukumet = "DYP-CHP"; }
+!}
+
+= Mart 1995
+
+SHP artık CHP çatısı altında. Masada Avrupa ile Gümrük Birliği var: anlaşırsan 1996 başında yürürlüğe girecek.
+
+- @imzala: Gümrük Birliği'ni imzala
+- @ertele: Sanayiye zaman tanı, ertele
+
+@imzala
+on-arrival: gb_oldu = 1; kentli_dyp += 6; kirsal_dyp -= 2; isci_dyp -= 2; muhafazakar_dyp -= 2; butce -= 3; enflasyon -= 3
+
+Anlaşma tamam. Kentli seçmen memnun, korumaya alışkın sanayi tedirgin.
+
+- @root.main: Devam et
+
+@ertele
+on-arrival: gb_oldu = 1; kentli_dyp -= 6; muhafazakar_dyp += 3; huzur -= 2
+
+Müzakere rafa kalktı. Avrupa ile ilişkiler soğudu.
+
+- @root.main: Devam et
