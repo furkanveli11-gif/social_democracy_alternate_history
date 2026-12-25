@@ -87,6 +87,36 @@ new-page: true
   </div>
 </div>
 
+<div class="danisman-kutu"><div class="danisman-kutu-baslik"><span>Danışmanlar (Tıklayarak seç)</span><span>[? if danisman_bekleme = 0 : <span class="danisman-durum-hazir">Hazır</span> ?][? if danisman_bekleme > 0 : <span class="danisman-durum-bekle">[+ danisman_bekleme +] ay sonra hazır</span> ?]</span></div><div class="danisman-grid"><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')"><img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" /><div class="danisman-isim">H. Cindoruk</div><div class="danisman-rol">Meclis</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')"><img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" /><div class="danisman-isim">İ. Sezgin</div><div class="danisman-rol">Güvenlik</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')"><img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" /><div class="danisman-isim">E. Pakdemirli</div><div class="danisman-rol">Ekonomi</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')"><img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" /><div class="danisman-isim">N. Cevheri</div><div class="danisman-rol">Teşkilat</div></div></div></div>[? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]</span></div><div class="danisman-grid"><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')"><img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" /><div class="danisman-isim">H. Cindoruk</div><div class="danisman-rol">Meclis</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')"><img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" /><div class="danisman-isim">İ. Sezgin</div><div class="danisman-rol">Güvenlik</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')"><img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" /><div class="danisman-isim">E. Pakdemirli</div><div class="danisman-rol">Ekonomi</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')"><img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" /><div class="danisman-isim">N. Cevheri</div><div class="danisman-rol">Teşkilat</div></div></div></div> ?][? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]</span>
+  </div>
+  <div class="danisman-grid">
+    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')">
+      <img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" />
+      <div class="danisman-isim">H. Cindoruk</div>
+      <div class="danisman-rol">Meclis & Uzlaşma</div>
+    </div>
+    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')">
+      <img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" />
+      <div class="danisman-isim">İ. Sezgin</div>
+      <div class="danisman-rol">Devlet & Güvenlik</div>
+    </div>
+    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')">
+      <img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" />
+      <div class="danisman-isim">E. Pakdemirli</div>
+      <div class="danisman-rol">Ekonomi & Maliye</div>
+    </div>
+    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')">
+      <img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" />
+      <div class="danisman-isim">N. Cevheri</div>
+      <div class="danisman-rol">Teşkilat & Anadolu</div>
+    </div>
+  </div>
+</div>
+?]
+
 - #event
 - @aylik.menu: Aylık Siyasi Karar (1 ay ilerler)
-- @danismanlar.menu: Danışmanlar — [? if danisman_bekleme = 0 : Hazır (İsteğe bağlı) ?][? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]
+- @danismanlar.cindoruk_menu: __DANISMAN_CINDORUK__
+- @danismanlar.sezgin_menu: __DANISMAN_SEZGIN__
+- @danismanlar.pakdemirli_menu: __DANISMAN_PAKDEMIRLI__
+- @danismanlar.cevheri_menu: __DANISMAN_CEVHERI__

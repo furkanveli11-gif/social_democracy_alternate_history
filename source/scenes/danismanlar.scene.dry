@@ -1,47 +1,10 @@
 title: Danışmanlar
 new-page: true
 
-@menu
-view-if: koalisyon_kuruldu = 1 and final_oldu = 0
-new-page: true
-
-= Danışmanlar
-
-[? if danisman_bekleme = 0 : Danışman hakkın **hazır** (istersen kullanabilir, istersen saklayabilirsin). ?][? if danisman_bekleme > 0 : Yeni danışman hamlesi için **[+ danisman_bekleme +] ay** kaldı. ?]
-
-<div style="background:#ffffff; border:1px solid #d0d7de; border-radius:8px; padding:12px; margin:14px 0; display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-  <div style="text-align:center; width:110px;">
-    <img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" style="width:90px; height:105px; object-fit:cover; border-radius:6px; border:1px solid #ccc;" />
-    <div style="font-size:12px; font-weight:bold; color:#111; margin-top:4px;">H. Cindoruk</div>
-    <div style="font-size:11px; color:#555;">Meclis & Uzlaşma</div>
-  </div>
-  <div style="text-align:center; width:110px;">
-    <img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" style="width:90px; height:105px; object-fit:cover; border-radius:6px; border:1px solid #ccc;" />
-    <div style="font-size:12px; font-weight:bold; color:#111; margin-top:4px;">İ. Sezgin</div>
-    <div style="font-size:11px; color:#555;">Devlet & Güvenlik</div>
-  </div>
-  <div style="text-align:center; width:110px;">
-    <img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" style="width:90px; height:105px; object-fit:cover; border-radius:6px; border:1px solid #ccc;" />
-    <div style="font-size:12px; font-weight:bold; color:#111; margin-top:4px;">E. Pakdemirli</div>
-    <div style="font-size:11px; color:#555;">Ekonomi & Maliye</div>
-  </div>
-  <div style="text-align:center; width:110px;">
-    <img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" style="width:90px; height:105px; object-fit:cover; border-radius:6px; border:1px solid #ccc;" />
-    <div style="font-size:12px; font-weight:bold; color:#111; margin-top:4px;">N. Cevheri</div>
-    <div style="font-size:11px; color:#555;">Teşkilat & Anadolu</div>
-  </div>
-</div>
-
-- @cindoruk_menu: Hüsamettin Cindoruk (5 özellik)
-- @sezgin_menu: İsmet Sezgin (5 özellik)
-- @pakdemirli_menu: Ekrem Pakdemirli (5 özellik)
-- @cevheri_menu: Necmettin Cevheri (5 özellik)
-- @root.main: Kullanmadan ana ekrana dön
-
 @cindoruk_menu
 new-page: true
 
-<img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" style="width:100px; height:115px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
+<img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
 
 = Hüsamettin Cindoruk (Meclis & Uzlaşma)
 
@@ -50,9 +13,7 @@ new-page: true
 - @c1: Koalisyon kulisi yap (+Huzur, +Koalisyon uyumu)
 - @c2: Demokratikleşme paketi hazırla (+Kentli, +Kürt, -Milliyetçi)
 - @c3: Meclis kürsüsünden uzlaşma çağrısı (+Huzur, +Kentli)
-- @c4: Muhalefet liderleriyle yumuşama turu (+Huzur, +Ordu)
-- @c5: Anayasa değişiklik komisyonu kur (+Kentli, +İşçi, -Bütçe)
-- @menu: Danışmanlara geri dön
+- @root.main: Vazgeç, ana ekrana dön
 
 @c1
 choose-if: danisman_bekleme = 0
@@ -81,28 +42,10 @@ Meclis'teki yapıcı konuşma kamuoyunda tansiyonu düşürdü.
 
 - @root.main: Ana ekrana dön
 
-@c4
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; huzur += 5; ordu_iliskisi += 4
-
-Muhalefetle kurulan diyalog devlet kurumlarında da güven yarattı.
-
-- @root.main: Ana ekrana dön
-
-@c5
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; kentli_dyp += 4; isci_dyp += 4; butce -= 4
-
-1982 Anayasası'nın sivilleştirilmesi için komisyon kuruldu.
-
-- @root.main: Ana ekrana dön
-
 @sezgin_menu
 new-page: true
 
-<img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" style="width:100px; height:115px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
+<img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
 
 = İsmet Sezgin (Devlet & Güvenlik)
 
@@ -110,10 +53,8 @@ new-page: true
 
 - @s1: Genelkurmay ile doğrudan temas (+Ordu, +Milliyetçi)
 - @s2: Güvenlik ve terörle mücadele zirvesi (+Ordu, +Milliyetçi, -Kürt)
-- @s3: Valiler ve emniyet kararnamesi (+Huzur, +Ordu, -Bütçe)
-- @s4: Sınır güvenliği ve savunma ödeneği (+Milliyetçi, +Kırsal, -Bütçe)
-- @s5: MGK öncesi devlet bürokrasisi eşgüdümü (+Ordu, +Huzur)
-- @menu: Danışmanlara geri dön
+- @s3: MGK öncesi devlet bürokrasisi eşgüdümü (+Ordu, +Huzur)
+- @root.main: Vazgeç, ana ekrana dön
 
 @s1
 choose-if: danisman_bekleme = 0
@@ -136,24 +77,6 @@ Sert güvenlik politikası milliyetçi seçmende karşılık buldu, ancak bölge
 @s3
 choose-if: danisman_bekleme = 0
 unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; huzur += 6; ordu_iliskisi += 4; butce -= 4
-
-Emniyet ve mülki idarede yapılan atamalar asayişi güçlendirdi.
-
-- @root.main: Ana ekrana dön
-
-@s4
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; milliyetci_dyp += 5; kirsal_dyp += 3; butce -= 6
-
-Savunma harcamaları artırıldı; tabanda güçlü devlet algısı pekişti.
-
-- @root.main: Ana ekrana dön
-
-@s5
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
 on-arrival: danisman_bekleme = 4; ordu_iliskisi += 7; huzur += 4
 
 MGK toplantısı öncesi kritik başlıklarda ön mutabakat sağlandı.
@@ -163,7 +86,7 @@ MGK toplantısı öncesi kritik başlıklarda ön mutabakat sağlandı.
 @pakdemirli_menu
 new-page: true
 
-<img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" style="width:100px; height:115px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
+<img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
 
 = Ekrem Pakdemirli (Ekonomi & Maliye)
 
@@ -171,10 +94,8 @@ new-page: true
 
 - @p1: Kamu harcamalarını kıs (+Bütçe, -Enflasyon, -İşçi)
 - @p2: Özelleştirme ihalesi aç (+Bütçe, +Kentli, -İşçi)
-- @p3: İhracat ve sanayi teşvik paketi (+Kentli, -Enflasyon, -Bütçe)
-- @p4: Merkez Bankası ile sıkı para politikası (-Enflasyon, +Bütçe)
-- @p5: Vergi denetim seferberliği (+Bütçe, +İşçi, -Kentli)
-- @menu: Danışmanlara geri dön
+- @p3: Merkez Bankası ile sıkı para politikası (-Enflasyon, +Bütçe)
+- @root.main: Vazgeç, ana ekrana dön
 
 @p1
 choose-if: danisman_bekleme = 0
@@ -197,34 +118,16 @@ KİT özelleştirmeleri hazineye sıcak nakit getirdi, sendikalar eylem yaptı.
 @p3
 choose-if: danisman_bekleme = 0
 unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; kentli_dyp += 5; enflasyon -= 4; butce -= 4
-
-İhracatçı desteklendi, üretimde canlanma başladı.
-
-- @root.main: Ana ekrana dön
-
-@p4
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
 on-arrival: danisman_bekleme = 4; enflasyon -= 8; butce += 4
 
 Piyasalara güven veren sıkı para politikasıyla fiyat artışları yavaşladı.
 
 - @root.main: Ana ekrana dön
 
-@p5
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; butce += 8; isci_dyp += 3; kentli_dyp -= 5
-
-Kayıt dışı sermayeye yönelik denetimler vergi gelirini artırdı.
-
-- @root.main: Ana ekrana dön
-
 @cevheri_menu
 new-page: true
 
-<img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" style="width:100px; height:115px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
+<img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
 
 = Necmettin Cevheri (Teşkilat & Anadolu)
 
@@ -232,10 +135,8 @@ new-page: true
 
 - @v1: Tarım taban fiyatlarını yükselt (+Kırsal, -Bütçe)
 - @v2: Anadolu il başkanları mitingi (+Kırsal, +Muhafazakar)
-- @v3: Esnaf ve sanatkar kredi paketi (+Muhafazakar, +Kırsal, -Bütçe)
-- @v4: Güneydoğu kalkınma ve GAP ziyareti (+Kürt, +Kırsal, -Bütçe)
-- @v5: Parti içi küskünleri toparla (+Muhafazakar, +Milliyetçi, +Huzur)
-- @menu: Danışmanlara geri dön
+- @v3: Güneydoğu kalkınma ve GAP ziyareti (+Kürt, +Kırsal, -Bütçe)
+- @root.main: Vazgeç, ana ekrana dön
 
 @v1
 choose-if: danisman_bekleme = 0
@@ -258,26 +159,8 @@ Anadolu teşkilatları yeniden hareketlendi.
 @v3
 choose-if: danisman_bekleme = 0
 unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; muhafazakar_dyp += 6; kirsal_dyp += 4; butce -= 6
-
-Düşük faizli esnaf kredileri Anadolu çarşılarında memnuniyet yarattı.
-
-- @root.main: Ana ekrana dön
-
-@v4
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
 on-arrival: danisman_bekleme = 4; kurt_dyp += 7; kirsal_dyp += 4; butce -= 6
 
 GAP yatırımlarının hızlandırılması bölgede DYP'ye desteği artırdı.
-
-- @root.main: Ana ekrana dön
-
-@v5
-choose-if: danisman_bekleme = 0
-unavailable-subtitle: 4 aylık bekleme süresi dolmadı.
-on-arrival: danisman_bekleme = 4; muhafazakar_dyp += 4; milliyetci_dyp += 4; huzur += 4
-
-Eski kırgınlıklar onarıldı, parti tabanı kenetlendi.
 
 - @root.main: Ana ekrana dön

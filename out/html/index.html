@@ -393,5 +393,34 @@
             </footer>
         </div>
     </div>
-  </body>
+  <script>
+(function() {
+  function duzenleDanismanlar() {
+    var content = document.getElementById("content");
+    if (!content) return;
+    document.querySelectorAll("ul.choices li").forEach(function(li) {
+      if (li.textContent.indexOf("__DANISMAN_") !== -1) {
+        li.style.setProperty("display", "none", "important");
+      }
+    });
+    var kutu = content.querySelector(".danisman-kutu");
+    if (kutu && content.lastElementChild !== kutu) {
+      content.appendChild(kutu);
+    }
+  }
+  window.danismanAc = function(kod) {
+    var links = document.querySelectorAll("ul.choices li a");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].textContent.indexOf(kod) !== -1) {
+        links[i].click();
+        return;
+      }
+    }
+  };
+  var obs = new MutationObserver(duzenleDanismanlar);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", duzenleDanismanlar);
+})();
+</script>
+</body>
 </html>
