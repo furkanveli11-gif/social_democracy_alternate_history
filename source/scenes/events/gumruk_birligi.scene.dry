@@ -1,31 +1,30 @@
-title: Gümrük Birliği
-subtitle: Avrupa kapıyı araladı.
-new-page: true
+title: Gümrük Birliği ve CHP Birleşmesi
 tags: event
-view-if: year = 1995 and month >= 3 and gb_oldu = 0 and kriz_oldu = 1
-on-arrival: {!
-// Şubat 1995: SHP, CHP çatısı altında birleşti
-Q.chp = 1;
-if (Q.hukumet === "DYP-SHP") { Q.hukumet = "DYP-CHP"; }
-!}
+view-if: year = 1995 and month = 3 and gb_oldu = 0
+max-visits: 1
+on-arrival: gb_oldu = 1
 
-= Mart 1995
+= Gümrük Birliği Anlaşması (Mart 1995)
 
-SHP artık CHP çatısı altında. Masada Avrupa ile Gümrük Birliği var: anlaşırsan 1996 başında yürürlüğe girecek.
+Brüksel ile yürütülen uzun müzakereler sonuçlandı: Türkiye, Avrupa Birliği ile Gümrük Birliği anlaşmasını imzalama aşamasında. Aynı günlerde koalisyon ortağın SHP, Deniz Baykal liderliğindeki CHP ile birleşerek adını **CHP** yaptı.
 
-- @imzala: Gümrük Birliği'ni imzala
-- @ertele: Sanayiye zaman tanı, ertele
+Gümrük Birliği anlaşması sanayi ve ihracat için büyük bir kapı açıyor, ancak yerli üretici ve milliyetçi-muhafazakar çevreler tam üyelik garantisi olmadan atılan bu adıma temkinli.
+
+- @imzala: Anlaşmayı imzala ve Avrupa entegrasyonunu öne çıkar
+- @destekli: Anlaşmayı imzala ama yerli sanayi ve çiftçiye ek teşvik paketi aç
 
 @imzala
-on-arrival: gb_oldu = 1; kentli_dyp += 6; kirsal_dyp -= 2; isci_dyp -= 2; muhafazakar_dyp -= 2; butce -= 3; enflasyon -= 3
+on-arrival: kentli_dyp += 8; butce += 6; milliyetci_dyp -= 6; milliyetci_rp += 5; muhafazakar_dyp -= 4; huzur += 4
 
-Anlaşma tamam. Kentli seçmen memnun, korumaya alışkın sanayi tedirgin.
+Anlaşma imzalandı. Büyük şehirlerde ve iş dünyasında büyük destek gördün; ancak milliyetçi ve muhafazakar seçmen "egemenlik tavizi" eleştirisiyle RP'ye yaklaştı.
 
 - @root.main: Devam et
 
-@ertele
-on-arrival: gb_oldu = 1; kentli_dyp -= 6; muhafazakar_dyp += 3; huzur -= 2
+@destekli
+choose-if: butce >= 35
+unavailable-subtitle: Ek teşvik paketi için bütçe dengen yetersiz (Bütçe en az 35 olmalı).
+on-arrival: kentli_dyp += 6; kirsal_dyp += 4; milliyetci_dyp += 2; butce -= 10; huzur += 6
 
-Müzakere rafa kalktı. Avrupa ile ilişkiler soğudu.
+Anlaşma, yerli üreticiyi koruyan geçiş destekleriyle birlikte onaylandı. Hem kentli hem kırsal seçmen memnun kaldı, ancak bütçe üzerindeki yük arttı.
 
 - @root.main: Devam et

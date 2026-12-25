@@ -1,36 +1,38 @@
-title: 5 Nisan krizi
-subtitle: Döviz fırladı, rezervler eriyor.
-new-page: true
+title: 5 Nisan 1994 Ekonomik Krizi
 tags: event
-view-if: year = 1994 and month >= 4 and kriz_oldu = 0 and koalisyon_kuruldu = 1
+view-if: year = 1994 and month = 4 and kriz_oldu = 0
+max-visits: 1
+on-arrival: kriz_oldu = 1; enflasyon += 35; butce -= 20; huzur -= 12
 
-= Nisan 1994
+= 5 Nisan 1994 Ekonomik Krizi
 
-Türk lirası hızla değer kaybediyor. [? if ciller = 1 : Başbakan Çiller ?][? if ciller = 0 : Başbakan Demirel ?] bir karar vermek zorunda.
+Yüksek kamu açıkları, Merkez Bankası rezervlerinin erimesi ve kredi notunun düşürülmesiyle döviz kurları fırladı. Piyasalar kilitlendi, bankalar zor durumda ve yıllık enflasyon üç haneli rakamlara tırmanıyor.
 
-- @sert: Sert istikrar paketi ve IMF anlaşması
-- @yumusak: Zamları sınırlı tut, borçlanarak idare et
-- @sermaye: Yükü ek vergiyle yüksek gelirlilere kaydır
+Hükümetin acil bir istikrar paketi açıklaması şart. Her seçeneğin ağır bir siyasi faturası var.
 
-@sert
-on-arrival: kriz_oldu = 1; enflasyon += 40; butce += 15; huzur -= 15; isci_dyp -= 8; kentli_dyp -= 4; koalisyon_uyumu -= 10
+- @imf: Sert 5 Nisan Kararları (Devalüasyon, zamlar, ücret kısıntısı)
+- @vergi: Yükü yüksek gelirlilere ve sermayeye ek vergiyle kaydır
+- @borclan: Sert önlemleri ertele, yüksek faizle iç borçlanmaya git
 
-Devalüasyon, zamlar ve ücret kısıntısı açıklandı. Bütçe toparlanıyor, sokak öfkeli.
+@imf
+on-arrival: butce += 22; enflasyon -= 15; isci_dyp -= 10; kentli_dyp -= 6; isci_rp += 6; isci_dsp += 5; huzur -= 8
 
-- @root.main: Devam et
-
-@yumusak
-on-arrival: kriz_oldu = 1; enflasyon += 60; butce -= 15; huzur -= 5; kentli_dyp -= 6
-
-Günü kurtardın, ama piyasalar ikna olmadı.
+KİT ürünlerine büyük zamlar yapıldı, Türk Lirası sert biçimde devalüe edildi ve memur maaşları baskılandı. Bütçe nefes aldı ama dar gelirli seçmen hızla Refah Partisi ve DSP'ye yöneldi.
 
 - @root.main: Devam et
 
-@sermaye
-choose-if: koalisyon_uyumu >= 50
-unavailable-subtitle: Ortaklar arasında uyum buna yetmiyor.
-on-arrival: kriz_oldu = 1; enflasyon += 45; butce += 8; huzur -= 6; isci_dyp -= 2; kentli_dyp -= 7; koalisyon_uyumu -= 5
+@vergi
+choose-if: koalisyon_uyumu >= 50 or huzur >= 45
+unavailable-subtitle: Meclis ve sermaye direncini aşacak siyasi gücün yok.
+on-arrival: butce += 14; enflasyon -= 8; isci_dyp += 4; kentli_dyp -= 8; kentli_anap += 6
 
-Ek vergi Meclis'ten güçlükle geçti. İş çevreleri tepkili.
+Net aktif vergisi ve ek servet vergisi çıkarıldı. Emekçi kesimlerin tepkisi sınırlı kaldı ancak iş dünyası ve kentli orta sınıf hükümete sırt çevirdi.
+
+- @root.main: Devam et
+
+@borclan
+on-arrival: butce -= 10; enflasyon += 15; huzur += 2; kirsal_dyp += 2
+
+Sert zamlar ertelendi, hazine rekor faizlerle borçlandı. Kısa vadede sokak sakin kaldı ama bütçe deliği ve enflasyon büyümeye devam etti.
 
 - @root.main: Devam et

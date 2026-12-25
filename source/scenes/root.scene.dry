@@ -16,20 +16,24 @@ Q.shp_sandalye = 88;
 Q.rp_sandalye = 62;
 Q.dsp_sandalye = 7;
 
-// Göstergeler (oyun dengesi için varsayım, 0-100)
+// Göstergeler (0-100)
 Q.enflasyon = 66;
 Q.butce = 40;
 Q.ordu_iliskisi = 60;
 Q.huzur = 50;
 
-// Seçmen grubu destekleri (DYP, varsayım)
-Q.kirsal_dyp = 38;
-Q.kentli_dyp = 24;
-Q.isci_dyp = 18;
-Q.muhafazakar_dyp = 25;
-Q.kurt_dyp = 15;
+// 6 Seçmen grubu (DYP, ANAP, SHP/CHP, RP, DSP)
+Q.kirsal_dyp = 36; Q.kirsal_anap = 24; Q.kirsal_shp = 14; Q.kirsal_rp = 18; Q.kirsal_dsp = 8;
+Q.kentli_dyp = 24; Q.kentli_anap = 28; Q.kentli_shp = 24; Q.kentli_rp = 10; Q.kentli_dsp = 14;
+Q.isci_dyp = 18; Q.isci_anap = 16; Q.isci_shp = 30; Q.isci_rp = 16; Q.isci_dsp = 20;
+Q.muhafazakar_dyp = 22; Q.muhafazakar_anap = 20; Q.muhafazakar_shp = 6; Q.muhafazakar_rp = 46; Q.muhafazakar_dsp = 6;
+Q.milliyetci_dyp = 26; Q.milliyetci_anap = 22; Q.milliyetci_shp = 6; Q.milliyetci_rp = 38; Q.milliyetci_dsp = 8;
+Q.kurt_dyp = 16; Q.kurt_anap = 14; Q.kurt_shp = 42; Q.kurt_rp = 24; Q.kurt_dsp = 4;
 
-// Hükümet
+// Başlangıç tahmini oy oranları
+Q.dyp_oy = 27; Q.anap_oy = 24; Q.shp_oy = 21; Q.rp_oy = 17; Q.dsp_oy = 11;
+
+// Hükümet ve olay bayrakları
 Q.hukumet = "henüz yok";
 Q.koalisyon_uyumu = 0;
 Q.koalisyon_kuruldu = 0;
@@ -39,7 +43,9 @@ Q.final_oldu = 0;
 
 = Ankara, Kasım 1991
 
-20 Ekim seçimlerinde DYP birinci parti oldu, ama tek başına iktidar olacak çoğunluğu yok.
+20 Ekim 1991 genel seçimlerinde Süleyman Demirel liderliğindeki DYP %27,03 oyla birinci parti oldu, ancak 450 sandalyeli Meclis'te tek başına hükümet kuracak çoğunluğa ulaşamadı.
+
+Enflasyon %66 seviyesinde, bütçe açık veriyor ve kamuoyu istikrarlı bir hükümet bekliyor.
 
 - @main: Devam et
 
@@ -48,7 +54,7 @@ new-page: true
 
 = [+ month +]/[+ year +]
 
-Hükümet: [+ hukumet +]
+Hükümet: **[+ hukumet +]**
 
 Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] | Huzur: [+ huzur +]
 
@@ -64,9 +70,51 @@ var hedef = !Q.ozal_oldu ? [1993, 4] : !Q.kriz_oldu ? [1994, 4] : !Q.gb_oldu ? [
 while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
     Q.month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-    Q.enflasyon += (Q.butce < 40) ? 0.5 : -0.2;
+
+    // Göstergelerin birbirine etkisi
+    if (Q.butce < 30) { Q.enflasyon += 0.8; }
+    else if (Q.butce < 45) { Q.enflasyon += 0.3; }
+    else { Q.enflasyon -= 0.3; }
+
+    // Yüksek enflasyon işçi ve kentli seçmeni DYP'den koparır
+    if (Q.enflasyon > 70) {
+        Q.isci_dyp = Math.max(5, Q.isci_dyp - 0.4);
+        Q.kentli_dyp = Math.max(5, Q.kentli_dyp - 0.3);
+        Q.isci_rp += 0.3;
+        Q.isci_dsp += 0.2;
+        Q.huzur = Math.max(10, Q.huzur - 0.3);
+    }
+
+    // Düşük huzur kırsal, muhafazakar ve milliyetçi seçmeni etkiler
+    if (Q.huzur < 40) {
+        Q.kirsal_dyp = Math.max(5, Q.kirsal_dyp - 0.3);
+        Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.4);
+        Q.muhafazakar_rp += 0.4;
+        Q.milliyetci_rp += 0.3;
+    }
+
+    // Ordu ilişkisi zayıflarsa milliyetçi seçmen uzaklaşır
+    if (Q.ordu_iliskisi < 45) {
+        Q.milliyetci_dyp = Math.max(5, Q.milliyetci_dyp - 0.3);
+        Q.milliyetci_anap += 0.2;
+    }
 }
-Q.enflasyon = Math.round(Q.enflasyon);
+Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
+Q.huzur = Math.round(Math.max(0, Math.min(100, Q.huzur)));
+Q.butce = Math.round(Math.max(0, Math.min(100, Q.butce)));
+
+// 6 grup için ağırlıklı oy hesabı (Kırsal %25, Kentli %20, İşçi %18, Muhafazakar %14, Milliyetçi %13, Kürt %10)
+var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
+var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp'];
+var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0 };
+for (var g of gruplar) {
+    var gTop = 0;
+    for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);
+    if (gTop > 0) {
+        for (var p of partiler) toplamlar[p] += ((Math.max(0, Q[g[0] + '_' + p] || 0) / gTop) * 100) * g[1];
+    }
+}
+for (var p of partiler) Q[p + '_oy'] = Math.round(toplamlar[p]);
 !}
 go-to: main
 
@@ -77,7 +125,9 @@ var hedef = !Q.susurluk_oldu ? [1996, 11] : [1997, 2];
 while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
     Q.month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+    if (Q.ordu_iliskisi < 40) { Q.huzur = Math.max(10, Q.huzur - 0.5); }
 }
+Q.huzur = Math.round(Q.huzur);
 !}
 go-to: main
 
@@ -90,6 +140,6 @@ while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
     if (Q.month > 12) { Q.month = 1; Q.year += 1; }
     Q.enflasyon += (Q.butce < 40) ? 0.4 : -0.2;
 }
-Q.enflasyon = Math.round(Q.enflasyon);
+Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
 !}
 go-to: main
