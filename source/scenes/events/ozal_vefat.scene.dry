@@ -12,7 +12,7 @@ Cumhurbaşkanı Turgut Özal hayatını kaybetti. Gözler Demirel'de.
 - @kal: Demirel başbakanlıkta kalsın
 
 @aday
-on-arrival: ozal_oldu = 1; month = 5; huzur += 3; koalisyon_uyumu -= 10
+on-arrival: ozal_oldu = 1; ciller = 1; month = 5; huzur += 3; koalisyon_uyumu -= 10
 
 Demirel cumhurbaşkanı seçildi. DYP'de genel başkanlık yarışını Tansu Çiller kazanacak.
 

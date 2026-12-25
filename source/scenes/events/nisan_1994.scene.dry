@@ -1,0 +1,36 @@
+title: 5 Nisan krizi
+subtitle: Döviz fırladı, rezervler eriyor.
+new-page: true
+tags: event
+view-if: year = 1994 and month >= 4 and kriz_oldu = 0 and koalisyon_kuruldu = 1
+
+= Nisan 1994
+
+Türk lirası hızla değer kaybediyor. [? if ciller = 1 : Başbakan Çiller ?][? if ciller = 0 : Başbakan Demirel ?] bir karar vermek zorunda.
+
+- @sert: Sert istikrar paketi ve IMF anlaşması
+- @yumusak: Zamları sınırlı tut, borçlanarak idare et
+- @sermaye: Yükü ek vergiyle yüksek gelirlilere kaydır
+
+@sert
+on-arrival: kriz_oldu = 1; enflasyon += 40; butce += 15; huzur -= 15; isci_dyp -= 8; kentli_dyp -= 4; koalisyon_uyumu -= 10
+
+Devalüasyon, zamlar ve ücret kısıntısı açıklandı. Bütçe toparlanıyor, sokak öfkeli.
+
+- @root.main: Devam et
+
+@yumusak
+on-arrival: kriz_oldu = 1; enflasyon += 60; butce -= 15; huzur -= 5; kentli_dyp -= 6
+
+Günü kurtardın, ama piyasalar ikna olmadı.
+
+- @root.main: Devam et
+
+@sermaye
+choose-if: koalisyon_uyumu >= 50
+unavailable-subtitle: Ortaklar arasında uyum buna yetmiyor.
+on-arrival: kriz_oldu = 1; enflasyon += 45; butce += 8; huzur -= 6; isci_dyp -= 2; kentli_dyp -= 7; koalisyon_uyumu -= 5
+
+Ek vergi Meclis'ten güçlükle geçti. İş çevreleri tepkili.
+
+- @root.main: Devam et

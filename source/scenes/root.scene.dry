@@ -55,10 +55,11 @@ Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] |
 - @ilerle: Sonraki gelişmeye kadar ilerle
 
 @ilerle
-view-if: koalisyon_kuruldu = 1 and ozal_oldu = 0
+view-if: koalisyon_kuruldu = 1 and kriz_oldu = 0
 on-arrival: {!
-// Özal'ın vefatına (Nisan 1993) kadar ay ay ilerle
-while (Q.year < 1993 || (Q.year === 1993 && Q.month < 4)) {
+// Sıradaki olayın yılına kadar (Nisan) ay ay ilerle
+var hedef = Q.ozal_oldu ? 1994 : 1993;
+while (Q.year < hedef || (Q.year === hedef && Q.month < 4)) {
     Q.month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; }
     // Oyun dengesi varsayımı: bütçe zayıfsa enflasyon yükselir
