@@ -1,0 +1,33 @@
+title: 24 Aralık 1995 seçimi
+subtitle: Sandık vakti.
+new-page: true
+tags: event
+view-if: year = 1995 and month >= 12 and secim_oldu = 0 and gb_oldu = 1
+on-arrival: {!
+// Seçmen grubu ağırlıkları ve oy formülü oyun dengesi varsayımıdır
+var fark = 0.35 * (Q.kirsal_dyp - 38) + 0.25 * (Q.kentli_dyp - 24) + 0.20 * (Q.isci_dyp - 18)
+         + 0.12 * (Q.muhafazakar_dyp - 25) + 0.08 * (Q.kurt_dyp - 15);
+// Tarihsel yola yakın oynanınca sonuç gerçeğe (%19,2 ve 135 sandalye) yaklaşır
+var oy = Math.max(10, Math.min(35, 19.2 + 0.8 * (fark + 1.64)));
+var dyp = Math.round(135 + 9 * (oy - 19.2));
+// Kalan sandalyeler diğer partilere gerçek 1995 oranlarıyla dağıtılır
+var kalan = 550 - dyp;
+Q.rp_sandalye = Math.round(kalan * 158 / 415);
+Q.anap_sandalye = Math.round(kalan * 132 / 415);
+Q.dsp_sandalye = Math.round(kalan * 76 / 415);
+Q.shp_sandalye = kalan - Q.rp_sandalye - Q.anap_sandalye - Q.dsp_sandalye;
+Q.dyp_sandalye = dyp;
+Q.dyp_oy = Math.round(oy * 10) / 10;
+Q.secim_oldu = 1;
+Q.hukumet = "seçim sonrası, henüz yok";
+!}
+
+= Seçim sonuçları
+
+DYP oyu: %[+ dyp_oy +]
+
+RP [+ rp_sandalye +] | DYP [+ dyp_sandalye +] | ANAP [+ anap_sandalye +] | DSP [+ dsp_sandalye +] | CHP [+ shp_sandalye +]
+
+MHP %10 barajını aşamadı. Hiçbir parti 550 sandalyelik Meclis'te tek başına çoğunlukta değil.
+
+- @root.main: Pazarlık masasına dön

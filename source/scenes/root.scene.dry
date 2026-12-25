@@ -55,10 +55,10 @@ Enflasyon: %[+ enflasyon +] | Bütçe: [+ butce +] | Ordu: [+ ordu_iliskisi +] |
 - @ilerle: Sonraki gelişmeye kadar ilerle
 
 @ilerle
-view-if: koalisyon_kuruldu = 1 and gb_oldu = 0
+view-if: koalisyon_kuruldu = 1 and secim_oldu = 0
 on-arrival: {!
 // Sıradaki olayın tarihine kadar ay ay ilerle
-var hedef = !Q.ozal_oldu ? [1993, 4] : !Q.kriz_oldu ? [1994, 4] : [1995, 3];
+var hedef = !Q.ozal_oldu ? [1993, 4] : !Q.kriz_oldu ? [1994, 4] : !Q.gb_oldu ? [1995, 3] : [1995, 12];
 while (Q.year < hedef[0] || (Q.year === hedef[0] && Q.month < hedef[1])) {
     Q.month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; }
