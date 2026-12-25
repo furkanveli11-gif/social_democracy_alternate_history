@@ -4,66 +4,143 @@ new-page: true
 @menu
 view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and (secim_oldu = 0 or yeni_hukumet = 1)
 new-page: true
+on-arrival: {!
+Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1) ? 1 : 0;
+Q.ay_gundem = (Q.year * 12 + Q.month) % 4;
+Q.ilerle_adim = 1;
+!}
 
 = [+ month +]/[+ year +] — Aylık Gündem
 
-Bu ay hükümetin ve partinin önceliği ne olacak? (Seçimin ardından takvim 1 ay ilerler.)
+[? if iktidarda = 1 : **Konum:** İktidar ([+ hukumet +]) ?][? if iktidarda = 0 : **Konum:** Muhalefet (Hükümet: [+ hukumet +]) ?]
 
-- @ekonomi: Mali disiplin ve enflasyonla mücadele (+Bütçe, -Enflasyon, -İşçi)
-- @miting: Anadolu mitingleri ve teşkilat turu (+Kırsal, +Milliyetçi, -Bütçe)
-- @sosyal: İşçi ve memura ek iyileştirme (+İşçi, +Huzur, -Bütçe)
-- @diplomasi: Meclis ve bürokrasi temasları (+Ordu, +Huzur, +Kentli)
-- @bekle: Gündemi izle, mevcut politikayı koru (Dengeli 1 ay)
+[? if iktidarda = 1 and ay_gundem = 0 : **Bu ayın başlığı — Kamu Maliyesi ve Çalışma Hayatı:** Sendikalar zam talebiyle sokakta, Hazine ise açıkların büyüdüğü uyarısını yapıyor. ?]
+[? if iktidarda = 1 and ay_gundem = 1 : **Bu ayın başlığı — Anadolu ve Tarım:** Çiftçi birlikleri taban fiyatların ve mazot desteklerinin artırılmasını bekliyor. ?]
+[? if iktidarda = 1 and ay_gundem = 2 : **Bu ayın başlığı — Güvenlik ve Bürokrasi:** MGK öncesi devlet kurumları arasındaki eşgüdüm ve güvenlik politikası gündemde. ?]
+[? if iktidarda = 1 and ay_gundem = 3 : **Bu ayın başlığı — Medya ve Koalisyon Dengesi:** Gazeteler koalisyon içi çatlakları manşete taşıyor, kamuoyu güven arıyor. ?]
+[? if iktidarda = 0 : **Muhalefet Gündemi:** Hükümet dışındasın. Bu ay parti stratejini belirle ve seçmen tabanını gelecek seçime hazırla. ?]
+
+- @ik_maliye_sik: Sıkı maliye uygula, kamu harcamalarını kıs (+Bütçe, -Enflasyon, -İşçi)
+- @ik_maliye_zam: İşçi ve memura ek zam ver (+İşçi, +Huzur, -Bütçe)
+- @ik_tarim_destek: Tarım taban fiyatlarını yükselt (+Kırsal, +Muhafazakar, -Bütçe)
+- @ik_tarim_miting: Anadolu mitingleriyle tabanı motive et (+Kırsal, +Milliyetçi)
+- @ik_guvenlik_ordu: Genelkurmay ve bürokrasiyle uyumu artır (+Ordu, +Milliyetçi)
+- @ik_guvenlik_demokrasi: Sivil siyaset ve yerel diyalog vurgusu yap (+Kentli, +Kürt, -Milliyetçi)
+- @ik_medya_uzlas: Koalisyon ortağıyla ortak basın toplantısı düzenle (+Huzur, +Kentli)
+- @ik_medya_sert: DYP'nin kendi çizgisini sertçe vurgula (+Milliyetçi, +Muhafazakar, -Huzur)
+- @muh_sert: Meclis kürsüsünden hükümete sert yüklen (+Kırsal, +Milliyetçi, -Huzur)
+- @muh_ekonomi: Alternatif ekonomi ve enflasyon programı açıkla (+Kentli, +İşçi)
+- @muh_teskilat: Anadolu il teşkilatlarını yenile ve saha turu yap (+Kırsal, +Muhafazakar)
+- @muh_birlik: Merkez sağda birlik ve istikrar çağrısı yap (+Kentli, +Huzur)
+- @hizli_ilerle: Sakin dönemi geç — 3 ay hızlı ilerle (Tarihsel olayda otomatik durur)
 - @root.main: Geri dön
 
-@ekonomi
-on-arrival: butce += 3; enflasyon -= 2; isci_dyp -= 2
+@ik_maliye_sik
+view-if: iktidarda = 1 and ay_gundem = 0
+on-arrival: butce += 4; enflasyon -= 3; isci_dyp -= 2; ilerle_adim = 1
 go-to: ay_ilerlet
 
-@miting
-on-arrival: kirsal_dyp += 3; milliyetci_dyp += 2; butce -= 2
+@ik_maliye_zam
+view-if: iktidarda = 1 and ay_gundem = 0
+on-arrival: isci_dyp += 4; huzur += 3; butce -= 4; ilerle_adim = 1
 go-to: ay_ilerlet
 
-@sosyal
-on-arrival: isci_dyp += 3; huzur += 3; butce -= 3
+@ik_tarim_destek
+view-if: iktidarda = 1 and ay_gundem = 1
+on-arrival: kirsal_dyp += 4; muhafazakar_dyp += 2; butce -= 4; ilerle_adim = 1
 go-to: ay_ilerlet
 
-@diplomasi
-on-arrival: ordu_iliskisi += 3; huzur += 2; kentli_dyp += 2
+@ik_tarim_miting
+view-if: iktidarda = 1 and ay_gundem = 1
+on-arrival: kirsal_dyp += 2; milliyetci_dyp += 3; ilerle_adim = 1
 go-to: ay_ilerlet
 
-@bekle
-on-arrival: huzur += 1
+@ik_guvenlik_ordu
+view-if: iktidarda = 1 and ay_gundem = 2
+on-arrival: ordu_iliskisi += 4; milliyetci_dyp += 3; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@ik_guvenlik_demokrasi
+view-if: iktidarda = 1 and ay_gundem = 2
+on-arrival: kentli_dyp += 3; kurt_dyp += 4; milliyetci_dyp -= 2; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@ik_medya_uzlas
+view-if: iktidarda = 1 and ay_gundem = 3
+on-arrival: huzur += 4; kentli_dyp += 2; koalisyon_uyumu += 4; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@ik_medya_sert
+view-if: iktidarda = 1 and ay_gundem = 3
+on-arrival: milliyetci_dyp += 3; muhafazakar_dyp += 3; huzur -= 2; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@muh_sert
+view-if: iktidarda = 0
+on-arrival: kirsal_dyp += 3; milliyetci_dyp += 3; huzur -= 2; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@muh_ekonomi
+view-if: iktidarda = 0
+on-arrival: kentli_dyp += 3; isci_dyp += 3; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@muh_teskilat
+view-if: iktidarda = 0
+on-arrival: kirsal_dyp += 3; muhafazakar_dyp += 3; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@muh_birlik
+view-if: iktidarda = 0
+on-arrival: kentli_dyp += 2; huzur += 3; ilerle_adim = 1
+go-to: ay_ilerlet
+
+@hizli_ilerle
+on-arrival: ilerle_adim = 3
 go-to: ay_ilerlet
 
 @ay_ilerlet
 on-arrival: {!
-Q.month += 1;
-if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-if (Q.danisman_bekleme > 0) Q.danisman_bekleme -= 1;
+var olaylar = [
+    [1993, 4], [1994, 4], [1995, 3], [1995, 12],
+    [1996, 11], [1997, 2], [1999, 4], [1999, 8],
+    [2001, 2], [2002, 11]
+];
+var adim = Q.ilerle_adim || 1;
+for (var k = 0; k < adim; k++) {
+    Q.month += 1;
+    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+    if (Q.danisman_bekleme > 0) Q.danisman_bekleme -= 1;
 
-if (Q.butce < 30) { Q.enflasyon += 0.8; }
-else if (Q.butce < 45) { Q.enflasyon += 0.3; }
-else { Q.enflasyon -= 0.3; }
+    if (Q.butce < 30) { Q.enflasyon += 0.8; }
+    else if (Q.butce < 45) { Q.enflasyon += 0.3; }
+    else { Q.enflasyon -= 0.3; }
 
-if (Q.enflasyon > 70) {
-    Q.isci_dyp = Math.max(4, Q.isci_dyp - 0.5);
-    Q.kentli_dyp = Math.max(4, Q.kentli_dyp - 0.4);
-    Q.isci_rp += 0.4;
-    Q.isci_dsp += 0.3;
-    Q.huzur = Math.max(10, Q.huzur - 0.4);
-}
+    if (Q.enflasyon > 70) {
+        Q.isci_dyp = Math.max(4, Q.isci_dyp - 0.5);
+        Q.kentli_dyp = Math.max(4, Q.kentli_dyp - 0.4);
+        Q.isci_rp += 0.4;
+        Q.isci_dsp += 0.3;
+        Q.huzur = Math.max(10, Q.huzur - 0.4);
+    }
 
-if (Q.huzur < 40) {
-    Q.kirsal_dyp = Math.max(4, Q.kirsal_dyp - 0.4);
-    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.5);
-    Q.muhafazakar_rp += 0.5;
-    Q.milliyetci_mhp += 0.6;
-}
+    if (Q.huzur < 40) {
+        Q.kirsal_dyp = Math.max(4, Q.kirsal_dyp - 0.4);
+        Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.5);
+        Q.muhafazakar_rp += 0.5;
+        Q.milliyetci_mhp += 0.6;
+    }
 
-if (Q.ordu_iliskisi < 45) {
-    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.4);
-    Q.milliyetci_mhp += 0.4;
+    if (Q.ordu_iliskisi < 45) {
+        Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.4);
+        Q.milliyetci_mhp += 0.4;
+    }
+
+    var olayGeldi = false;
+    for (var o of olaylar) {
+        if (Q.year === o[0] && Q.month === o[1]) { olayGeldi = true; break; }
+    }
+    if (olayGeldi) break;
 }
 
 Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));

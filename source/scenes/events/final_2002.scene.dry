@@ -34,12 +34,12 @@ Q.alternatif_son = (Q.dyp_oy >= 10) ? 1 : 0;
 On bir yıllık fırtınalı bir dönemin ardından sandıklar açıldı.
 
 **Final Oy ve Sandalye Dağılımı (%10 Barajlı):**
-- **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
-- **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
-- **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
-- **RP/Geleneği:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
-- **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
-- **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
+• **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
+• **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
+• **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
+• **RP/Geleneği:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
+• **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
+• **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
 
 [? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %[+ dyp_oy +] oyla %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
 [? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %[+ dyp_oy +] ile %10 barajının altında kaldı; Türkiye siyasetinde yepyeni bir dönem başladı. ?]

@@ -7,23 +7,23 @@ is-special: true
 **Hükümet:** [+ hukumet +]
 
 **Göstergeler**
-- Enflasyon: %[+ enflasyon +]
-- Bütçe Dengesi: [+ butce +]/100
-- Ordu İlişkisi: [+ ordu_iliskisi +]/100
-- Toplumsal Huzur: [+ huzur +]/100
+• Enflasyon: %[+ enflasyon +]
+• Bütçe Dengesi: [+ butce +]/100
+• Ordu İlişkisi: [+ ordu_iliskisi +]/100
+• Toplumsal Huzur: [+ huzur +]/100
 
 **Meclis Sandalyeleri**
-- DYP: [+ dyp_sandalye +]
-- ANAP: [+ anap_sandalye +]
-- [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]
-- RP: [+ rp_sandalye +]
-- DSP: [+ dsp_sandalye +]
-- MHP: [+ mhp_sandalye +]
+• DYP: [+ dyp_sandalye +]
+• ANAP: [+ anap_sandalye +]
+• [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]
+• RP: [+ rp_sandalye +]
+• DSP: [+ dsp_sandalye +]
+• MHP: [+ mhp_sandalye +]
 
 **Güncel Anket (Tahmini Oy)**
-- DYP: %[+ dyp_oy +]
-- ANAP: %[+ anap_oy +]
-- [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: %[+ shp_oy +]
-- RP: %[+ rp_oy +]
-- DSP: %[+ dsp_oy +]
-- MHP: %[+ mhp_oy +]
+• DYP: %[+ dyp_oy +]
+• ANAP: %[+ anap_oy +]
+• [? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: %[+ shp_oy +]
+• RP: %[+ rp_oy +]
+• DSP: %[+ dsp_oy +]
+• MHP: %[+ mhp_oy +]
