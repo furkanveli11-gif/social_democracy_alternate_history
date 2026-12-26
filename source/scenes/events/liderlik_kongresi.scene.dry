@@ -1,0 +1,95 @@
+title: DYP Olağanüstü Liderlik Kongresi
+new-page: true
+tags: event
+view-if: (kongre_istegi = 1 or parti_birligi <= 30) and year * 12 + month >= lider_kongre_sonraki
+on-arrival: {!
+Q.kongre_krizi=Q.parti_birligi<=30?1:0;
+Q.kongre_istegi=0;
+Q.lider_kongre_sonraki=Q.year*12+Q.month+12;
+Q.s_kongre=Q.year*12+Q.month+6;
+!}
+
+= DYP Olağanüstü Kongresi
+
+**Genel başkan:** [+ dyp_lider +] | **Parti birliği:** [+ parti_birligi +]/100
+
+Teşkilatçılar: [+ kanat_teskilat +] — Yenilikçiler: [+ kanat_yenilik +] — Devletçiler: [+ kanat_devlet +]
+
+[? if kongre_krizi = 1 : Parti içi gerilim kritik noktaya ulaştı. Delegeler yönetimde değişim veya uzlaşma talep ediyor. ?]
+
+Kanat memnuniyeti, adayın kongrede yeterli destek bulup bulamayacağını belirler. Cumhurbaşkanlığına geçmiş Demirel yeniden aday olamaz.
+
+- @mevcut: Mevcut liderle devam et, yönetimde uzlaşmaya git
+- @ciller: Tansu Çiller'i genel başkanlığa getir
+- @toptan: Köksal Toptan'ı genel başkanlığa getir
+- @demirel: Süleyman Demirel'i yeniden genel başkanlığa getir
+- @agar: Mehmet Ağar'ı genel başkanlığa getir
+- @ertele: Delegelerin taleplerini reddet ve yönetimi değiştirme
+
+@mevcut
+subtitle: Kanatlar arasında dengeli temsil; kısa vadede istikrar.
+on-arrival: parti_birligi += 18; kanat_teskilat += 6; kanat_yenilik += 6; kanat_devlet += 6
+
+Mevcut genel başkan güven tazeledi ve farklı kanatlar yönetimde temsil edildi.
+
+- @root.main: Devam et
+
+@ciller
+view-if: year >= 1993 and lider_kimlik != 2
+choose-if: kanat_yenilik >= 35
+unavailable-subtitle: Yenilikçi delegelerin en az 35 desteği gerekli.
+subtitle: Kentli seçmen ve ekonomi kadrolarında güçlenme; teşkilatla yeniden uzlaşma gerekir.
+on-arrival: dyp_lider = "Tansu Çiller"; lider_kimlik = 2; parti_birligi += 12; kanat_yenilik += 20; kanat_teskilat -= 8; kentli_dyp += 4; isci_dyp += 2
+
+Tansu Çiller genel başkan seçildi.
+
+- @root.main: Devam et
+
+@toptan
+view-if: year >= 1993 and lider_kimlik != 3
+choose-if: kanat_teskilat >= 35
+unavailable-subtitle: Teşkilat delegelerinin en az 35 desteği gerekli.
+subtitle: Anadolu teşkilatıyla yakınlaşma; modernleşme talepleri karşılıksız kalabilir.
+on-arrival: dyp_lider = "Köksal Toptan"; lider_kimlik = 3; parti_birligi += 12; kanat_teskilat += 20; kanat_yenilik -= 8; kirsal_dyp += 4; muhafazakar_dyp += 2
+
+Köksal Toptan genel başkan seçildi.
+
+- @root.main: Devam et
+
+@demirel
+view-if: demirel_cankaya = 0 and lider_kimlik != 1 and year < 2000
+choose-if: kanat_teskilat >= 40
+unavailable-subtitle: Teşkilat desteği en az 40 olmalı.
+subtitle: Tecrübeli ve geleneksel liderliğe geri dönüş.
+on-arrival: dyp_lider = "Süleyman Demirel"; lider_kimlik = 1; parti_birligi += 16; kanat_teskilat += 12; kanat_devlet += 5; kanat_yenilik -= 4; kirsal_dyp += 3
+
+Süleyman Demirel genel başkanlığa geri döndü.
+
+- @root.main: Devam et
+
+@agar
+view-if: year >= 1997 and lider_kimlik != 4
+choose-if: kanat_devlet >= 35
+unavailable-subtitle: Devletçi delegelerin en az 35 desteği gerekli.
+subtitle: Güvenlik ve devlet tecrübesi öne çıkar; diğer kanatlarla gerilim artabilir.
+on-arrival: dyp_lider = "Mehmet Ağar"; lider_kimlik = 4; parti_birligi += 10; kanat_devlet += 20; kanat_yenilik -= 8; milliyetci_dyp += 4; kentli_dyp -= 2
+
+Mehmet Ağar genel başkan seçildi.
+
+- @root.main: Devam et
+
+@ertele
+view-if: kongre_krizi = 1
+on-arrival: {!
+Q.parti_birligi-=10; Q.kanat_teskilat-=8; Q.kanat_yenilik-=8; Q.kanat_devlet-=5;
+Q.kirsal_dyp-=3; Q.kentli_dyp-=3;
+Q.kirsal_anap+=3; Q.kentli_anap+=3;
+Q.kongre_istifa=Q.secim_oldu?Math.min(4,Q.dyp_sandalye||0):0;
+Q.dyp_sandalye-=Q.kongre_istifa; Q.anap_sandalye+=Q.kongre_istifa;
+!}
+
+Parti yönetiminin tutumu bazı delegeleri küstürdü. Teşkilat içindeki kopuşlar ANAP'a yaradı.
+
+[? if kongre_istifa > 0 : **[+ kongre_istifa +] milletvekili** DYP'den ayrılarak ANAP'a geçti. ?]
+
+- @root.main: Devam et

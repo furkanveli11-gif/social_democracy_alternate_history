@@ -31,5 +31,5 @@ go-to: root.main
 
 @olmadi
 view-if: gecti = 0
-on-arrival: hukumet = "henüz yok"; koalisyon_kuruldu = 0; koalisyon_uyumu = 0
+on-arrival: hukumet = "henüz yok"; hukumet_uyeleri = ""; hukumet_cogunluk = 0; koalisyon_kuruldu = 0; koalisyon_uyumu = 0
 go-to: koalisyon_1991

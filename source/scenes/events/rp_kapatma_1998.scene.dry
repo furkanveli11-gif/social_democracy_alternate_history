@@ -1,0 +1,33 @@
+title: Refah Partisi'nin Kapatılması
+new-page: true
+tags: event
+view-if: year * 12 + month >= 1998 * 12 + 1 and rp_kapandi = 0
+on-arrival: {!
+Q.rp_kapandi=1; Q.rp_ad="FP";
+if(Q.hukumet && Q.hukumet.indexOf('RP')!==-1) Q.hukumet=Q.hukumet.replace('RP','FP');
+!}
+
+= Ocak 1998 — Merkez Sağda Yeni Dengeler
+
+Refah Partisi kapatıldı. Siyasi hareketin önemli bir bölümü Fazilet Partisi çatısı altında yeniden örgütleniyor. Oyunda bu geçiş mevcut parti geleneğinin devamı olarak temsil edilir; Meclis'teki destek bir anda yok olmaz.
+
+DYP'nin vereceği siyasi tepki, parti kanatlarının ve seçmen tabanının geleceğini etkileyecek.
+
+- @uzlasi: Hukuk devleti ve demokratik temsil vurgusu yap
+- @mesafe: DYP'nin bağımsız merkez sağ kimliğini öne çıkar
+- @taban: Geleneksel merkez sağ teşkilatıyla görüşmeleri yoğunlaştır
+
+@uzlasi
+on-arrival: kanat_yenilik += 5; kanat_devlet -= 3; huzur += 3; kentli_dyp += 2; muhafazakar_dyp += 1
+
+- @root.main: Devam et
+
+@mesafe
+on-arrival: kanat_devlet += 5; kanat_teskilat -= 2; kentli_dyp += 2; milliyetci_dyp += 2
+
+- @root.main: Devam et
+
+@taban
+on-arrival: kanat_teskilat += 6; kanat_yenilik -= 4; kirsal_dyp += 2; muhafazakar_dyp += 3; muhafazakar_rp -= 2
+
+- @root.main: Devam et

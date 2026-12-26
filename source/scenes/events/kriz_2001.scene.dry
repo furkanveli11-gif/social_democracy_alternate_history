@@ -11,12 +11,15 @@ Q.huzur -= 10;
 
 = Şubat 2001 Ekonomik Krizi
 
-MGK toplantısında yaşanan anayasa kitapçığı geriliminin ardından piyasalar çöktü. Gecelik faizler rekor kırdı, Türk Lirası dalgalanmaya bırakıldı. Hükümet ekonomiyi toparlamak için Kemal Derviş'i göreve çağırdı.
+MGK toplantısında yaşanan anayasa kitapçığı geriliminin ardından piyasalar çöktü. Gecelik faizler rekor kırdı, Türk Lirası dalgalanmaya bırakıldı. Ekonomi yönetiminde kapsamlı bir reform programı tartışılıyor.
 
+- @reform_hukumet: Bankacılık reformu ve mali disiplin paketi uygula
+- @sosyal_oncelik: Sosyal destek odaklı istikrar paketi hazırla
 - @erken_secim: Derhal erken seçim çağrısı yap
 - @reform: Bankacılık ve ekonomi reformlarına şartlı destek ver
 
 @erken_secim
+view-if: iktidarda = 0
 on-arrival: huzur -= 5; kirsal_dyp += 3
 
 Erken seçim talebi meydanlarda karşılık buldu, ancak ekonomideki belirsizlik derinleşti.
@@ -24,8 +27,28 @@ Erken seçim talebi meydanlarda karşılık buldu, ancak ekonomideki belirsizlik
 - @root.main: Devam et
 
 @reform
+view-if: iktidarda = 0
 on-arrival: butce += 8; enflasyon -= 5; huzur += 3
 
 Kritik yasaların Meclis'ten geçmesine destek verdin. Piyasalar bir nebze nefes aldı.
+
+- @root.main: Devam et
+
+
+@reform_hukumet
+view-if: iktidarda = 1
+subtitle: Piyasa güvenini ve bütçeyi toparlamaya öncelik ver; kısa vadede seçmen bedeli.
+on-arrival: butce += 12; enflasyon -= 12; huzur -= 4; isci_dyp -= 5; kirsal_dyp -= 3; kentli_dyp += 3
+
+Hükümet bankacılık ve kamu maliyesi reformlarını gündeme aldı. Piyasaların güveni kısmen geri döndü; kemer sıkma tepkilere yol açtı.
+
+- @root.main: Devam et
+
+@sosyal_oncelik
+view-if: iktidarda = 1
+subtitle: Sosyal dayanışmayı koru; mali dengeleri toparlamak daha zor.
+on-arrival: butce -= 4; enflasyon -= 3; huzur += 6; isci_dyp += 4; kirsal_dyp += 3
+
+Krizden etkilenen kesimlere destek açıklandı. Toplumsal gerilim azaldı, ancak mali disiplin tartışmaları sürüyor.
 
 - @root.main: Devam et

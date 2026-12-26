@@ -1,0 +1,39 @@
+title: Kardak Kayalıkları Krizi (1996)
+new-page: true
+tags: event
+view-if: year * 12 + month >= 23953 and kardak_oldu = 0
+on-arrival: kardak_oldu = 1
+
+= Kardak Kayalıkları Krizi (30 Ocak 1996)
+
+Ege'de ıssız bir kayalığa Yunan bayrağı dikilmesiyle Ankara ve Atina savaşın eşiğine geldi. Türk ve Yunan fırkateynleri karanlıkta burun buruna bekliyor.
+
+Washington'dan Başkan Clinton'ın telefonu çalarken, Genelkurmay ise SAT komandolarının yan kayalığa çıkmaya hazır olduğunu bildirdi.
+
+- @sat_operasyon: "O bayrak inecek, o asker gidecek!" SAT komandolarına çıkarma emri ver
+- @abd_diplomasi: Washington'ın arabuluculuğunu kabul et, karşılıklı geri çekilme sağla
+- @ab_baski: Askeri adımı ertele, konuyu uluslararası hukuk ve AB zeminine taşı
+
+@sat_operasyon
+subtitle: Milliyetçi taban ve orduyla bağlar zirve yapar, ulusal gurur yükselir; ancak dış piyasalar ve Batı başkentleri tedirgin olur.
+on-arrival: milliyetci_dyp += 7; ordu_iliskisi += 7; huzur += 3; butce -= 4
+
+**Sabah 06:00, Özel TV Son Dakika:** SAT komandolarının gece yarısı karanlıkta kayalığa Türk bayrağını diktiği duyuruldu. Atina geri adım attı, Türkiye meydanlarda tek yürek oldu.
+
+- @root.main: Devam et
+
+@abd_diplomasi
+subtitle: Savaş riski ve ekonomik panik önlenir, piyasalar rahatlar; ancak milliyetçi çevreler "taviz verildi" eleştirisi yapar.
+on-arrival: huzur += 5; butce += 3; kentli_dyp += 3; milliyetci_dyp -= 5; ordu_iliskisi -= 3
+
+**Dışişleri'nden kripto:** *"Gece boyu süren telefon trafiği sonuç verdi; iki taraf da gemilerini çekiyor. Borsa güne yükselişle başladı."*
+
+- @root.main: Devam et
+
+@ab_baski
+subtitle: Avrupa başkentlerinden takdir gelir, ancak içeride hem ordu hem de muhalefet sert tepki gösterir.
+on-arrival: kentli_dyp += 2; butce += 2; ordu_iliskisi -= 6; milliyetci_dyp -= 6; huzur -= 4
+
+**Meclis Kulisi:** Muhalefet liderleri kürsüden yükleniyor: *"Ege'de egemenlik masada bırakılmaz!"* Ankara'da tansiyon yüksek.
+
+- @root.main: Devam et

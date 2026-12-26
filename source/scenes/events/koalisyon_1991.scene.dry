@@ -16,7 +16,7 @@ DYP'nin [+ dyp_sandalye +] sandalyesi var. Demirel hükümeti kurmak için bir o
 @shp
 title: DYP-SHP koalisyonu (266 sandalye)
 subtitle: Geniş taban, pahalı vaatler.
-on-arrival: hukumet = "DYP-SHP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 65; huzur += 8; butce -= 8; isci_dyp += 4; kurt_dyp += 3; muhafazakar_dyp -= 2
+on-arrival: hukumet = "DYP-SHP"; hukumet_uyeleri = "dyp,shp"; koalisyon_kuruldu = 1; koalisyon_uyumu = 65; huzur += 8; butce -= 8; isci_dyp += 4; kurt_dyp += 3; muhafazakar_dyp -= 2
 
 İnönü ile protokol imzalandı. Demokratikleşme ve sosyal haklar sözü verildi.
 
@@ -27,7 +27,7 @@ title: DYP-ANAP koalisyonu (293 sandalye)
 subtitle: Liderler arasındaki rekabet çok sert.
 choose-if: ordu_iliskisi >= 70
 unavailable-subtitle: Seçim kampanyasındaki düşmanlık henüz taze.
-on-arrival: hukumet = "DYP-ANAP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 30; butce += 5
+on-arrival: hukumet = "DYP-ANAP"; hukumet_uyeleri = "dyp,anap"; koalisyon_kuruldu = 1; koalisyon_uyumu = 30; butce += 5
 
 Ortaklık kâğıt üzerinde güçlü, içeride kırılgan.
 
@@ -36,7 +36,7 @@ Ortaklık kâğıt üzerinde güçlü, içeride kırılgan.
 @rp
 title: DYP-RP koalisyonu (240 sandalye)
 subtitle: Ordu ve bürokrasi tedirgin olur.
-on-arrival: hukumet = "DYP-RP"; koalisyon_kuruldu = 1; koalisyon_uyumu = 45; ordu_iliskisi -= 25; muhafazakar_dyp += 6; kentli_dyp -= 6
+on-arrival: hukumet = "DYP-RP"; hukumet_uyeleri = "dyp,rp"; koalisyon_kuruldu = 1; koalisyon_uyumu = 45; ordu_iliskisi -= 25; muhafazakar_dyp += 6; kentli_dyp -= 6
 
 Erbakan teklifi kabul etti. Genelkurmay'dan gelen sessizlik dikkat çekici.
 
@@ -45,7 +45,7 @@ Erbakan teklifi kabul etti. Genelkurmay'dan gelen sessizlik dikkat çekici.
 @azinlik
 title: DYP azınlık hükümeti (178 sandalye)
 subtitle: Muhalefet birleşirse düşersin.
-on-arrival: hukumet = "DYP azınlık"; koalisyon_kuruldu = 1; koalisyon_uyumu = 90
+on-arrival: hukumet = "DYP azınlık"; hukumet_uyeleri = "dyp"; koalisyon_kuruldu = 1; koalisyon_uyumu = 90
 
 Demirel ortaksız bir kabine listesi hazırladı.
 

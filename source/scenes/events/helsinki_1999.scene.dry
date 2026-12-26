@@ -1,0 +1,63 @@
+title: Helsinki Zirvesi: AB Adaylığı (1999)
+new-page: true
+tags: event
+view-if: year * 12 + month >= 24000 and helsinki_oldu = 0
+on-arrival: helsinki_oldu = 1
+
+= Helsinki Zirvesi: Avrupa Birliği Adaylığı (Aralık 1999)
+
+Avrupa Birliği liderleri Helsinki'de tarihi bir karar aldı: Türkiye resmen **AB aday ülkesi** ilan edildi.
+
+Ancak tam üyelik müzakereleri için Ankara'dan ağır siyasi ve ekonomik reformlar (idam cezasının kaldırılması, sivil-asker dengesinin yeniden düzenlenmesi, mali disiplin) bekleniyor.
+
+- @ab_reform: Kopenhag kriterlerini hızla uygula, tam üyelik yolunu aç
+- @secici_reform: Ekonomik reformları yap ama güvenlik ve egemenlik başlıklarında ağırdan al
+- @mesafeli_dur: "Şartlı adaylığı kabul etmeyiz" diyerek ulusal çizgiyi koru
+- @muh_reform: Meclis’te adaylık ve demokratikleşme reformlarına destek ver
+- @muh_elestiri: Hükümetin AB politikası ve tavizlerini eleştir
+
+@ab_reform
+view-if: iktidarda = 1
+subtitle: Borsa ve yabancı sermaye coşar, kentli ve Kürt seçmen destekler; ancak ordu ve milliyetçi kanat sert tepki gösterir.
+on-arrival: butce += 7; kentli_dyp += 6; kurt_dyp += 5; huzur += 4; ordu_iliskisi -= 6; milliyetci_dyp -= 5
+
+**Saat 20:00, Ana Haber:** Borsa tarihi rekor kırdı, Avrupa basını Ankara'daki değişimi manşetlere taşıdı. Meclis'te ise reform yasaları için hararetli tartışmalar başladı.
+
+- @root.main: Devam et
+
+@secici_reform
+view-if: iktidarda = 1
+subtitle: Devlet içi denge ve koalisyon uyumu korunur, ekonomiye sınırlı güven gelir.
+on-arrival: butce += 3; koalisyon_uyumu += 4; huzur += 3; kentli_dyp += 2
+
+**Brüksel'den not:** *"Ankara'nın temkinli adımları olumlu ancak reform takvimi yavaş ilerliyor."*
+
+- @root.main: Devam et
+
+@mesafeli_dur
+view-if: iktidarda = 1
+subtitle: Milliyetçi taban ve kışla bu duruşu alkışlar; ancak dış kaynak akışı yavaşlar ve kentli seçmen hayal kırıklığına uğrar.
+on-arrival: milliyetci_dyp += 6; ordu_iliskisi += 5; kentli_dyp -= 5; butce -= 4
+
+**Tahtakale ve Borsa:** Avrupa ile gerilen ipler piyasaları soğuttu; ancak Anadolu meydanlarında *"Bağımsız Türkiye"* sloganları yükseliyor.
+
+- @root.main: Devam et
+
+
+@muh_reform
+view-if: iktidarda = 0
+subtitle: Muhalefetteyken reformları destekle; kentli ve Kürt seçmenle bağ kur.
+on-arrival: kentli_dyp += 4; kurt_dyp += 3; huzur += 2; milliyetci_dyp -= 2
+
+DYP, Meclis'teki reform görüşmelerinde yapıcı bir çizgi benimsedi.
+
+- @root.main: Devam et
+
+@muh_elestiri
+view-if: iktidarda = 0
+subtitle: Hükümetin politikasını eleştir; milliyetçi tabanda güçlen, kentli desteğinden taviz ver.
+on-arrival: milliyetci_dyp += 4; kentli_dyp -= 3; huzur -= 1
+
+DYP, AB müzakere koşullarının daha şeffaf ve dengeli ele alınmasını istedi.
+
+- @root.main: Devam et

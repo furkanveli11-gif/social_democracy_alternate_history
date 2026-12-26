@@ -2,10 +2,10 @@ title: Aylık Karar
 new-page: true
 
 @menu
-view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and year * 12 + month < 24035 and (secim_oldu = 0 or yeni_hukumet = 1)
+view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and year * 12 + month < 24035 and (secim_oldu = 0 or yeni_hukumet = 1) and (secim_1999_oldu = 0 or yeni_hukumet_1999 = 1)
 new-page: true
 on-arrival: {!
-Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1) ? 1 : 0;
+Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1 && Q.hukumet.indexOf('muhalefet') === -1) ? 1 : 0;
 Q.ay_gundem = (Q.year * 12 + Q.month) % 4;
 Q.ilerle_adim = 1;
 !}
@@ -32,7 +32,7 @@ Q.ilerle_adim = 1;
 - @muh_ekonomi: Alternatif ekonomi ve enflasyon programı açıkla (+Kentli, +İşçi)
 - @muh_teskilat: Anadolu il teşkilatlarını yenile ve saha turu yap (+Kırsal, +Muhafazakar)
 - @muh_birlik: Merkez sağda birlik ve istikrar çağrısı yap (+Kentli, +Huzur)
-- @hizli_ilerle: Sakin dönemi geç — 3 ay hızlı ilerle (Tarihsel olayda otomatik durur)
+- @hizli_ilerle: Sakin dönemi geç — 3 ay hızlı ilerle (Tarihsel veya dinamik olayda otomatik durur)
 - @root.main: Geri dön
 
 @ik_maliye_sik
@@ -101,63 +101,91 @@ go-to: ay_ilerlet
 
 @ay_ilerlet
 on-arrival: {!
-var olaylar = [
-    [1993, 4], [1994, 4], [1995, 3], [1995, 12],
-    [1996, 11], [1997, 2], [1999, 4], [1999, 8],
-    [2001, 2], [2002, 11]
-];
-var adim = Q.ilerle_adim || 1;
-for (var k = 0; k < adim; k++) {
-    Q.month += 1;
-    if (Q.month > 12) { Q.month = 1; Q.year += 1; }
-    if (Q.danisman_bekleme > 0) Q.danisman_bekleme -= 1;
+Q.ay_kalan = Math.max(1, Math.min(3, Q.ilerle_adim || 1));
+Q.ilerle_adim = 1;
+!}
+go-to: tek_ay
 
-    if (Q.butce < 30) { Q.enflasyon += 0.8; }
-    else if (Q.butce < 45) { Q.enflasyon += 0.3; }
-    else { Q.enflasyon -= 0.3; }
+@tek_ay
+on-arrival: {!
+Q.ay_kalan = Math.max(0, (Q.ay_kalan || 1) - 1);
+Q.month += 1;
+if (Q.month > 12) { Q.month = 1; Q.year += 1; }
+if (Q.danisman_bekleme > 0) Q.danisman_bekleme -= 1;
 
-    if (Q.enflasyon > 70) {
-        Q.isci_dyp = Math.max(4, Q.isci_dyp - 0.5);
-        Q.kentli_dyp = Math.max(4, Q.kentli_dyp - 0.4);
-        Q.isci_rp += 0.4;
-        Q.isci_dsp += 0.3;
-        Q.huzur = Math.max(10, Q.huzur - 0.4);
-    }
+if (Q.butce < 30) { Q.enflasyon += 0.8; }
+else if (Q.butce < 45) { Q.enflasyon += 0.3; }
+else { Q.enflasyon -= 0.3; }
 
-    if (Q.huzur < 40) {
-        Q.kirsal_dyp = Math.max(4, Q.kirsal_dyp - 0.4);
-        Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.5);
-        Q.muhafazakar_rp += 0.5;
-        Q.milliyetci_mhp += 0.6;
-    }
-
-    if (Q.ordu_iliskisi < 45) {
-        Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.4);
-        Q.milliyetci_mhp += 0.4;
-    }
-
-    var olayGeldi = false;
-    for (var o of olaylar) {
-        if (Q.year === o[0] && Q.month === o[1]) { olayGeldi = true; break; }
-    }
-    if (olayGeldi) break;
+if (Q.enflasyon > 70) {
+    Q.isci_dyp = Math.max(4, Q.isci_dyp - 0.5);
+    Q.kentli_dyp = Math.max(4, Q.kentli_dyp - 0.4);
+    Q.isci_rp += 0.4;
+    Q.isci_dsp += 0.3;
+    Q.huzur = Math.max(10, Q.huzur - 0.4);
 }
 
-Q.enflasyon = Math.round(Math.max(10, Q.enflasyon));
-Q.huzur = Math.round(Math.max(0, Math.min(100, Q.huzur)));
+if (Q.huzur < 40) {
+    Q.kirsal_dyp = Math.max(4, Q.kirsal_dyp - 0.4);
+    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.5);
+    Q.muhafazakar_rp += 0.5;
+    Q.milliyetci_mhp += 0.6;
+}
+
+if (Q.ordu_iliskisi < 45) {
+    Q.milliyetci_dyp = Math.max(4, Q.milliyetci_dyp - 0.4);
+    Q.milliyetci_mhp += 0.4;
+}
+
+// Parti kanatlari arasindaki guven zamanla secmen davranisina yansir.
+var dusuk=Math.min(Q.kanat_teskilat,Q.kanat_yenilik,Q.kanat_devlet);
+var fark=Math.max(Q.kanat_teskilat,Q.kanat_yenilik,Q.kanat_devlet)-dusuk;
+Q.parti_birligi+=(dusuk<35?-0.8:(fark>30?-0.4:0.2));
+if(Q.iktidarda && Q.enflasyon>85) Q.parti_birligi-=0.4;
+// Her grubun destegi normalize edilir; partiler arasinda transfer toplam oyu korur.
+var gruplar=['kirsal','kentli','isci','muhafazakar','milliyetci','kurt'];
+var partiler=['dyp','anap','shp','rp','dsp','mhp'];
+if(Q.akp_aktif) partiler.push('akp');
+for(var g of gruplar){
+    var toplam=0;
+    for(var p of partiler) toplam+=Math.max(0,Q[g+'_'+p]||0);
+    if(toplam>0) for(var p of partiler) Q[g+'_'+p]=Math.max(0,Q[g+'_'+p]||0)*100/toplam;
+}
+var aktar=function(g,ilk,son,miktar){
+    var a=g+'_'+ilk,b=g+'_'+son;
+    var m=Math.min(Math.max(0,Q[a]||0),Math.max(0,miktar));
+    Q[a]=(Q[a]||0)-m; Q[b]=(Q[b]||0)+m;
+};
+// Liderlerin farkli secmen profilleri, kucuk ama kalici aylik etkiler yaratir.
+if(Q.lider_kimlik===1) aktar('kirsal','anap','dyp',0.12);
+if(Q.lider_kimlik===2) {
+    if(Q.enflasyon<85) aktar('kentli','anap','dyp',0.16);
+    else aktar('kentli','dyp','anap',0.13);
+}
+if(Q.lider_kimlik===3) {aktar('kirsal','anap','dyp',0.12);aktar('muhafazakar','rp','dyp',0.08);}
+if(Q.lider_kimlik===4) {aktar('milliyetci','mhp','dyp',0.17);aktar('kentli','dyp','shp',0.08);}
+if(Q.parti_birligi<40) {
+    aktar('kirsal','dyp','anap',0.26); aktar('kentli','dyp','anap',0.20);
+    aktar('muhafazakar','dyp',Q.akp_aktif?'akp':'rp',0.16);
+}
+// Rakiplerin kendi aralarindaki rekabeti DYP'nin disinda da surer.
+if(Q.enflasyon>70) { aktar('isci','shp','dsp',0.15); aktar('kentli','anap','dsp',0.10); }
+else { aktar('kentli','dsp','anap',0.12); aktar('isci','dsp','shp',0.10); }
+if(Q.huzur<40) {aktar('milliyetci','rp','mhp',0.12);aktar('muhafazakar','anap',Q.akp_aktif?'akp':'rp',0.12);}
+if(Q.akp_aktif) {
+    var hiz=Q.enflasyon>80?0.24:0.12;
+    aktar('muhafazakar','rp','akp',hiz);
+    aktar('kirsal','anap','akp',hiz);
+    aktar('kentli','anap','akp',hiz*0.75);
+    if(Q.parti_birligi<55 || (Q.iktidarda && Q.enflasyon>80)) {
+        aktar('kirsal','dyp','akp',hiz);
+        aktar('muhafazakar','dyp','akp',hiz);
+    }
+}
+// Ondalik aylik etkiler kaybolmasin; 1 ve 3 aylik ilerleme tutarli olsun.
+Q.enflasyon = Math.round(Math.max(10, Q.enflasyon) * 10) / 10;
+Q.huzur = Math.round(Math.max(0, Math.min(100, Q.huzur)) * 10) / 10;
 Q.butce = Math.round(Math.max(0, Math.min(100, Q.butce)));
 Q.ordu_iliskisi = Math.round(Math.max(0, Math.min(100, Q.ordu_iliskisi)));
-
-var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
-var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
-var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0, mhp: 0 };
-for (var g of gruplar) {
-    var gTop = 0;
-    for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);
-    if (gTop > 0) {
-        for (var p of partiler) toplamlar[p] += ((Math.max(0, Q[g[0] + '_' + p] || 0) / gTop) * 100) * g[1];
-    }
-}
-for (var p of partiler) Q[p + '_oy'] = Math.round(toplamlar[p]);
 !}
 go-to: root.main

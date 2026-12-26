@@ -5,28 +5,38 @@ view-if: year * 12 + month >= 24035 and final_oldu = 0
 on-arrival: {!
 Q.final_oldu = 1;
 var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+if(Q.akp_aktif) partiler.push('akp');
 var gecenler = [];
 var gecenToplam = 0;
 for (var p of partiler) {
-    if ((Q[p + '_oy'] || 0) >= 10) {
-        gecenler.push(p);
-        gecenToplam += Q[p + '_oy'];
-    } else {
-        Q[p + '_sandalye'] = 0;
+    var ham = Q[p + '_oy_ham'];
+    if (typeof ham !== 'number' || !isFinite(ham)) ham = Q[p + '_oy'] || 0;
+    // Kesme islemi sayesinde baraj altindaki oy ekranda %10 olarak gorunmez.
+    Q[p + '_oy_sandik'] = Math.floor((ham + 0.0000000001) * 100) / 100;
+    Q[p + '_sandalye'] = 0;
+    if (ham >= 10 - 0.0000000001) {
+        gecenler.push({p:p, oy:ham, kalan:0});
+        gecenToplam += ham;
     }
 }
 var dagitilan = 0;
-for (var i = 0; i < gecenler.length; i++) {
-    var p = gecenler[i];
-    if (i === gecenler.length - 1) {
-        Q[p + '_sandalye'] = 550 - dagitilan;
-    } else {
-        var s = Math.round((Q[p + '_oy'] / gecenToplam) * 550);
-        Q[p + '_sandalye'] = s;
-        dagitilan += s;
+if (gecenToplam > 0) {
+    for (var g of gecenler) {
+        var kota = g.oy / gecenToplam * 550;
+        Q[g.p + '_sandalye'] = Math.floor(kota);
+        g.kalan = kota - Math.floor(kota);
+        dagitilan += Q[g.p + '_sandalye'];
     }
+    gecenler.sort(function(a,b) {
+        return (b.kalan-a.kalan) || (b.oy-a.oy) || (partiler.indexOf(a.p)-partiler.indexOf(b.p));
+    });
+    for (var i=0; i<550-dagitilan; i++) Q[gecenler[i].p + '_sandalye'] += 1;
 }
-Q.alternatif_son = (Q.dyp_oy >= 10) ? 1 : 0;
+Q.alternatif_son = Q.dyp_sandalye > 0 ? 1 : 0;
+Q.secim_birinci = "";
+var liderParti = partiler.slice().sort(function(a,b){return (Q[b+'_oy_sandik']||0)-(Q[a+'_oy_sandik']||0)||partiler.indexOf(a)-partiler.indexOf(b);})[0];
+var adlar={dyp:'DYP',anap:'ANAP',shp:'CHP',rp:Q.rp_ad,dsp:'DSP',mhp:'MHP',akp:'AK Parti'};
+Q.secim_birinci=adlar[liderParti];
 !}
 
 = 3 Kasım 2002 Genel Seçimi (Final)
@@ -34,14 +44,17 @@ Q.alternatif_son = (Q.dyp_oy >= 10) ? 1 : 0;
 On bir yıllık fırtınalı bir dönemin ardından sandıklar açıldı.
 
 **Final Oy ve Sandalye Dağılımı (%10 Barajlı):**
-• **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
-• **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
-• **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
-• **RP/Geleneği:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
-• **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
-• **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
+• **DYP:** %[+ dyp_oy_sandik +] → **[+ dyp_sandalye +] sandalye**
+• **ANAP:** %[+ anap_oy_sandik +] → **[+ anap_sandalye +] sandalye**
+• **CHP:** %[+ shp_oy_sandik +] → **[+ shp_sandalye +] sandalye**
+• **[+ rp_ad +]:** %[+ rp_oy_sandik +] → **[+ rp_sandalye +] sandalye**
+• **DSP:** %[+ dsp_oy_sandik +] → **[+ dsp_sandalye +] sandalye**
+• **MHP:** %[+ mhp_oy_sandik +] → **[+ mhp_sandalye +] sandalye**
+[? if akp_aktif = 1 : • **AK Parti:** %[+ akp_oy_sandik +] → **[+ akp_sandalye +] sandalye** ?]
 
-[? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %[+ dyp_oy +] oyla %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
-[? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %[+ dyp_oy +] ile %10 barajının altında kaldı; Türkiye siyasetinde yepyeni bir dönem başladı. ?]
+**Seçimin birinci partisi:** [+ secim_birinci +]
+
+[? if alternatif_son = 1 : **Alternatif Tarih Sonu:** 1990'ların krizlerini daha dengeli yönetmeyi başardın. DYP %[+ dyp_oy_sandik +] oyla %10 barajını aşarak Meclis'te kaldı ve merkez sağ siyasetin taşıyıcı gücü olmayı sürdürdü. ?]
+[? if alternatif_son = 0 : **Tarihsel Son:** Ekonomik krizler ve koalisyon yıpranması sandığa sert yansıdı. DYP %[+ dyp_oy_sandik +] ile %10 barajının altında kaldı; Türkiye siyasetinde yepyeni bir dönem başladı. ?]
 
 - @root.main: Ana ekrana dön

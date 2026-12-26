@@ -1,0 +1,39 @@
+title: Ankara'da Karanlık Kış (1993)
+new-page: true
+tags: event
+view-if: year * 12 + month >= 23917 and karanlik_kis_oldu = 0
+on-arrival: karanlik_kis_oldu = 1
+
+= Ankara'da Karanlık Kış (24 Ocak 1993)
+
+Karlı bir Pazar sabahı Ankara sarsıcı bir patlamayla uyandı. Araştırmacı gazeteci **Uğur Mumcu**, evinin önünde aracına yerleştirilen bombayla hayatını kaybetti.
+
+On binlerce kişi soğuğa aldırmadan sokaklara döküldü; meydanlarda *"Faili meçhuller aydınlatılsın"* sloganları yükseliyor. Hükümetin bu karanlık suikast karşısında nasıl bir duruş sergileyeceği, devlete olan güveni belirleyecek.
+
+- @tam_sorusturma: "Devletin namus borcudur" de, bağımsız ve derin bir soruşturma emri ver
+- @guvenlik_odak: Emniyet ve istihbarata tam yetki ver, dosyayı devlet içi kanallarda tut
+- @uzlasma_cagrisi: Tüm parti liderleriyle ortak bildiri yayımlayıp toplumu sakinleştir
+
+@tam_sorusturma
+subtitle: Kentli seçmen ve koalisyon ortağı güçlü destek verir; ancak derin bürokrasi ve güvenlik kanadında huzursuzluk doğar.
+on-arrival: kentli_dyp += 6; huzur += 5; koalisyon_uyumu += 5; ordu_iliskisi -= 5
+
+**Saat 20:00, Ana Haber:** Cenaze kortejindeki yüz binler hükümetin kararlı açıklamasını yakından izliyor. Ankara kulislerinde ise soruşturmanın nereye uzanacağı tedirginlikle konuşuluyor.
+
+- @root.main: Devam et
+
+@guvenlik_odak
+subtitle: Güvenlik bürokrasisi ve orduyla uyum korunur; ancak büyük şehirlerdeki öfke ve güvensizlik büyür.
+on-arrival: ordu_iliskisi += 5; milliyetci_dyp += 2; kentli_dyp -= 5; huzur -= 5; koalisyon_uyumu -= 4
+
+**Meclis Kulisi:** Muhalefet ve basın *"Yine dosya kapanacak"* eleştirisiyle yükleniyor. Sokaktaki yas yerini sert bir tepkiye bırakmaya başladı.
+
+- @root.main: Devam et
+
+@uzlasma_cagrisi
+subtitle: Toplumsal tansiyon kısmen düşer ve siyasi birlik havası oluşur; ancak somut sonuç beklentisi sürer.
+on-arrival: huzur += 4; koalisyon_uyumu += 3; kentli_dyp += 2
+
+**Çankaya Yolu:** Parti liderlerinin yan yana verdiği fotoğraf ertesi gün tüm gazetelerin ilk sayfasında. Türkiye derin bir nefes alsa da soru işaretleri yerli yerinde duruyor.
+
+- @root.main: Devam et

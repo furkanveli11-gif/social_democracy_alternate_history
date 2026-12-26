@@ -1,0 +1,39 @@
+title: 27 Mart 1994 Yerel Seçimleri
+new-page: true
+tags: event
+view-if: year * 12 + month >= 23931 and yerel_secim_oldu = 0
+on-arrival: yerel_secim_oldu = 1
+
+= 27 Mart 1994: Büyükşehirlerde Deprem
+
+Yerel seçim gecesi sandıklar açılırken ekranlarda tarihi bir tablo beliriyor. Merkez sağda DYP ve ANAP, merkez solda ise SHP ve DSP bölünmüş durumda.
+
+İstanbul ve Ankara başta olmak üzere büyükşehirlerde **Refah Partisi** sürpriz bir yükselişle ipi göğüslemek üzere. Gece yarısı genel merkezde kurmayların senden acil bir strateji bekliyor.
+
+- @kentli_hamle: Büyükşehirlerdeki yenilgiyi kabul et, kentli ve modern kadrolarla acil yenilenme başlat
+- @anadolu_kale: "Anadolu hâlâ bizde" diyerek kırsal ve muhafazakar tabana yüklen
+- @merkez_sag_cagri: ANAP'a "bölünürsek kaybederiz" diyerek merkez sağda iş birliği çağrısı yap
+
+@kentli_hamle
+subtitle: Büyük şehirlerdeki kaybı telafi etmeye başlarsın ve medya desteği artar; ancak geleneksel teşkilat biraz kırılır.
+on-arrival: kentli_dyp += 6; huzur += 3; kirsal_dyp -= 2; muhafazakar_dyp -= 2
+
+**Gece 02:00, Özel TV Seçim Özel:** İstanbul ve Ankara'nın el değiştirmesi Ankara'da şok etkisi yarattı. Senin özeleştiri yapan konuşman ise büyük şehirlerde olumlu karşılandı.
+
+- @root.main: Devam et
+
+@anadolu_kale
+subtitle: Refah Partisi'nin Anadolu'daki yükselişini frenlersin, ancak İstanbul ve Ankara'daki kentli seçmenden kopuş hızlanır.
+on-arrival: kirsal_dyp += 5; muhafazakar_dyp += 5; kentli_dyp -= 5; koalisyon_uyumu -= 3
+
+**Meclis Lokantası:** Ertesi gün Ankara'da tek gündem belediyeler. Kurmayların *"Anadolu'yu tuttuk ama metropollerde işimiz artık çok zor"* değerlendirmesini yapıyor.
+
+- @root.main: Devam et
+
+@merkez_sag_cagri
+subtitle: İş dünyası ve orta sınıf bu çağrıyı umutla karşılar, huzur artar; ancak parti içi sert kanat mesafeli durur.
+on-arrival: kentli_dyp += 4; huzur += 4; koalisyon_uyumu += 2; milliyetci_dyp -= 2
+
+**Saat 20:00, Ana Haber:** Seçim sonrası ilk anketler merkez sağın birleşmesi halinde dengelerin değişeceğini gösteriyor. ANAP cephesi ise şimdilik temkinli.
+
+- @root.main: Devam et

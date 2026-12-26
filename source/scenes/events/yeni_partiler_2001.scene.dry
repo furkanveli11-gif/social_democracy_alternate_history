@@ -1,0 +1,51 @@
+title: Fazilet'in Ayrışması — Yeni Partiler
+new-page: true
+tags: event
+view-if: year * 12 + month >= 2001 * 12 + 8 and fp_bolundu = 0
+on-arrival: {!
+Q.fp_bolundu=1; Q.akp_aktif=1; Q.rp_ad="SP";
+var gruplar=['kirsal','kentli','isci','muhafazakar','milliyetci','kurt'];
+var fpPay=[0.60,0.73,0.67,0.60,0.50,0.62];
+// Destekler toplamdan uretilir; yeni partiye sihirli bir sabit oy eklenmez.
+var dypPay=0.04+Math.max(0,60-Q.parti_birligi)/300+(Q.enflasyon>85?0.05:0);
+for(var i=0;i<gruplar.length;i++){
+    var g=gruplar[i];
+    var aktar=0;
+    for(var p of ['rp','anap','dyp','dsp']){
+        var oran=p==='rp'?fpPay[i]:p==='anap'?0.12:p==='dyp'?dypPay:0.025;
+        if(p==='dyp' && (g==='muhafazakar'||g==='kirsal')) oran+=0.04;
+        var key=g+'_'+p, mevcut=Math.max(0,Q[key]||0), miktar=mevcut*oran;
+        Q[key]=mevcut-miktar; aktar+=miktar;
+    }
+    Q[g+'_akp']=(Q[g+'_akp']||0)+aktar;
+}
+// Mevcut milletvekillerinin bir bolumu yeni partiye gecer; toplam sandalye degismez.
+Q.akp_sandalye=Math.round((Q.rp_sandalye||0)*0.60);
+Q.rp_sandalye=(Q.rp_sandalye||0)-Q.akp_sandalye;
+if(Q.hukumet && Q.hukumet.indexOf('FP')!==-1) Q.hukumet=Q.hukumet.replace('FP','SP');
+!}
+
+= 2001 Yazı — Yeni Bir Siyasi Dönem
+
+Fazilet Partisi'nin kapatılmasının ardından gelenekçi ve yenilikçi kadrolar ayrı partilerde örgütleniyor. Saadet Partisi gelenekçi çizgiyi sürdürürken, Ağustos ayında AK Parti siyasete giriyor.
+
+**Simülasyon sonucu:** [+ akp_sandalye +] eski Fazilet milletvekili yeni AK Parti grubuna geçti. AK Parti artık anketlerde ayrı bir rakip; oy desteği DYP'nin performansına ve diğer partilerin durumuna bağlı olarak değişecek.
+
+- @yenilen: Parti programını ve kadrolarını yenile
+- @teskilat: Teşkilatın dağılmasını önlemek için iç uzlaşma sağla
+- @fark: DYP'nin mevcut siyasi kimliğine bağlı kal
+
+@yenilen
+on-arrival: kanat_yenilik += 10; kanat_teskilat -= 5; parti_birligi -= 3; kentli_dyp += 3; kentli_akp -= 2
+
+- @root.main: Devam et
+
+@teskilat
+on-arrival: parti_birligi += 12; kanat_teskilat += 6; kanat_yenilik += 3; kirsal_dyp += 2
+
+- @root.main: Devam et
+
+@fark
+on-arrival: kanat_devlet += 6; kanat_teskilat += 4; kanat_yenilik -= 5; muhafazakar_dyp += 1
+
+- @root.main: Devam et

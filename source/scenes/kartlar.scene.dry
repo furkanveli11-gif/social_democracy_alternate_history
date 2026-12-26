@@ -1,148 +1,667 @@
 title: Kartlar
 
 @maliye
-title: Bütçe
+title: Meydan ve Kasa
 new-page: true
 is-card: true
 tags: k_ekonomi
-card-image: img/kart/maliye.svg
+card-image: img/kart/maliye.jpg
 view-if: s_maliye <= year * 12 + month
 
-= Bütçe
+= Meydan Vaatleri ve Hazine
 
-Hazine açıkların büyüdüğü uyarısını yapıyor; sendikalar zam istiyor.
+Enflasyon %[+ enflasyon +] | Hazine: [+ butce +]/100
 
-- @maliye0: Kamu harcamalarını kıs (+Bütçe, -Enflasyon, -İşçi)
-- @maliye1: İşçi ve memura ek zam ver (+İşçi, +Huzur, -Bütçe)
+Seçim meydanlarında verilen "İki Anahtar" ve "erken emeklilik" sözleri hâlâ kulaklarda. Hazine müsteşarı önüne kırmızı dosyayı koydu: *"Efendim, kasada para yok; bu vaatler çıkarsa bütçe patlar."* Kapının dışında ise gazeteciler müjde bekliyor.
+
+- @maliye0: "Süper Emeklilik" yasasını çıkar, yaş sınırını indir
+- @maliye1: Esnafa ve memura düşük faizli "İki Anahtar" kredisi aç
+- @maliye2: Gece yarısı akaryakıt ve Tekel ürünlerine zam yap
+- @maliye3: Kemerleri sık, tüm kamu harcamalarını dondur
+- @root.main: Dosyayı kapat, masaya dön
 
 @maliye0
-on-arrival: butce += 4; enflasyon -= 3; isci_dyp -= 2; s_maliye = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: 40 yaşında emeklilik müjdesi seçmeni coşturur, ancak SGK ve Hazine'ye yıllarca sürecek dev bir yük biner.
+on-arrival: isci_dyp += 6; kirsal_dyp += 3; huzur += 5; butce -= 8; enflasyon += 4; s_maliye = year * 12 + month + 4; ilerle_adim = 1
+
+**Kızılay'da bir kahvehane:** Televizyondan son dakika geçince masadakiler birbirine sarıldı. *"Büyük başkan sözünü tuttu!"* sesleri yükselirken, Hazine müsteşarı odasında istifa dilekçesini yazıp geri çekti.
+
+- @aylik.ay_ilerlet: Devam et
 
 @maliye1
-on-arrival: isci_dyp += 4; huzur += 3; butce -= 4; s_maliye = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kentli orta sınıf ve esnaf nefes alır, ancak piyasadaki para bolluğu enflasyonu körükler.
+on-arrival: kentli_dyp += 5; huzur += 3; butce -= 5; enflasyon += 3; s_maliye = year * 12 + month + 4; ilerle_adim = 1
 
-@tarim
-title: Tarım
+**Otomobil galerisinde sabah:** Kapı açılmadan kuyruk oluştu. Galeri sahibi elindeki listeye bakıp gülümsüyor: *"Kredi çıktı çıkmasına da, haftaya fiyatlar yine artar."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@maliye2
+subtitle: Kasaya anında sıcak para girer, ancak sabah uyanan vatandaş zam haberine sert tepki verir.
+on-arrival: butce += 7; enflasyon += 2; isci_dyp -= 4; kentli_dyp -= 3; huzur -= 4; s_maliye = year * 12 + month + 4; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Spiker kağıtları masaya vurarak ekrana dönüyor: *"İyi akşamlar sayın seyirciler! Ankara bu gece yine uyumadı; benzin, çay ve sigaraya dev zam geldi..."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@maliye3
+subtitle: Bütçe disiplini sağlanır ve enflasyon frenlenir, ancak hem memur hem müteahhitler cephe alır.
+on-arrival: butce += 6; enflasyon -= 4; isci_dyp -= 3; kirsal_dyp -= 2; s_maliye = year * 12 + month + 4; ilerle_adim = 1
+
+**Hazine'den gelen kısa not:** *"Bakanlık ödenekleri donduruldu, piyasalar rahatladı. Ancak Türk-İş hafta sonu Kızılay'da miting kararı aldı."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@faiz_kur
+title: Tahtakale ve Faiz
 new-page: true
 is-card: true
 tags: k_ekonomi
-card-image: img/kart/tarim.svg
+card-image: img/kart/faiz_kur.jpg
+view-if: not s_faiz_kur or s_faiz_kur <= year * 12 + month
+
+= Tahtakale ve Sıcak Para
+
+Enflasyon %[+ enflasyon +] | Hazine: [+ butce +]/100
+
+Maaşını alan vatandaş soluğu döviz bürosunda alıp Alman Markı ve Dolar'a dönüyor. Bankalar gecelik repo yarışına girdi; Merkez Bankası Başkanı telefondan acil talimat bekliyor.
+
+- @kur0: Yüksek faizli Hazine bonosu çıkar, sıcak parayı çek
+- @kur1: Faizleri sertçe yükselt, dövizin ateşini söndür
+- @kur2: Kurun yükselmesine izin ver, ihracatçıyı rahatlat
+- @root.main: Dosyayı kapat, masaya dön
+
+@kur0
+subtitle: Kasaya hızla nakit girer ve döviz durulur; ancak iç borç faizi çığ gibi büyür.
+on-arrival: butce += 8; enflasyon += 4; kentli_dyp += 2; s_faiz_kur = year * 12 + month + 4; ilerle_adim = 1
+
+**Tahtakale'de bir döviz bürosu:** Kuyruk bir anda dağıldı. Tezgahın arkasındaki sarraf başını sallıyor: *"Bu faizi gören Mark'ı bozup bonoya koşar, ama devlet bu borcu nasıl ödeyecek?"*
+
+- @aylik.ay_ilerlet: Devam et
+
+@kur1
+subtitle: Enflasyon ve dolar hızla frenlenir; ancak kredi bulamayan sanayici ve esnaf zorlanır.
+on-arrival: enflasyon -= 5; butce += 3; kentli_dyp -= 3; isci_dyp -= 2; s_faiz_kur = year * 12 + month + 4; ilerle_adim = 1
+
+**İkitelli Sanayi Sitesi:** Dolar ateşi düştü, tabelalar sakinleşti. Ancak atölye sahipleri yüksek kredi faizleri yüzünden yeni makine siparişlerini iptal ediyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kur2
+subtitle: İhracat canlanır ve bütçe toparlanır; ancak ithal mallara gelen zam mutfağı yakar.
+on-arrival: butce += 4; enflasyon += 3; huzur -= 4; kentli_dyp -= 2; s_faiz_kur = year * 12 + month + 4; ilerle_adim = 1
+
+**Mahalle bakkalı:** İhracatçılar seviniyor ama bakkal sabah erkenden raflardaki etiketleri değiştirmeye başladı: *"Dolar fırladı abla, toptancı yeni listeyi getirdi."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@tarim
+title: Anadolu ve KİT'ler
+new-page: true
+is-card: true
+tags: k_ekonomi
+card-image: img/kart/tarim.jpg
 view-if: s_tarim <= year * 12 + month
 
-= Tarım
+= Anadolu, Taban Fiyat ve KİT'ler
 
-Çiftçiler taban fiyat ve mazot desteği bekliyor.
+Enflasyon %[+ enflasyon +] | Hazine: [+ butce +]/100
 
-- @tarim0: Taban fiyatları yükselt (+Kırsal, -Bütçe)
-- @tarim1: Bütçeyi koru, fiyatları sınırlı artır (+Bütçe, -Kırsal)
+Karadeniz'de fındık, Çukurova'da pamuk, İç Anadolu'da buğday üreticisi taban fiyat bekliyor. Öte yandan zarar eden Sümerbank ve Tekel fabrikalarının satışı için iş dünyasından baskı var.
+
+- @tarim0: Cömert taban fiyat açıkla, çiftçinin borcunu ertele
+- @tarim1: Zarar eden KİT'leri hızla özelleştir
+- @tarim2: KİT'leri elde tut, taban fiyatları enflasyonun altında tut
+- @root.main: Dosyayı kapat, masaya dön
 
 @tarim0
-on-arrival: kirsal_dyp += 4; muhafazakar_dyp += 2; butce -= 4; s_tarim = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Anadolu'da DYP rüzgarı eser ve köylü rahatlar; ancak Hazine açık verir, gıda fiyatları artar.
+on-arrival: kirsal_dyp += 5; muhafazakar_dyp += 3; butce -= 6; enflasyon += 3; s_tarim = year * 12 + month + 4; ilerle_adim = 1
+
+**Konya Ovası'nda bir köy kahvesi:** Radyodan taban fiyat açıklanınca alkış koptu. Ziraat Bankası şubesinin önünde borç erteleme kuyruğu şimdiden uzadı.
+
+- @aylik.ay_ilerlet: Devam et
 
 @tarim1
-on-arrival: butce += 3; kirsal_dyp -= 2; s_tarim = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kasaya ciddi özelleştirme geliri girer ve sermaye destekler; sendikalar greve çıkar.
+on-arrival: butce += 7; kentli_dyp += 3; isci_dyp -= 5; huzur -= 4; s_tarim = year * 12 + month + 4; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Ekranda Sümerbank fabrikasının önünde toplanan işçilerin düdük sesleri yankılanıyor. Borsa ise özelleştirme haberiyle günü rekor yükselişle kapattı.
+
+- @aylik.ay_ilerlet: Devam et
+
+@tarim2
+subtitle: İşçiler ve koalisyon ortağı sakin kalır, bütçe korunur; ancak kırsal taban kırılır.
+on-arrival: butce += 3; enflasyon -= 2; koalisyon_uyumu += 3; kirsal_dyp -= 4; s_tarim = year * 12 + month + 4; ilerle_adim = 1
+
+**Trakya'da ilçe meydanı:** Fabrikaların satılmaması sendikaları rahatlattı ama çiftçiler traktörlerini meydanda toplayıp hükümete tepki gösteriyor.
+
+- @aylik.ay_ilerlet: Devam et
 
 @mgk
-title: Güvenlik
+title: MGK ve Güneydoğu
 new-page: true
 is-card: true
 tags: k_devlet
-card-image: img/kart/mgk.svg
+card-image: img/kart/mgk.jpg
 view-if: s_mgk <= year * 12 + month
 
-= Güvenlik
+= MGK ve Güneydoğu Dosyası
 
-MGK öncesinde güvenlik politikası masada.
+Ordu İlişkisi: [+ ordu_iliskisi +]/100 | Toplumsal Huzur: [+ huzur +]/100
 
-- @mgk0: Genelkurmayla uyumu artır (+Ordu, +Milliyetçi)
-- @mgk1: Sivil siyaset ve diyalog vurgusu yap (+Kentli, +Kürt, -Ordu)
+Aylık Milli Güvenlik Kurulu toplantısı öncesinde masada Güneydoğu'daki OHAL uygulaması ve güvenlik harcamaları var. Genelkurmay tam yetki isterken, koalisyon kanadından demokratikleşme ve sivil çözüm çağrıları yükseliyor.
+
+- @mgk0: Genelkurmay'ın güvenlik paketini ve ek bütçeyi onayla
+- @mgk1: OHAL'i gevşet, bölgede kültürel haklar ve sivil diyalog başlat
+- @mgk2: Güvenlik operasyonlarını sürdür ama bölgeye dev yatırım paketi açıkla
+- @root.main: Dosyayı kapat, masaya dön
 
 @mgk0
-on-arrival: ordu_iliskisi += 4; milliyetci_dyp += 3; s_mgk = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kışla ile uyum güçlenir ve milliyetçi taban destekler; ancak bütçe zorlanır, Kürt seçmen uzaklaşır.
+on-arrival: ordu_iliskisi += 7; milliyetci_dyp += 4; butce -= 4; kurt_dyp -= 5; s_mgk = year * 12 + month + 4; ilerle_adim = 1; kanat_devlet += 4; kanat_yenilik -= 3
+
+**Başbakanlık masasına bırakılan gizli not:** *"Genelkurmay kararlılıktan memnun. Ancak bölgedeki yerel yöneticiler gerginliğin arttığını rapor ediyor."*
+
+- @aylik.ay_ilerlet: Devam et
 
 @mgk1
-on-arrival: kentli_dyp += 2; kurt_dyp += 3; ordu_iliskisi -= 3; s_mgk = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kürt ve kentli seçmenden güçlü destek gelir, koalisyon rahatlar; ancak ordu ve milliyetçiler sert tepki verir.
+on-arrival: kurt_dyp += 6; kentli_dyp += 3; koalisyon_uyumu += 4; ordu_iliskisi -= 7; milliyetci_dyp -= 4; s_mgk = year * 12 + month + 4; ilerle_adim = 1; kanat_yenilik += 4; kanat_devlet -= 4
+
+**Kırmızı Telefon:** MGK çıkışında koridorlarda soğuk bir sessizlik hakim. Üst düzey bir komutan gazetecilere tek cümle söyledi: *"Devletin kırmızı çizgileri bellidir."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@mgk2
+subtitle: Hem güvenlik hem ekonomi vurgusu tansiyonu dengeler; ancak Hazine'ye ağır maliyet çıkarır.
+on-arrival: ordu_iliskisi += 3; kurt_dyp += 3; huzur += 3; butce -= 6; s_mgk = year * 12 + month + 4; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Diyarbakır ve Gaziantep'ten canlı bağlantı var; bölge iş adamları teşvik paketini olumlu karşılarken, Maliye kaynak arayışına girdi.
+
+- @aylik.ay_ilerlet: Devam et
 
 @medya
-title: Koalisyon
+title: Özel TV ve Medya
 new-page: true
 is-card: true
 tags: k_devlet
-card-image: img/kart/medya.svg
+card-image: img/kart/medya.jpg
 view-if: s_medya <= year * 12 + month
 
-= Koalisyon
+= Özel Televizyonlar ve Medya Savaşları
 
-Gazeteler koalisyon içi çatlakları manşete taşıyor.
+Toplumsal Huzur: [+ huzur +]/100 | Ordu İlişkisi: [+ ordu_iliskisi +]/100
 
-- @medya0: Ortakla basın toplantısı düzenle (+Huzur, +Kentli)
-- @medya1: DYP çizgisini sertçe vurgula (+Muhafazakar, -Huzur)
+TRT tekeli kırıldı, özel kanallar her akşam canlı yayında hükümeti masaya yatırıyor. Büyük medya gruplarından biri koalisyon içi çatlakları manşete taşıdı; akşamki *Siyaset Meydanı* yayınına davetlisin.
+
+- @medya0: Canlı yayına çık, muhalefetle ve gazetecilerle doğrudan tartış
+- @medya1: Medya patronlarıyla kapalı kapılar ardında uzlaş, kamu ilanlarını kullan
+- @medya2: Koalisyon ortağınla ortak basın toplantısı yapıp birlik mesajı ver
+- @root.main: Dosyayı kapat, masaya dön
 
 @medya0
-on-arrival: huzur += 3; kentli_dyp += 2; koalisyon_uyumu += 4; s_medya = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kentli seçmen ve ekran başındakiler cesur tavrı beğenir, ancak sert tartışmalar tansiyonu yükseltir.
+on-arrival: kentli_dyp += 5; kirsal_dyp += 2; huzur -= 2; s_medya = year * 12 + month + 4; ilerle_adim = 1
+
+**Gece 01:30, Stüdyo Çıkışı:** Yayın rekor kırdı. Telefonlar susmuyor; yarın sabah herkes senin canlı yayındaki o son çıkışını konuşacak.
+
+- @aylik.ay_ilerlet: Devam et
 
 @medya1
-on-arrival: milliyetci_dyp += 3; muhafazakar_dyp += 3; huzur -= 3; koalisyon_uyumu -= 5; s_medya = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Eleştirel manşetler bir anda kesilir ve hükümet rahatlar; ancak bütçeden kaynak çıkar, tabanda güven aşınır.
+on-arrival: huzur += 4; koalisyon_uyumu += 3; butce -= 4; kentli_dyp -= 3; s_medya = year * 12 + month + 4; ilerle_adim = 1
+
+**Babıali Kulisi:** Düne kadar hükümeti yerden yere vuran köşe yazarları bir gecede yumuşadı. Muhalefet ise "medya kuşatması" iddiasını Meclis'e taşıdı.
+
+- @aylik.ay_ilerlet: Devam et
+
+@medya2
+subtitle: Koalisyon içi çatlak söylentileri biter, piyasalar ve toplum istikrar mesajıyla rahatlar.
+on-arrival: koalisyon_uyumu += 6; huzur += 4; kentli_dyp += 2; s_medya = year * 12 + month + 4; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Başbakanlık merdivenlerinde el ele verilen ortak poz borsayı rahatlattı; erken seçim dedikoduları şimdilik rafa kalktı.
+
+- @aylik.ay_ilerlet: Devam et
+
+@dis_politika
+title: Dış Politika
+new-page: true
+is-card: true
+tags: k_devlet
+card-image: img/kart/dis_politika.jpg
+view-if: not s_dis_politika or s_dis_politika <= year * 12 + month
+
+= Ankara'nın Dış Politika Masası
+
+Ordu İlişkisi: [+ ordu_iliskisi +]/100 | Hazine: [+ butce +]/100
+
+Soğuk Savaş yeni bitti, dünyanın dengeleri değişiyor. Dışişleri Bakanlığı önünde üç ayrı dosya var: Brüksel'de Avrupa Birliği kulisleri, Ege'de Yunanistan'la artan gerilim ve yeni bağımsız olan Türk Cumhuriyetleri.
+
+- @dis0: Avrupa Birliği ve Batı ile entegrasyona ağırlık ver
+- @dis1: Ege ve Kıbrıs'ta sert, tavizsiz bir duruş sergile
+- @dis2: Türk Cumhuriyetleri'ne geniş kapsamlı kredi ve yatırım açılımı yap
+- @root.main: Dosyayı kapat, masaya dön
+
+@dis0
+subtitle: Kentli seçmen ve iş dünyası destekler, ekonomik güven artar; ancak milliyetçi ve muhafazakar kesim mesafeli durur.
+on-arrival: kentli_dyp += 4; butce += 3; huzur += 2; milliyetci_dyp -= 2; muhafazakar_dyp -= 2; s_dis_politika = year * 12 + month + 5; ilerle_adim = 1
+
+**Dışişleri'nden gelen kripto:** *"Brüksel'deki temaslar olumlu. Avrupa sermayesi Ankara'nın yeni reform adımlarını yakından izliyor."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@dis1
+subtitle: Milliyetçi taban kenetlenir ve orduyla ilişkiler güçlenir; ancak dış piyasalarda tedirginlik başlar.
+on-arrival: milliyetci_dyp += 5; ordu_iliskisi += 5; huzur += 2; butce -= 3; s_dis_politika = year * 12 + month + 5; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Ege'de fırkateynlerin hareketliliği ekranda. Meydanlarda milli birlik havası eserken, yabancı yatırımcılar bekle-gör moduna geçti.
+
+- @aylik.ay_ilerlet: Devam et
+
+@dis2
+subtitle: Kırsal, muhafazakar ve milliyetçi seçmende büyük gurur yaratır; ancak Hazine'ye ek yük bindirir.
+on-arrival: milliyetci_dyp += 3; muhafazakar_dyp += 3; kirsal_dyp += 3; butce -= 5; s_dis_politika = year * 12 + month + 5; ilerle_adim = 1
+
+**Bakü ve Taşkent'ten telgraf:** Yeni ticaret ve eğitim anlaşmaları imzalandı. Ankara'da büyük bir heyecan var, Hazine ise açılan kredilerin hesabını tutuyor.
+
+- @aylik.ay_ilerlet: Devam et
 
 @kursu
-title: Kürsü
+title: Grup ve Kürsü
 new-page: true
 is-card: true
 tags: k_parti
-card-image: img/kart/kursu.svg
+card-image: img/kart/kursu.jpg
 view-if: s_kursu <= year * 12 + month
 
-= Kürsü
+= Salı Grup Toplantısı
 
-Parti grubu toplanıyor.
+Meclis'te Salı günü grup toplantısı var. Salon tıklım tıklım, televizyon kameraları canlı yayında. Bu hafta kürsüden nasıl bir ton tutturacaksın?
 
-- @kursu0: Sert bir konuşma yap (+Kırsal, +Milliyetçi, -Huzur)
-- @kursu1: Birlik ve istikrar çağrısı yap (+Kentli, +Huzur)
+- @kursu0: Muhalefete ve ANAP'a sert yüklen, meydan oku
+- @kursu1: Birlik, demokrasi ve istikrar çağrısı yap
+- @kursu2: Muhafazakar ve milli değerlere vurgu yapan bir konuşma yap
+- @root.main: Dosyayı kapat, masaya dön
 
 @kursu0
-on-arrival: kirsal_dyp += 3; milliyetci_dyp += 3; huzur -= 3; s_kursu = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kırsal ve milliyetçi tabanı coşturur, ancak Meclis'te tansiyonu yükseltir.
+on-arrival: kirsal_dyp += 4; milliyetci_dyp += 3; huzur -= 3; s_kursu = year * 12 + month + 3; ilerle_adim = 1; kanat_devlet += 4; kanat_yenilik -= 3; parti_birligi -= 2
+
+**Meclis Kulisi:** Vekiller ayakta alkışladı. Lokantada çay içen bir gazeteci yanındakine fısıldıyor: *"Bu sertlik seçmeni diri tutar ama ANAP'la köprüleri iyice attılar."*
+
+- @aylik.ay_ilerlet: Devam et
 
 @kursu1
-on-arrival: kentli_dyp += 3; huzur += 3; s_kursu = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Kentli seçmene güven verir ve ülkedeki siyasi gerilimi düşürür.
+on-arrival: kentli_dyp += 4; huzur += 4; koalisyon_uyumu += 2; s_kursu = year * 12 + month + 3; ilerle_adim = 1; kanat_yenilik += 3; parti_birligi += 3
+
+**Meclis Kulisi:** Konuşma sakin ama ağırbaşlı geçti. Orta sınıf seçmen ve iş dünyası bu üslubu beğendi.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kursu2
+subtitle: Refah Partisi'ne kayan muhafazakar seçmeni geri çekmeye yardımcı olur, ancak kentli tabanda mesafe yaratır.
+on-arrival: muhafazakar_dyp += 5; kirsal_dyp += 2; kentli_dyp -= 2; s_kursu = year * 12 + month + 3; ilerle_adim = 1; kanat_teskilat += 4; kanat_yenilik -= 3
+
+**Meclis Kulisi:** Anadolu vekilleri konuşmadan çok memnun. Kulislerde *"RP'nin önünü kesmek için doğru hamle"* yorumları yapılıyor.
+
+- @aylik.ay_ilerlet: Devam et
 
 @teskilat
-title: Teşkilat
+title: Anadolu Turu
 new-page: true
 is-card: true
 tags: k_parti
-card-image: img/kart/teskilat.svg
+card-image: img/kart/teskilat.jpg
 view-if: s_teskilat <= year * 12 + month
 
-= Teşkilat
+= Teşkilat ve Seçim Otobüsü
 
-İl teşkilatları genel merkezden hareket bekliyor.
+İl başkanları genel merkezden hareket bekliyor. Seçim otobüsü kapıda hazır; bu ay hangi bölgeye ağırlık vereceksin?
 
-- @teskilat0: Anadolu turuna çık (+Kırsal, +Muhafazakar)
-- @teskilat1: Kentlerde program toplantıları yap (+Kentli, +İşçi)
+- @teskilat0: İç Anadolu ve Karadeniz'de miting turuna çık
+- @teskilat1: İstanbul, Ankara ve İzmir'de esnaf ve sanayiciyle buluş
+- @teskilat2: Güneydoğu illerinde kanaat önderleriyle görüş
+- @root.main: Dosyayı kapat, masaya dön
 
 @teskilat0
-on-arrival: kirsal_dyp += 3; muhafazakar_dyp += 2; s_teskilat = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: DYP'nin geleneksel kırsal ve muhafazakar kalesini tahkim eder.
+on-arrival: kirsal_dyp += 4; muhafazakar_dyp += 3; s_teskilat = year * 12 + month + 3; ilerle_adim = 1; kanat_teskilat += 5; parti_birligi += 2
+
+**Otobüs içi notlar:** Meydanlar doldu, teşkilatın morali yerine geldi. İl başkanları yeni yatırımlar için dosya üstüne dosya verdi.
+
+- @aylik.ay_ilerlet: Devam et
 
 @teskilat1
-on-arrival: kentli_dyp += 3; isci_dyp += 2; s_teskilat = year * 12 + month + 3; ilerle_adim = 1
-go-to: aylik.ay_ilerlet
+subtitle: Büyük şehirlerdeki orta sınıf ve işçi seçmenle bağı güçlendirir.
+on-arrival: kentli_dyp += 4; isci_dyp += 3; s_teskilat = year * 12 + month + 3; ilerle_adim = 1; kanat_yenilik += 5; kanat_teskilat -= 2
+
+**Otobüs içi notlar:** Ticaret odaları ve esnaf ziyaretleri akşam haberlerinde geniş yer buldu. Şehirli seçmende hareketlenme var.
+
+- @aylik.ay_ilerlet: Devam et
+
+@teskilat2
+subtitle: Kürt seçmende güçlü bir karşılık bulur, ancak milliyetçi çevrelerde soru işareti yaratır.
+on-arrival: kurt_dyp += 5; huzur += 2; milliyetci_dyp -= 2; s_teskilat = year * 12 + month + 3; ilerle_adim = 1; kanat_yenilik += 4; kanat_devlet -= 3
+
+**Meclis Kulisi:** Bölge milletvekilleri ziyaretin çok sıcak geçtiğini anlatıyor. Ankara'da ise bazı vekiller temkinli yaklaşıyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kulis
+title: Meclis Kulisi
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/kulis.jpg
+view-if: not s_kulis or s_kulis <= year * 12 + month
+
+= Meclis Lokantası ve Vekil Kulisleri
+
+90'lar Meclis'inde dengeler pamuk ipliğine bağlı. Parti içinde bakanlık bekleyen vekiller huzursuz, diğer partilerden ise "geçiş" sinyali veren isimler var.
+
+- @kulis0: Parti içi küskünlere komisyon ve bürokrasi görevi ver
+- @kulis1: Genç ve yeni yüzleri öne çıkar, partiyi yenile
+- @kulis2: Koalisyon ortağının vekilleriyle yakın temas kur, uyumu artır
+- @root.main: Dosyayı kapat, masaya dön
+
+@kulis0
+subtitle: Parti içi disiplin sağlanır ve huzur artar, ancak bütçeden dolaylı kaynak çıkar.
+on-arrival: huzur += 4; kirsal_dyp += 2; butce -= 3; s_kulis = year * 12 + month + 4; ilerle_adim = 1
+
+**Meclis Lokantası:** İki kıdemli vekil çaylarını karıştırırken gülümsüyor: *"Genel merkez yine ustalığını konuşturdu, parti içi muhalefet bir gecede dağıldı."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@kulis1
+subtitle: Kentli seçmen yenilenmeyi alkışlar, ancak eski teşkilatta kırgınlık doğar.
+on-arrival: kentli_dyp += 5; kirsal_dyp -= 2; huzur += 2; s_kulis = year * 12 + month + 4; ilerle_adim = 1
+
+**Meclis Kulisi:** Basın genç isimlerin yükselişini "DYP'de yeni vitrin" diye yorumladı. Eski kurtlar ise koridorda sessizce izliyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kulis2
+subtitle: Koalisyonun ömrü uzar ve Meclis'te yasalar daha rahat geçer.
+on-arrival: koalisyon_uyumu += 6; huzur += 3; s_kulis = year * 12 + month + 4; ilerle_adim = 1
+
+**Meclis Kulisi:** Ortak partinin grup başkanvekiliyle yapılan uzun görüşme sonuç verdi; Meclis'teki gergin hava yumuşadı.
+
+- @aylik.ay_ilerlet: Devam et
 
 @sakin
 title: Sakin dönem
-subtitle: Üç ay ilerle; bir gelişme olursa dur.
+subtitle: Üç ay ilerle; tarihsel veya dinamik bir olay olursa dur.
+is-card: true
+tags: k_parti
+card-image: img/kart/sakin.jpg
+on-arrival: ilerle_adim = 3
+go-to: aylik.ay_ilerlet
+
+@cankaya_veto
+title: Çankaya ve Kararname
+new-page: true
+is-card: true
+tags: k_devlet
+card-image: img/kart/cankaya_veto.jpg
+view-if: not s_cankaya or s_cankaya <= year * 12 + month
+
+= Çankaya'dan Dönen Kararnameler
+
+Ordu İlişkisi: [+ ordu_iliskisi +]/100 | Toplumsal Huzur: [+ huzur +]/100
+
+Bakanlar Kurulu'ndan geçirdiğin kritik bürokrasi atamaları ve ekonomik kararname Çankaya Köşkü'nden veto yiyerek geri döndü. Ankara kulislerinde "Çankaya ile Başbakanlık arasında çift başlılık krizi" konuşuluyor.
+
+- @cankaya0: Köşk'e açıktan rest çek, "Yöneten hükümettir" de
+- @cankaya1: Perde arkasında uzlaş, atama listesini revize et
+- @cankaya2: Kararnameyi şimdilik rafa kaldır, krizi zamana yay
+- @root.main: Dosyayı kapat, masaya dön
+
+@cankaya0
+subtitle: Parti tabanı ve milliyetçiler dik duruşu alkışlar; ancak devletin zirvesinde gerilim tırmanır.
+on-arrival: kirsal_dyp += 4; milliyetci_dyp += 3; huzur -= 4; ordu_iliskisi -= 3; s_cankaya = year * 12 + month + 5; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Çankaya Köşkü ile Başbakanlık arasındaki sert açıklamalar bültenin ilk sırasında. Piyasalar Ankara'daki bu gerilimden tedirgin.
+
+- @aylik.ay_ilerlet: Devam et
+
+@cankaya1
+subtitle: Devlet içi uyum ve toplumsal huzur korunur, ancak kendi partin içinde "taviz verildi" homurtuları çıkar.
+on-arrival: huzur += 4; ordu_iliskisi += 4; koalisyon_uyumu += 3; kirsal_dyp -= 2; s_cankaya = year * 12 + month + 5; ilerle_adim = 1
+
+**Başbakanlık masasına bırakılan not:** *"Köşk'le pürüzler giderildi, yeni liste akşam imzadan çıkacak. Kriz büyümeden kapandı."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@cankaya2
+subtitle: Tansiyon düşer ve koalisyon rahatlar, ancak hedeflenen bürokratik hamle ertelenmiş olur.
+on-arrival: huzur += 2; koalisyon_uyumu += 2; kentli_dyp -= 2; s_cankaya = year * 12 + month + 5; ilerle_adim = 1
+
+**Meclis Kulisi:** Bir muhalefet vekili koridorda gülerek yorum yapıyor: *"Köşk'ten veto yiyen dosya sümen altına gitti, hükümet geri adım attı."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@belediye_savasi
+title: İller Bankası
+new-page: true
+is-card: true
+tags: k_devlet
+card-image: img/kart/belediye_savasi.jpg
+view-if: not s_belediye or s_belediye <= year * 12 + month
+
+= Büyükşehirlerle İller Bankası Savaşı
+
+Hazine: [+ butce +]/100 | Toplumsal Huzur: [+ huzur +]/100
+
+İstanbul ve Ankara'da su kesintileri, çöp ve ulaşım sorunları gündemde. Muhalefetteki büyükşehir belediyeleri İller Bankası'ndan acil dış kredi onayı bekliyor; parti teşkilatı ise "muhalefete kaynak aktarmayalım" baskısı yapıyor.
+
+- @belediye0: Muhalif belediyelerin ödeneklerini kıs, onları zor durumda bırak
+- @belediye1: Partizanlık yapma, büyükşehirlerin kredi onayını imzala
+- @belediye2: Kaynağı Anadolu'daki kendi belediyelerine kaydır
+- @root.main: Dosyayı kapat, masaya dön
+
+@belediye0
+subtitle: Bütçe korunur ve parti teşkilatı memnun olur; ancak büyükşehirlerde yaşayan kentli seçmen faturayı hükümete keser.
+on-arrival: butce += 4; kirsal_dyp += 2; kentli_dyp -= 5; huzur -= 3; s_belediye = year * 12 + month + 5; ilerle_adim = 1
+
+**İstanbul'da bir otobüs durağı:** Vatandaşlar akşam gazetesindeki su kesintisi haberini tartışıyor: *"Belediye Ankara'yı suçluyor, Ankara belediyeyi... Olan yine bize oluyor."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@belediye1
+subtitle: Kentli seçmen devlet adamlığı tavrını takdir eder ve huzur artar; ancak Hazine'ye yük biner.
+on-arrival: kentli_dyp += 5; huzur += 4; butce -= 5; s_belediye = year * 12 + month + 5; ilerle_adim = 1
+
+**Saat 20:00, Ana Haber:** Büyükşehir belediye başkanları Ankara'dan gelen onayı memnuniyetle karşıladı. Köşe yazarları *"siyaset üstü tavır"* başlıkları atıyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@belediye2
+subtitle: Kırsal ve muhafazakar tabanda güçlü karşılık bulur, ancak bütçe zorlanır ve büyükşehirlerde tepki doğar.
+on-arrival: kirsal_dyp += 5; muhafazakar_dyp += 3; butce -= 4; kentli_dyp -= 3; s_belediye = year * 12 + month + 5; ilerle_adim = 1
+
+**Anadolu'dan il başkanları:** Yeni altyapı ödenekleri kasabalarda sevinçle karşılandı; İstanbul ve Ankara medyası ise *"partizan dağıtım"* eleştirisi yapıyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@anap_transfer
+title: ANAP Rekabeti
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/anap_transfer.jpg
+view-if: not s_anap_transfer or s_anap_transfer <= year * 12 + month
+
+= Merkez Sağda Bilek Güreşi
+
+Toplumsal Huzur: [+ huzur +]/100 | Hazine: [+ butce +]/100
+
+Merkez sağda DYP ile ANAP arasındaki rekabet iyice kızıştı. ANAP'tan küskün birkaç belediye başkanı ve milletvekili, rozet takıp DYP'ye geçmek için genel merkeze haber gönderdi.
+
+- @anap0: Büyük bir törenle rozet tak, merkez sağda tek adres olduğunu göster
+- @anap1: Transferleri reddet, ANAP'la merkez sağda diyalog ve barış mesajı ver
+- @anap2: Sadece Anadolu'daki güçlü belediye başkanlarını sessizce partiye kat
+- @root.main: Dosyayı kapat, masaya dön
+
+@anap0
+subtitle: Teşkilat coşar ve kırsal taban güçlenir; ancak siyasi tansiyon yükselir, koalisyon ortağı tedirgin olur.
+on-arrival: {!
+Q.kirsal_dyp += 4; Q.milliyetci_dyp += 3; Q.huzur -= 3; Q.koalisyon_uyumu -= 4; Q.s_anap_transfer = Q.year * 12 + Q.month + 5; Q.ilerle_adim = 1; Q.kanat_teskilat += 4; Q.parti_birligi += 1;
+Q.son_anap_transfer=Q.secim_oldu?Math.min(2,Q.anap_sandalye||0):0;
+Q.anap_sandalye-=Q.son_anap_transfer; Q.dyp_sandalye+=Q.son_anap_transfer;
+!}
+
+**Meclis Kulisi:** Grup salonunda alkışlar dakikalarca sürdü. ANAP sıralarından sert açıklamalar gelirken, kuliste *"Merkez sağda rüzgar DYP'ye döndü"* konuşuluyor.
+
+[? if son_anap_transfer > 0 : **[+ son_anap_transfer +] milletvekili** ANAP’tan DYP’ye geçti. Meclis sandalye dağılımı değişti. ?]
+
+- @aylik.ay_ilerlet: Devam et
+
+@anap1
+subtitle: Kentli seçmen ve iş dünyası bu olgun tavrı takdir eder, koalisyon uyumu artar; ancak parti teşkilatı fırsatı kaçırdığını düşünür.
+on-arrival: kentli_dyp += 4; huzur += 4; koalisyon_uyumu += 4; kirsal_dyp -= 2; s_anap_transfer = year * 12 + month + 5; ilerle_adim = 1; kanat_yenilik += 4; kanat_teskilat -= 3
+
+**Saat 20:00, Ana Haber:** Köşe yazarları merkez sağda kavga yerine uzlaşma arayan bu çıkışı övdü. İl başkanları ise genel merkeze sitem telefonları açıyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@anap2
+subtitle: Gürültü koparmadan yerel güç kazanılır; dengeli ve risksiz bir hamle.
+on-arrival: kirsal_dyp += 3; muhafazakar_dyp += 2; s_anap_transfer = year * 12 + month + 5; ilerle_adim = 1; kanat_teskilat += 3
+
+**Anadolu'dan telefon:** Üç ilçede belediye binalarına yeni bayrak asıldı. Ankara'da büyük bir fırtına kopmadan saha güçlendi.
+
+- @aylik.ay_ilerlet: Devam et
+
+@buyuk_kongre
+title: Büyük Kongre
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/buyuk_kongre.jpg
+view-if: not s_kongre or s_kongre <= year * 12 + month
+
+= Atatürk Spor Salonu: Büyük Kongre
+
+**Genel başkan:** [+ dyp_lider +] | **Parti birliği:** [+ parti_birligi +]/100
+
+Teşkilatçılar: [+ kanat_teskilat +] | Yenilikçiler: [+ kanat_yenilik +] | Devletçiler: [+ kanat_devlet +]
+
+Ankara Atatürk Spor Salonu pankartlar ve davul sesleriyle inliyor. Parti yönetim listesi için iki kanat karşı karşıya: yıllardır teşkilatı sırtlayan "eski tüfekler" ve ekranlarda parlayacak "yeni vitrin" kadrosu.
+
+- @kongre0: Eski teşkilatın dediğini yap, Anadolu delegelerini listede tut
+- @kongre1: Genç, kentli ve ekonomist isimleri vitrine çıkar
+- @kongre2: İki kanadı da dengeleyen karma bir yönetim listesi hazırla
+- @lider_yarisi: Genel başkanlık için olağanüstü kongre topla
+- @root.main: Dosyayı kapat, masaya dön
+
+@lider_yarisi
+choose-if: year * 12 + month >= lider_kongre_sonraki
+unavailable-subtitle: Liderlik kongresinin üzerinden yeterli süre geçmedi.
+on-arrival: kongre_istegi = 1
+go-to: root.main
+
+
+@kongre0
+subtitle: Kırsal ve muhafazakar taban kenetlenir; ancak büyük şehirlerde parti "eski yüzlerle devam ediyor" algısı oluşur.
+on-arrival: kirsal_dyp += 5; muhafazakar_dyp += 3; kentli_dyp -= 3; s_kongre = year * 12 + month + 6; ilerle_adim = 1; kanat_teskilat += 12; kanat_yenilik -= 10; parti_birligi -= 5
+
+**Atatürk Spor Salonu koridoru:** Delegeler omuz omuza marş söylüyor. Teşkilat çok mutlu, ancak İstanbul basını *"DYP'de değişim ertelendi"* manşetini attı.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kongre1
+subtitle: Kentli seçmen ve medya yenilenmeye büyük ilgi gösterir; ancak kırılan eski delegeler sahada yavaşlar.
+on-arrival: kentli_dyp += 6; isci_dyp += 2; kirsal_dyp -= 3; huzur += 2; s_kongre = year * 12 + month + 6; ilerle_adim = 1; kanat_yenilik += 12; kanat_teskilat -= 10; parti_birligi -= 5
+
+**Saat 20:00, Ana Haber:** Kongre salonundaki modern sahne ve genç yüzler ekranları doldurdu. Eski il başkanlarından bazıları ise salonu erken terk etti.
+
+- @aylik.ay_ilerlet: Devam et
+
+@kongre2
+subtitle: Parti içi barış korunur ve huzur artar, kimse tam küsmese de büyük bir heyecan dalgası doğmaz.
+on-arrival: huzur += 4; kirsal_dyp += 2; kentli_dyp += 2; s_kongre = year * 12 + month + 6; ilerle_adim = 1; kanat_yenilik += 5; kanat_teskilat += 5; kanat_devlet += 5; parti_birligi += 8
+
+**Meclis Lokantası:** İki kıdemli vekil listeyi inceliyor: *"Kimse tam istediğini alamadı ama kimse de gemiyi terk etmedi. Usta işi denge."*
+
+- @aylik.ay_ilerlet: Devam et
+
+@tv_reklam
+title: TV ve Seçim Şarkısı
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/tv_reklam.jpg
+view-if: not s_reklam or s_reklam <= year * 12 + month
+
+= 90'lar PR'ı: Özel TV ve Seçim Şarkısı
+
+Hazine: [+ butce +]/100
+
+Özel televizyonlar her eve girdi. Ünlü bir reklam ajansı partiye akılda kalıcı bir seçim şarkısı ve prime-time reklam kuşağı öneriyor; parti muhasebesi ise bütçenin zorlanacağını söylüyor.
+
+- @reklam0: Büyük bütçeli TV reklamı ve profesyonel seçim marşı yaptır
+- @reklam1: Reklam ajansını boş ver, geleneksel kahvehane ve miting broşürlerine yüklen
+- @reklam2: Düşük bütçeli yerel radyo ve gazete ilanlarıyla dengeli git
+- @root.main: Dosyayı kapat, masaya dön
+
+@reklam0
+subtitle: Büyük şehirlerde ve genç seçmende müthiş bir görünürlük sağlar; ancak bütçeden ciddi kaynak çıkar.
+on-arrival: kentli_dyp += 5; isci_dyp += 3; huzur += 2; butce -= 5; s_reklam = year * 12 + month + 5; ilerle_adim = 1
+
+**Akşam dizisinin reklam arası:** Yeni seçim şarkısı tüm özel kanallarda aynı anda döndü. Ertesi sabah sokakta çocuklar bile nakaratı mırıldanıyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@reklam1
+subtitle: Bütçe korunur, Anadolu'daki geleneksel seçmenle sıcak bağ güçlenir; ancak büyük şehirlerde görünürlük zayıf kalır.
+on-arrival: kirsal_dyp += 4; muhafazakar_dyp += 3; kentli_dyp -= 2; s_reklam = year * 12 + month + 5; ilerle_adim = 1
+
+**Kasaba kahvehanesi:** Parti otobüsünden dağıtılan broşürler masalarda elden ele dolaşıyor. Teşkilat *"Bizim seçmen ekrandan değil, el sıkışmaktan anlar"* diyor.
+
+- @aylik.ay_ilerlet: Devam et
+
+@reklam2
+subtitle: Hazineyi yormadan tüm kesimlere ölçülü bir mesaj ulaştırır.
+on-arrival: kentli_dyp += 2; kirsal_dyp += 2; butce -= 2; s_reklam = year * 12 + month + 5; ilerle_adim = 1
+
+**Yerel radyo yayını:** İllerdeki yerel radyolar ve gazeteler partinin mesajlarını gün boyu duyurdu; masraf düşük, etki dengeli kaldı.
+
+- @aylik.ay_ilerlet: Devam et
+
+
+@test_olaylar
+view-if: gelistirici_modu = 1
+title: [TEST] Olaylara Atla
+subtitle: Geliştirici kısayolu: Yeni eklenen ana olayları anında gör.
+new-page: true
 is-card: true
 tags: k_parti
 card-image: img/kart/takvim.svg
-on-arrival: ilerle_adim = 3
-go-to: aylik.ay_ilerlet
+
+= Geliştirici Test Menüsü
+
+Hangi ana olayı doğrudan test etmek istiyorsun?
+
+- @test_1993: Ocak 1993 – Ankara'da Karanlık Kış
+- @test_1994: Mart 1994 – 27 Mart Yerel Seçimleri
+- @test_kardak: Ocak 1996 – Kardak Kayalıkları Krizi
+- @test_ocalan: Şubat 1999 – İmralı Süreci
+- @test_helsinki: Aralık 1999 – Helsinki Zirvesi (AB Adaylığı)
+- @root.main: Masaya dön
+
+@test_1993
+go-to: karanlik_kis_1993
+
+@test_1994
+go-to: yerel_secim_1994
+
+@test_kardak
+go-to: kardak_1996
+
+@test_ocalan
+go-to: ocalan_1999
+
+@test_helsinki
+go-to: helsinki_1999

@@ -3,9 +3,9 @@ is-hand: true
 new-page: true
 max-cards: 3
 
-= [+ month +]/[+ year +] — Başbakanlık Masası
+= [+ month +]/[+ year +] — [? if iktidarda = 1 : Hükümet Masası ?][? if iktidarda = 0 : DYP Genel Merkezi ?]
 
-Hükümet: [+ hukumet +]. Bir desteden kart çek, eline gelen kartlardan birini oyna. Her kart bir ay ilerletir.
+Hükümet: [+ hukumet +]. **DYP Genel Başkanı:** [+ dyp_lider +]. Bir desteden kart çek, eline gelen kartlardan birini oyna. Her kart bir ay ilerletir.
 
 - @ekonomi
 - @devlet
@@ -15,7 +15,7 @@ Hükümet: [+ hukumet +]. Bir desteden kart çek, eline gelen kartlardan birini 
 @ekonomi
 title: Ekonomi
 is-deck: true
-card-image: img/kart/ekonomi.svg
+card-image: img/kart/ekonomi.jpg
 view-if: iktidarda = 1
 
 - #k_ekonomi
@@ -23,7 +23,7 @@ view-if: iktidarda = 1
 @devlet
 title: Devlet
 is-deck: true
-card-image: img/kart/devlet.svg
+card-image: img/kart/devlet.jpg
 view-if: iktidarda = 1
 
 - #k_devlet
@@ -31,6 +31,6 @@ view-if: iktidarda = 1
 @parti
 title: Parti
 is-deck: true
-card-image: img/kart/parti.svg
+card-image: img/kart/parti.jpg
 
 - #k_parti

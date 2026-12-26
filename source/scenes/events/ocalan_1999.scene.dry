@@ -1,0 +1,39 @@
+title: Şubat 1999: İmralı Süreci
+new-page: true
+tags: event
+view-if: year * 12 + month >= 23990 and ocalan_oldu = 0
+on-arrival: ocalan_oldu = 1
+
+= 16 Şubat 1999: Ankara'da Tarihi Sabah
+
+Sabahın erken saatlerinde Başbakanlık'ta kırmızı telefon çaldı: PKK lideri **Abdullah Öcalan**, Kenya'da düzenlenen operasyonla yakalanıp Türkiye'ye getirildi.
+
+Ülke genelinde büyük bir sevinç ve milliyetçi dalga yükselirken, Avrupa'dan "adil yargılama" mesajları geliyor. Seçimlere aylar kala bu tarihi anı nasıl yöneteceksin?
+
+- @devlet_vurgusu: Güvenlik güçlerini ve devletin kudretini öne çıkaran sert bir zafer konuşması yap
+- @hukuk_demokrasi: "Terör bitti, şimdi hukuk ve demokratikleşme zamanı" mesajı ver
+- @kapsayici_birlik: Hem şehit ailelerini hem bölge halkını kucaklayan dengeli bir birlik çağrısı yap
+
+@devlet_vurgusu
+subtitle: Milliyetçi taban ve orduyla ilişkiler güçlenir; ancak Kürt seçmen ve Avrupa başkentleri mesafeli durur.
+on-arrival: milliyetci_dyp += 7; ordu_iliskisi += 6; huzur += 3; kurt_dyp -= 5
+
+**Saat 20:00, Ana Haber:** Meydanlarda bayraklarla kutlamalar yapılıyor. Anketlerde milliyetçi rüzgarın hızla yükseldiği görülüyor.
+
+- @root.main: Devam et
+
+@hukuk_demokrasi
+subtitle: Kentli ve Kürt seçmenle Batı kamuoyu olumlu karşılar; ancak milliyetçi kesimde tepki oluşur.
+on-arrival: kentli_dyp += 5; kurt_dyp += 6; huzur += 4; milliyetci_dyp -= 4; ordu_iliskisi -= 3
+
+**Dışişleri Kulisi:** Brüksel ve Strazburg'dan yapıcı açıklamalar geldi. İçeride ise muhalefet bu üslubu "fazla yumuşak" bularak eleştiriyor.
+
+- @root.main: Devam et
+
+@kapsayici_birlik
+subtitle: Toplumsal huzur belirgin biçimde artar ve tüm kesimlerde güven duygusu pekişir.
+on-arrival: huzur += 7; kirsal_dyp += 3; kentli_dyp += 3; koalisyon_uyumu += 4
+
+**Meclis Lokantası:** Gazeteciler konuşmayı yorumluyor: *"Ne öfkeyi körükledi ne de devletin kararlılığından taviz verdi; tam bir devlet adamı çıkışı."*
+
+- @root.main: Devam et

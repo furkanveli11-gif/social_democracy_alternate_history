@@ -11,27 +11,27 @@ on-arrival: ozal_oldu = 1
 Süleyman Demirel'in Çankaya Köşkü'ne çıkması durumunda DYP genel başkanlığı ve başbakanlık koltuğu boşalacak. Parti içi kulislerde **Tansu Çiller**'in modern ve kentli profili öne çıkarken, parti teşkilatı kırsal tabanı koruyacak geleneksel bir ismi savunuyor.
 
 - @ciller: Demirel Çankaya'ya çıksın, DYP'nin başına Tansu Çiller geçsin
-- @geleneksel: Demirel Çankaya'ya çıksın, parti tabanından geleneksel bir lider seçilsin
+- @geleneksel: Demirel Çankaya'ya çıksın, Köksal Toptan parti genel başkanı seçilsin
 - @demirel_kal: Demirel başbakanlıkta kalsın, Çankaya için uzlaşma adayı bulunsun
 
 @ciller
-on-arrival: kentli_dyp += 8; kirsal_dyp -= 4; milliyetci_dyp += 4; ordu_iliskisi += 5; huzur += 3
+on-arrival: dyp_lider = "Tansu Çiller"; lider_kimlik = 2; demirel_cankaya = 1; kanat_yenilik += 16; kanat_teskilat -= 12; parti_birligi -= 8; kentli_dyp += 8; kirsal_dyp -= 4; milliyetci_dyp += 4; ordu_iliskisi += 5; huzur += 3
 
 Demirel 9. Cumhurbaşkanı seçildi. DYP kongresinde Tansu Çiller genel başkan olarak Türkiye'nin ilk kadın başbakanı oldu. Büyük şehirlerde ve medyada heyecan yaratsa da eski teşkilat içinde kırgınlıklar başladı.
 
 - @root.main: Devam et
 
 @geleneksel
-on-arrival: kirsal_dyp += 6; muhafazakar_dyp += 4; kentli_dyp -= 5; butce -= 4
+on-arrival: dyp_lider = "Köksal Toptan"; lider_kimlik = 3; demirel_cankaya = 1; kanat_teskilat += 14; kanat_yenilik -= 10; parti_birligi -= 3; kirsal_dyp += 6; muhafazakar_dyp += 4; kentli_dyp -= 5; butce -= 4
 
-Demirel Çankaya'ya çıktı, DYP'nin başına teşkilatın güvendiği geleneksel bir isim geçti. Anadolu'daki taban korundu ancak büyük şehirlerdeki modern seçmen ANAP'a kaymaya başladı.
+Demirel Çankaya'ya çıktı, DYP'nin başına Köksal Toptan geçti. Anadolu'daki taban korundu ancak büyük şehirlerdeki modern seçmen ANAP'a kaymaya başladı.
 
 - @root.main: Devam et
 
 @demirel_kal
 choose-if: huzur >= 55
 unavailable-subtitle: Meclis'te uzlaşma sağlayacak toplumsal ve siyasi zemin yok (Huzur en az 55 olmalı).
-on-arrival: huzur += 6; koalisyon_uyumu += 10; milliyetci_dyp += 3
+on-arrival: dyp_lider = "Süleyman Demirel"; lider_kimlik = 1; demirel_cankaya = 0; kanat_teskilat += 7; kanat_yenilik -= 4; parti_birligi += 5; huzur += 6; koalisyon_uyumu += 10; milliyetci_dyp += 3
 
 Demirel hükümetin başında kalmayı tercih etti. Meclis'te geniş mutabakatla bağımsız bir hukukçu Çankaya'ya seçildi. İstikrar korundu ama parti içi gençleşme ertelendi.
 

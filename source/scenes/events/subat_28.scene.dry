@@ -12,15 +12,28 @@ MGK, laiklik vurgusuyla bir dizi önlem istiyor. Koalisyonun küçük ortağı o
 - @cekil: Hükümetten çekil
 
 @imza
-on-arrival: subat_oldu = 1; month = 6; hukumet = "ANASOL-D (DYP muhalefette)"; ordu_iliskisi += 5; muhafazakar_dyp -= 4; kentli_dyp -= 3
+on-arrival: subat_oldu = 1; subat_gecis_tarihi = year * 12 + 6; ordu_iliskisi += 5; muhafazakar_dyp -= 4; kentli_dyp -= 3
 
-Kararlar imzalandı ama gerilim bitmedi. Haziran'da Erbakan istifa etti. Demirel görevi Çiller'e değil Mesut Yılmaz'a verdi.
+Kararlar imzalandı ama gerilim bitmedi. Koalisyonun geleceği belirsiz; Haziran ayına kadar hükümet üzerindeki baskının sürmesi bekleniyor.
 
 - @root.main: Devam et
 
 @cekil
-on-arrival: subat_oldu = 1; month = 3; hukumet = "ANASOL-D (DYP muhalefette)"; ordu_iliskisi += 20; muhafazakar_dyp -= 8; kentli_dyp += 5
+on-arrival: subat_oldu = 1; subat_gecis_tarihi = year * 12 + 3; ordu_iliskisi += 20; muhafazakar_dyp -= 8; kentli_dyp += 5
 
-Refahyol dağıldı. Yılmaz yeni hükümeti kurdu (alternatif tarih).
+Refahyol dağılıyor. Mart ayında yeni bir hükümet kurulması için görüşmeler başlayacak (alternatif tarih).
+
+- @root.main: Devam et
+
+
+@gecis
+title: Refahyol Sonrası Hükümet Değişikliği
+new-page: true
+view-if: subat_gecis_tarihi > 0 and year * 12 + month >= subat_gecis_tarihi
+on-arrival: subat_gecis_tarihi = 0; hukumet = "Hükümet görüşmeleri"; hukumet_uyeleri = ""; hukumet_sandalye = 0; hukumet_cogunluk = 0; koalisyon_uyumu = 0; iktidarda = 0; yeni_hukumet = 0
+
+= Yeni Hükümet
+
+Refahyol dönemi sona erdi. Mevcut Meclis’te yeni hükümet arayışı başladı. DYP farklı ortaklarla çoğunluk sağlayabilirse yeniden iktidar kurabilir; aksi halde muhalefete geçer. 28 Şubat sonrasında Refah ile yeni bir ortaklık yolu bu seçim döneminde kapalı.
 
 - @root.main: Devam et

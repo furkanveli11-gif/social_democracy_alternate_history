@@ -1,8 +1,8 @@
 title: Sokaklarda Gerilim ve Grev Dalgası
 new-page: true
 tags: event
-max-visits: 1
-view-if: year >= 1992 and huzur <= 25
+view-if: iktidarda = 1 and year >= 1992 and huzur <= 25 and sokak_gerilimi_oldu = 0
+on-arrival: sokak_gerilimi_oldu = 1
 
 = Sokaklarda Gerilim ve Grev Dalgası
 

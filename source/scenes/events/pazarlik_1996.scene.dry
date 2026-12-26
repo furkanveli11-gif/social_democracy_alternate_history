@@ -1,76 +1,260 @@
-title: 1996 Koalisyon Pazarlığı
+title: Hükümet Kurma Görüşmeleri
 new-page: true
 tags: event
-view-if: secim_oldu = 1 and yeni_hukumet != 1
-
-= 1996 Koalisyon Pazarlığı
-
-550 sandalyeli yeni Meclis'te tek başına çoğunluk yok.
-**Sandalyeler:** DYP [+ dyp_sandalye +] | RP [+ rp_sandalye +] | ANAP [+ anap_sandalye +] | DSP [+ dsp_sandalye +] | CHP [+ shp_sandalye +]
-
-Hangi yoldan gideceksin?
-
-- @anayol: ANAP ile ortaklık kur (Anayol)
-- @refahyol: RP ile ortaklık kur (Refahyol)
-- @muhalefet: Çoğunluk sağlanamıyor, hükümeti diğer partilere bırakıp muhalefete geç
-
-@anayol
-view-if: anayol_denendi = 0
+view-if: (secim_oldu = 1 and yeni_hukumet = 0) or (secim_1999_oldu = 1 and yeni_hukumet_1999 = 0)
 on-arrival: {!
-Q.anayol_denendi = 1;
-Q.kabul = Q.dyp_sandalye + Q.anap_sandalye;
-Q.ret = 550 - Q.kabul;
+var partiler = ['dyp','anap','shp','rp','dsp','mhp'];
+if(Q.akp_aktif) partiler.push('akp');
+var adlar = {dyp:'DYP', anap:'ANAP', shp:'CHP', rp:Q.rp_ad||'RP', dsp:'DSP', mhp:'MHP', akp:'AK Parti'};
+var oy = function(p) { return Q[p + '_sandalye'] || 0; };
+var fark = {
+    'anap,dyp':8,'dyp,shp':20,'dyp,rp':30,'dsp,dyp':22,'dyp,mhp':18,
+    'anap,shp':23,'anap,rp':32,'anap,dsp':18,'anap,mhp':19,
+    'rp,shp':48,'dsp,shp':13,'mhp,shp':38,'dsp,rp':47,'mhp,rp':27,'dsp,mhp':24,
+    'akp,dyp':22,'akp,anap':19,'akp,shp':42,'akp,rp':26,'akp,dsp':38,'akp,mhp':27
+};
+var adaylar = [];
+// Temsil edilmeyen partiler ve 28 Subat sonrasi DYP-RP ortakligi disarida tutulur.
+for (var mask=1; mask<(1<<partiler.length); mask++) {
+    var liste=[], toplam=0, adayGecerli=true;
+    for (var i=0; i<partiler.length; i++) if (mask & (1<<i)) {
+        var p=partiler[i];
+        if (oy(p)<=0) adayGecerli=false;
+        liste.push(p); toplam+=oy(p);
+    }
+    if (!adayGecerli || (Q.subat_oldu && !Q.secim_1999_oldu && liste.indexOf('dyp')!==-1 && liste.indexOf('rp')!==-1)) continue;
+    var gerilim=0, cift=0;
+    for (var i=0;i<liste.length;i++) for(var j=i+1;j<liste.length;j++) {
+        var anahtar=[liste[i],liste[j]].sort().join(',');
+        gerilim+=fark[anahtar] || 25; cift++;
+    }
+    var uyum=liste.length===1?95:Math.max(20, Math.min(90, Math.round(90-gerilim/cift-(liste.length-2)*9)));
+    var sirali=liste.slice().sort(function(a,b){return oy(b)-oy(a)||partiler.indexOf(a)-partiler.indexOf(b);});
+    var ad=sirali.map(function(p){return adlar[p];}).join('-');
+    var puan=(6-liste.length)*1000+uyum*3+Math.min(Math.max(0,toplam-276),80)/2+oy(sirali[0])/50;
+    adaylar.push({uyeler:liste.join(','), ad:ad, toplam:toplam, uyum:uyum, sayi:liste.length, dyp:liste.indexOf('dyp')!==-1, puan:puan});
+}
+var oyuncu=adaylar.filter(function(a){return a.dyp && a.toplam>=276;});
+var sirala=function(a,b){return b.puan-a.puan || b.toplam-a.toplam || (a.uyeler<b.uyeler?-1:1);};
+oyuncu.sort(sirala);
+Q.tek_basina=0;
+for(var p of partiler) { Q['ikili_'+p]=0; Q['ikili_'+p+'_uyum']=0; }
+for(var a of oyuncu) {
+    if(a.sayi===1) Q.tek_basina=1;
+    if(a.sayi===2) {
+        var p=a.uyeler.split(',').filter(function(x){return x!=='dyp';})[0];
+        Q['ikili_'+p]=1; Q['ikili_'+p+'_uyum']=a.uyum;
+    }
+}
+var genis=oyuncu.filter(function(a){return a.sayi>=3;});
+for(var j=0;j<2;j++){
+    var k='genis'+(j+1), a=genis[j];
+    Q[k]=a?a.uyeler:'';
+    Q[k+'_ad']=a?a.ad:'';
+    Q[k+'_sandalye']=a?a.toplam:0;
+    Q[k+'_uyum']=a?a.uyum:0;
+}
+var rakipler=adaylar.filter(function(a){return !a.dyp;});
+var cogunluk=rakipler.filter(function(a){return a.toplam>=276;});
+cogunluk.sort(sirala);
+var rakip=cogunluk[0];
+if(!rakip){
+    // Cogunluk yoksa en buyuk temsil grubu azinlik formulu dener.
+    rakipler.sort(function(a,b){return b.toplam-a.toplam || sirala(a,b);});
+    rakip=rakipler[0];
+}
+Q.rakip_secimi=rakip?rakip.uyeler:'';
+Q.rakip_ad=rakip?rakip.ad:'';
+Q.rakip_sandalye=rakip?rakip.toplam:0;
+Q.rakip_azinlik=(rakip && rakip.toplam<276)?1:0;
+Q.rakip_var=rakip?1:0;
+Q.gorusme_yili=Q.secim_1999_oldu?1999:Q.year;
 !}
 
-= Anayol Güvenoylaması
+= [+ gorusme_yili +] — Hükümet Kurma Görüşmeleri
 
-Kabul: [+ kabul +] | Ret: [+ ret +]
+Meclis'te salt çoğunluk için **276 sandalye** gerekli.
 
-[? if kabul >= 276 : Anayol hükümeti salt çoğunlukla güvenoyu aldı! ?]
-[? if kabul < 276 : Anayasa Mahkemesi, oylamada toplantı/karar yeter sayısının sağlanamadığına hükmederek güvenoyunu iptal etti. Hükümet düştü. ?]
+**DYP:** [+ dyp_sandalye +] | **ANAP:** [+ anap_sandalye +] | **CHP:** [+ shp_sandalye +] | **[+ rp_ad +]:** [+ rp_sandalye +] | **DSP:** [+ dsp_sandalye +] | **MHP:** [+ mhp_sandalye +] [? if akp_aktif = 1 : | **AK Parti:** [+ akp_sandalye +] ?]
 
-- @anayol_tamam: Göreve başla
-- @anayol_geri: Pazarlık masasına dön
+Sandalye çoğunluğu sağlayan seçenekler açık. Her ortağın farklı siyasi bedelleri var. Geniş koalisyonlar daha çok ortak arasında uzlaşma gerektirir.
 
-@anayol_tamam
-view-if: kabul >= 276
-on-arrival: hukumet = "ANAP-DYP (Anayol)"; yeni_hukumet = 1; ordu_iliskisi += 5
-go-to: root.main
+[? if subat_oldu = 1 and secim_1999_oldu = 0 : **28 Şubat sonrası:** Refah ile yeni bir hükümet ortaklığı bu seçim döneminde mümkün değil. ?]
 
-@refahyol
-view-if: refahyol_denendi = 0
+[? if genis1_sandalye > 0 : **Geniş koalisyon A:** [+ genis1_ad +] — [+ genis1_sandalye +] sandalye; tahmini uyum [+ genis1_uyum +]/100. ?]
+
+[? if genis2_sandalye > 0 : **Geniş koalisyon B:** [+ genis2_ad +] — [+ genis2_sandalye +] sandalye; tahmini uyum [+ genis2_uyum +]/100. ?]
+
+[? if rakip_var = 1 : **Muhalefete geçersen:** [+ rakip_ad +] hükümet kurmayı deneyecek ([+ rakip_sandalye +] sandalye). ?]
+
+- @tek: DYP tek başına iktidar olsun
+- @anap: ANAP ile merkez sağ koalisyonu
+- @shp: CHP ile uzlaşma koalisyonu
+- @rp: Millî Görüş geleneğindeki partiyle ortaklık
+- @akp: AK Parti ile merkez sağda yeni ortaklık
+- @dsp: DSP ile reform ve uzlaşma koalisyonu
+- @mhp: MHP ile milliyetçi ortaklık
+- @genis_a: Geniş koalisyon A'yı kur
+- @genis_b: Geniş koalisyon B'yi kur
+- @muhalefet: Hükümet dışında kal
+
+@tek
+view-if: tek_basina = 1
+subtitle: Ortak tavizi yok; hükümetin bütün sorumluluğu DYP'ye ait.
 on-arrival: {!
-Q.refahyol_denendi = 1;
-Q.kabul = Math.round((Q.dyp_sandalye + Q.rp_sandalye) * 0.98);
-Q.ret = 545 - Q.kabul;
+Q.koalisyon_secimi='dyp'; Q.koalisyon_puan=95;
+!}
+go-to: kur
+
+@anap
+view-if: ikili_anap = 1
+subtitle: Merkez sağda yeniden yakınlaşma; merkez ve piyasa desteği, sınırlı teşkilat rekabeti.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,anap'; Q.koalisyon_puan=Q.ikili_anap_uyum;
+!}
+go-to: kur
+
+@shp
+view-if: ikili_shp = 1
+subtitle: İşçi ve kentli destek artar; bütçeye ve muhafazakâr tabana maliyeti var.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,shp'; Q.koalisyon_puan=Q.ikili_shp_uyum;
+!}
+go-to: kur
+
+@rp
+view-if: ikili_rp = 1
+subtitle: Muhafazakâr seçmen kazanılır; ordu ve kentli seçmenle gerilim büyür.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,rp'; Q.koalisyon_puan=Q.ikili_rp_uyum;
+!}
+go-to: kur
+
+@akp
+view-if: akp_aktif = 1 and ikili_akp = 1
+subtitle: Yeni merkez sağ rakiple iktidar ortağı ol; teşkilat rekabeti ve muhafazakâr tabanda taviz.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,akp'; Q.koalisyon_puan=Q.ikili_akp_uyum;
+!}
+go-to: kur
+
+@dsp
+view-if: ikili_dsp = 1
+subtitle: İşçi ve kentli desteği, toplumsal uzlaşma; mali taviz ve kırsal kayıp.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,dsp'; Q.koalisyon_puan=Q.ikili_dsp_uyum;
+!}
+go-to: kur
+
+@mhp
+view-if: ikili_mhp = 1
+subtitle: Milliyetçi tabanla yakınlaşma; Kürt seçmen ve toplumsal uzlaşma açısından bedel.
+on-arrival: {!
+Q.koalisyon_secimi='dyp,mhp'; Q.koalisyon_puan=Q.ikili_mhp_uyum;
+!}
+go-to: kur
+
+@genis_a
+view-if: genis1_sandalye >= 276
+subtitle: Sayısal çoğunluk ve görece uyumlu geniş ortaklık.
+on-arrival: {!
+Q.koalisyon_secimi=Q.genis1; Q.koalisyon_puan=Q.genis1_uyum;
+!}
+go-to: kur
+
+@genis_b
+view-if: genis2_sandalye >= 276
+subtitle: Farklı bir geniş ortaklık; her ortağın taviz maliyeti uygulanır.
+on-arrival: {!
+Q.koalisyon_secimi=Q.genis2; Q.koalisyon_puan=Q.genis2_uyum;
+!}
+go-to: kur
+
+@kur
+new-page: true
+on-arrival: {!
+var partiler=['dyp','anap','shp','rp','dsp','mhp'];
+if(Q.akp_aktif) partiler.push('akp');
+var adlar={dyp:'DYP',anap:'ANAP',shp:'CHP',rp:Q.rp_ad||'RP',dsp:'DSP',mhp:'MHP',akp:'AK Parti'};
+var liste=(Q.koalisyon_secimi||'').split(',').filter(function(p){return partiler.indexOf(p)!==-1;});
+var toplam=0, gecerli=true;
+for(var i=0;i<liste.length;i++) {
+    var p=liste[i], sand=Q[p+'_sandalye']||0;
+    if(sand<=0 || liste.indexOf(p)!==i || (p==='rp' && Q.subat_oldu && !Q.secim_1999_oldu)) gecerli=false;
+    toplam+=sand;
+}
+Q.kurulum_gecerli=(gecerli && liste.indexOf('dyp')!==-1 && toplam>=276)?1:0;
+if(Q.kurulum_gecerli){
+    liste.sort(function(a,b){return (Q[b+'_sandalye']||0)-(Q[a+'_sandalye']||0)||partiler.indexOf(a)-partiler.indexOf(b);});
+    Q.hukumet_uyeleri=liste.join(',');
+    Q.hukumet=liste.map(function(p){return adlar[p];}).join('-');
+    if(liste.length===1) Q.hukumet='DYP (Tek Başına)';
+    Q.hukumet_sandalye=toplam; Q.hukumet_cogunluk=1;
+    Q.hukumet_lideri=adlar[liste[0]];
+    Q.koalisyon_uyumu=Q.koalisyon_puan;
+    Q.iktidarda=1;
+    if(Q.secim_1999_oldu) Q.yeni_hukumet_1999=1;
+    else {
+        Q.yeni_hukumet=1;
+        if(!Q.subat_oldu) Q.refahyol=liste.indexOf('rp')!==-1?1:0;
+    }
+    // Her ortak program ve secmen destegi bakimindan farkli bir taviz getirir.
+    if(liste.indexOf('anap')!==-1) {Q.butce+=3;Q.kentli_dyp+=3;Q.kirsal_dyp-=2;}
+    if(liste.indexOf('shp')!==-1) {Q.isci_dyp+=4;Q.kentli_dyp+=2;Q.butce-=4;Q.muhafazakar_dyp-=3;}
+    if(liste.indexOf('rp')!==-1) {Q.muhafazakar_dyp+=5;Q.kentli_dyp-=4;Q.ordu_iliskisi-=18;Q.huzur-=4;}
+    if(liste.indexOf('dsp')!==-1) {Q.isci_dyp+=3;Q.kentli_dyp+=2;Q.huzur+=3;Q.butce-=3;Q.kirsal_dyp-=2;}
+    if(liste.indexOf('akp')!==-1) {Q.muhafazakar_dyp+=2;Q.kentli_dyp+=2;Q.kanat_teskilat-=4;}
+    if(liste.indexOf('mhp')!==-1) {Q.milliyetci_dyp+=4;Q.kurt_dyp-=4;Q.ordu_iliskisi+=4;Q.huzur-=2;}
+    Q.butce-=Math.max(0,liste.length-2)*3;
+    Q.butce=Math.max(0,Math.min(100,Q.butce));
+    Q.ordu_iliskisi=Math.max(0,Math.min(100,Q.ordu_iliskisi));
+    Q.huzur=Math.max(0,Math.min(100,Q.huzur));
+}
 !}
 
-= Refahyol Güvenoylaması
+= Güvenoyu ve Yeni Hükümet
 
-Kabul: [+ kabul +] | Ret: [+ ret +]
+[? if kurulum_gecerli = 1 : **[+ hukumet +]**, [+ hukumet_sandalye +] sandalyeyle güvenoyu aldı. Hükümete liderlik eden parti: **[+ hukumet_lideri +]**. Başlangıç uyumu: [+ koalisyon_uyumu +]/100. DYP iktidarda; artık hükümetin icraatları da partinin sorumluluğunda. ?]
 
-[? if kabul > ret : Necmettin Erbakan başbakanlığında **Refahyol (RP-DYP)** hükümeti güvenoyu aldı. Ancak ordu ve laik çevrelerle gerilim hızla tırmanıyor. ?]
-[? if kabul <= ret : DYP ve RP'nin toplam sandalyesi bile güvenoyuna yetmedi. Hükümet kurulamadı. ?]
-
-- @refahyol_tamam: Göreve başla
-- @ref_geri: Pazarlık masasına dön
-
-@refahyol_tamam
-view-if: kabul > ret
-on-arrival: hukumet = "RP-DYP (Refahyol)"; yeni_hukumet = 1; refahyol = 1; ordu_iliskisi -= 25; huzur -= 10
-go-to: root.main
-
-@muhalefet
-on-arrival: hukumet = "ANAP-DSP (Azınlık)"; yeni_hukumet = 1; huzur -= 5
-
-Koalisyon görüşmeleri tıkandı. DYP muhalefete çekilirken ANAP ve DSP dışarıdan destekli kırılgan bir azınlık hükümeti kurdu.
+[? if kurulum_gecerli = 0 : Bu hükümet için yeterli sandalye sağlanamadı. Görüşme masasına geri dön. ?]
 
 - @root.main: Devam et
 
-@anayol_geri
-view-if: kabul < 276
-go-to: root.main
+@muhalefet
+view-if: rakip_var = 1
+new-page: true
+on-arrival: {!
+Q.hukumet_uyeleri=Q.rakip_secimi;
+Q.hukumet=Q.rakip_ad+(Q.rakip_azinlik?' (Azınlık)':'');
+Q.hukumet_sandalye=Q.rakip_sandalye; Q.hukumet_cogunluk=Q.rakip_azinlik?0:1;
+Q.koalisyon_uyumu=0; Q.iktidarda=0;
+if(Q.secim_1999_oldu) Q.yeni_hukumet_1999=1;
+else { Q.yeni_hukumet=1; if(!Q.subat_oldu) Q.refahyol=0; }
+Q.huzur-=Q.rakip_azinlik?5:2;
+!}
 
-@ref_geri
-view-if: kabul <= ret
-go-to: root.main
+= Muhalefet Dönemi
+
+**[+ hukumet +]**, [+ hukumet_sandalye +] sandalyeyle hükümet kuruyor.
+
+[? if rakip_azinlik = 1 : Meclis'te tek başına çoğunluğu olmayan bu hükümet, dışarıdan güvenoyu desteğine dayanıyor. ?]
+
+[? if dyp_sandalye > 0 : DYP, seçim stratejisini yeniden belirlemek üzere Meclis'te muhalefete geçiyor. ?]
+[? if dyp_sandalye = 0 : DYP Meclis dışında kaldı. Parti teşkilatı ve kamuoyu üzerinden yeniden güç toplamaya çalışacak. ?]
+
+- @sert: Hükümete karşı sert muhalefet yürüt
+- @merkez: Merkez sağı toparlamaya ve tabanı korumaya odaklan
+
+@sert
+on-arrival: huzur -= 4; kirsal_dyp += 4
+
+DYP'nin açıklamalarında sert eleştiriler yükseldi. Taban hareketlendi ama siyasi gerilim arttı.
+
+- @root.main: Devam et
+
+@merkez
+on-arrival: huzur += 4; kentli_dyp += 4
+
+Daha dengeli bir dil benimsendi. Kentli seçmenle bağlar kısmen toparlandı.
+
+- @root.main: Devam et

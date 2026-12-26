@@ -1,8 +1,8 @@
 title: MGK'dan Sert Uyarı
 new-page: true
 tags: event
-max-visits: 1
-view-if: year >= 1992 and ordu_iliskisi <= 30
+view-if: iktidarda = 1 and year >= 1992 and ordu_iliskisi <= 30 and mgk_uyari_oldu = 0
+on-arrival: mgk_uyari_oldu = 1
 
 = MGK'dan Sert Uyarı
 

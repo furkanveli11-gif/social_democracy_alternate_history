@@ -6,6 +6,12 @@ is-special: true
 
 **Hükümet:** [+ hukumet +]
 
+**DYP Genel Başkanı:** [+ dyp_lider +] | **Parti birliği:** [+ parti_birligi +]/100
+
+Teşkilatçılar: [+ kanat_teskilat +] | Yenilikçiler: [+ kanat_yenilik +] | Devletçiler: [+ kanat_devlet +]
+
+**Hükümetin sandalyesi:** [+ hukumet_sandalye +] [? if iktidarda = 1 : | **Koalisyon uyumu:** [+ koalisyon_uyumu +]/100 ?]
+
 <div style="margin:12px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size:13px;">
   <div style="font-weight:bold; color:#1d3557; margin-bottom:6px; border-bottom:1px solid #d8d0c0; padding-bottom:3px;">Göstergeler</div>
 
@@ -61,7 +67,7 @@ is-special: true
   </div>
 
   <div style="margin-bottom:5px;">
-    <div style="display:flex; justify-content:space-between;"><span>RP</span><strong>%[+ rp_oy +]</strong></div>
+    <div style="display:flex; justify-content:space-between;"><span>[+ rp_ad +]</span><strong>%[+ rp_oy +]</strong></div>
     <div style="background:#e5e0d5; height:7px; border-radius:4px; overflow:hidden;">
       <div style="background:#2b9348; height:100%; width:[+ rp_oy +]%; max-width:100%;"></div>
     </div>
@@ -81,13 +87,16 @@ is-special: true
     </div>
   </div>
 
+  [? if akp_aktif = 1 : **AK Parti:** %[+ akp_oy +] ?]
+
   <div style="font-weight:bold; color:#1d3557; margin-bottom:6px; border-bottom:1px solid #d8d0c0; padding-bottom:3px;">Meclis Sandalyeleri</div>
   <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:12px;">
     <span style="background:#d62828; color:#fff; padding:2px 7px; border-radius:4px;">DYP: [+ dyp_sandalye +]</span>
     <span style="background:#e9c46a; color:#111; padding:2px 7px; border-radius:4px;">ANAP: [+ anap_sandalye +]</span>
     <span style="background:#9b2226; color:#fff; padding:2px 7px; border-radius:4px;">[? if gb_oldu = 1 : CHP ?][? if gb_oldu != 1 : SHP ?]: [+ shp_sandalye +]</span>
-    <span style="background:#2b9348; color:#fff; padding:2px 7px; border-radius:4px;">RP: [+ rp_sandalye +]</span>
+    <span style="background:#2b9348; color:#fff; padding:2px 7px; border-radius:4px;">[+ rp_ad +]: [+ rp_sandalye +]</span>
     <span style="background:#0096c7; color:#fff; padding:2px 7px; border-radius:4px;">DSP: [+ dsp_sandalye +]</span>
     <span style="background:#6a040f; color:#fff; padding:2px 7px; border-radius:4px;">MHP: [+ mhp_sandalye +]</span>
+    [? if akp_aktif = 1 : **AK Parti: [+ akp_sandalye +]** ?]
   </div>
 </div>

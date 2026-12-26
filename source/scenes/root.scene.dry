@@ -16,6 +16,22 @@ Q.shp_sandalye = 88;
 Q.rp_sandalye = 62;
 Q.dsp_sandalye = 7;
 Q.mhp_sandalye = 0;
+Q.akp_sandalye = 0;
+Q.akp_aktif = 0;
+Q.akp_oy = 0;
+Q.rp_ad = "RP";
+Q.rp_kapandi = 0;
+Q.fp_bolundu = 0;
+Q.dyp_lider = "Süleyman Demirel";
+Q.lider_kimlik = 1;
+Q.demirel_cankaya = 0;
+Q.kanat_teskilat = 72;
+Q.kanat_yenilik = 58;
+Q.kanat_devlet = 65;
+Q.parti_birligi = 74;
+Q.kongre_istegi = 0;
+Q.lider_kongre_sonraki = 1993 * 12 + 1;
+Q.hukumet_cogunluk = 0;
 
 // Göstergeler (0-100)
 Q.enflasyon = 66;
@@ -43,6 +59,9 @@ Q.kriz_oldu = 0;
 Q.gb_oldu = 0;
 Q.secim_oldu = 0;
 Q.yeni_hukumet = 0;
+Q.yeni_hukumet_1999 = 0;
+Q.hukumet_uyeleri = "";
+Q.hukumet_sandalye = 0;
 Q.susurluk_oldu = 0;
 Q.subat_oldu = 0;
 Q.secim_1999_oldu = 0;
@@ -50,6 +69,18 @@ Q.deprem_oldu = 0;
 Q.kriz_2001_oldu = 0;
 Q.final_oldu = 0;
 Q.danisman_bekleme = 0;
+// Bir defalik tarihsel olaylar ve dinamik krizler.
+Q.karanlik_kis_oldu = 0;
+Q.yerel_secim_oldu = 0;
+Q.kardak_oldu = 0;
+Q.ocalan_oldu = 0;
+Q.helsinki_oldu = 0;
+Q.hazine_krizi_oldu = 0;
+Q.mgk_uyari_oldu = 0;
+Q.sokak_gerilimi_oldu = 0;
+Q.subat_gecis_tarihi = 0;
+Q.ay_kalan = 0;
+Q.gelistirici_modu = 0;
 !}
 
 = Ankara, Kasım 1991
@@ -62,29 +93,84 @@ Enflasyon %66 seviyesinde, bütçe açık veriyor ve kamuoyu istikrarlı bir hü
 
 @main
 on-arrival: {!
-// Sıradaki zorunlu olayı bul; yoksa kart masasına dön
+// Tek takvim kontrolu: her ay ve her olay donusunde buraya gelinir.
 var t = Q.year * 12 + Q.month;
 Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1 && Q.hukumet.indexOf('muhalefet') === -1) ? 1 : 0;
+Q.koalisyon_uyumu = Math.max(0, Math.min(100, Q.koalisyon_uyumu || 0));
+for(var k of ['parti_birligi','kanat_teskilat','kanat_yenilik','kanat_devlet']) {
+    Q[k] = Math.round(Math.max(0,Math.min(100,typeof Q[k]==='number'?Q[k]:60))*10)/10;
+}
+var uyeler = (Q.hukumet_uyeleri || '').split(',');
+Q.hukumet_sandalye = 0;
+for (var u of uyeler) if (u) Q.hukumet_sandalye += Q[u + '_sandalye'] || 0;
+// Vekil gecisiyle cogunluk kaybedilirse mevcut 550 sandalyeli Meclis'te yeni gorusme.
+if (!Q.final_oldu && Q.secim_oldu && Q.hukumet_cogunluk && Q.hukumet_uyeleri && Q.hukumet_sandalye<276) {
+    Q.hukumet="Çoğunluk kaybedildi — yeni hükümet görüşmeleri";
+    Q.hukumet_uyeleri=""; Q.hukumet_sandalye=0; Q.hukumet_cogunluk=0; Q.iktidarda=0; Q.koalisyon_uyumu=0;
+    if(Q.secim_1999_oldu) Q.yeni_hukumet_1999=0;
+    else Q.yeni_hukumet=0;
+}
+
+// Olaylar ve danisman kararlarindan sonra anketleri beklemeden guncelle.
+if (Q.koalisyon_kuruldu) {
+    var gruplar = [['kirsal', 0.25], ['kentli', 0.20], ['isci', 0.18], ['muhafazakar', 0.14], ['milliyetci', 0.13], ['kurt', 0.10]];
+    var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+    if(Q.akp_aktif) partiler.push('akp');
+    var toplamlar = { dyp: 0, anap: 0, shp: 0, rp: 0, dsp: 0, mhp: 0, akp: 0 };
+    for (var g of gruplar) {
+        var gTop = 0;
+        for (var p of partiler) gTop += Math.max(0, Q[g[0] + '_' + p] || 0);
+        if (gTop > 0) {
+            for (var p of partiler) toplamlar[p] += ((Math.max(0, Q[g[0] + '_' + p] || 0) / gTop) * 100) * g[1];
+        }
+    }
+    for (var p of partiler) {
+        Q[p + '_oy_ham'] = toplamlar[p];
+        Q[p + '_oy'] = Math.round(toplamlar[p] * 10) / 10;
+    }
+}
+
+// Bir ayda birden fazla olay varsa once tarihsel olaylar cozulur.
 var s = 0;
-if (!Q.koalisyon_kuruldu) s = 1;
-else if (!Q.ozal_oldu && t >= 23920) s = 2;
-else if (!Q.kriz_oldu && t >= 23932) s = 3;
-else if (!Q.gb_oldu && t >= 23943) s = 4;
-else if (!Q.secim_oldu && t >= 23952) s = 5;
+if (Q.final_oldu) s = 13;
+else if (!Q.koalisyon_kuruldu) s = 1;
+else if (!Q.karanlik_kis_oldu && t >= 1993 * 12 + 1) s = 14;
+else if (!Q.ozal_oldu && t >= 1993 * 12 + 4) s = 2;
+else if (!Q.yerel_secim_oldu && t >= 1994 * 12 + 3) s = 15;
+else if (!Q.kriz_oldu && t >= 1994 * 12 + 4) s = 3;
+else if (!Q.gb_oldu && t >= 1995 * 12 + 3) s = 4;
+else if (!Q.secim_oldu && t >= 1995 * 12 + 12) s = 5;
 else if (Q.secim_oldu && !Q.yeni_hukumet) s = 6;
-else if (Q.refahyol && !Q.susurluk_oldu && t >= 23963) s = 7;
-else if (Q.refahyol && Q.susurluk_oldu && !Q.subat_oldu && t >= 23966) s = 8;
-else if (!Q.secim_1999_oldu && t >= 23992) s = 9;
-else if (!Q.deprem_oldu && t >= 23996) s = 10;
-else if (!Q.kriz_2001_oldu && t >= 24014) s = 11;
-else if (!Q.final_oldu && t >= 24035) s = 12;
-else if (Q.final_oldu) s = 13;
+else if (!Q.kardak_oldu && t >= 1996 * 12 + 1) s = 16;
+else if (Q.refahyol && !Q.susurluk_oldu && t >= 1996 * 12 + 11) s = 7;
+else if (Q.refahyol && Q.susurluk_oldu && !Q.subat_oldu && t >= 1997 * 12 + 2) s = 8;
+else if (Q.subat_gecis_tarihi > 0 && t >= Q.subat_gecis_tarihi) s = 22;
+else if (!Q.rp_kapandi && t >= 1998 * 12 + 1) s = 25;
+else if (!Q.ocalan_oldu && t >= 1999 * 12 + 2) s = 17;
+else if (!Q.secim_1999_oldu && t >= 1999 * 12 + 4) s = 9;
+else if (Q.secim_1999_oldu && !Q.yeni_hukumet_1999) s = 24;
+else if (!Q.deprem_oldu && t >= 1999 * 12 + 8) s = 10;
+else if (!Q.helsinki_oldu && t >= 1999 * 12 + 12) s = 18;
+else if (!Q.kriz_2001_oldu && t >= 2001 * 12 + 2) s = 11;
+else if (!Q.fp_bolundu && t >= 2001 * 12 + 8) s = 26;
+else if (t >= 2002 * 12 + 11) s = 12;
+
+// Bu krizlerde secenekler hukumet yetkisi gerektirir.
+else if (Q.iktidarda && Q.year >= 1992 && !Q.hazine_krizi_oldu && Q.butce <= 20) s = 19;
+else if (Q.iktidarda && Q.year >= 1992 && !Q.mgk_uyari_oldu && Q.ordu_iliskisi <= 30) s = 20;
+else if (Q.iktidarda && Q.year >= 1992 && !Q.sokak_gerilimi_oldu && Q.huzur <= 25) s = 21;
+
+else if ((Q.kongre_istegi || Q.parti_birligi<=30) && t >= (Q.lider_kongre_sonraki || 0)) s = 27;
+
+// Her olay hizli ilerlemeyi o ayda durdurur. Kalan sure otomatik harcanmaz.
+if (s !== 0) Q.ay_kalan = 0;
+else if (Q.ay_kalan > 0) s = 23;
 Q.sira = s;
 Q.deckDescription = 'Desteler: kart çekmek için birine tıkla.';
 Q.handDescription = 'Elin: oynamak için bir karta tıkla.';
 Q.pinnedCardsDescription = (Q.danisman_bekleme > 0) ? 'Danışmanlar: ' + Q.danisman_bekleme + ' ay sonra hazır.' : 'Danışmanlar: hazır.';
 !}
-go-to: koalisyon_1991 if sira = 1; ozal_vefat if sira = 2; nisan_1994 if sira = 3; gumruk_birligi if sira = 4; secim_1995 if sira = 5; pazarlik_1996 if sira = 6; susurluk if sira = 7; subat_28 if sira = 8; secim_1999 if sira = 9; marmara_depremi if sira = 10; kriz_2001 if sira = 11; final_2002 if sira = 12; bitis if sira = 13; masa if sira = 0
+go-to: koalisyon_1991 if sira = 1; ozal_vefat if sira = 2; nisan_1994 if sira = 3; gumruk_birligi if sira = 4; secim_1995 if sira = 5; pazarlik_1996 if sira = 6; susurluk if sira = 7; subat_28 if sira = 8; secim_1999 if sira = 9; marmara_depremi if sira = 10; kriz_2001 if sira = 11; final_2002 if sira = 12; bitis if sira = 13; karanlik_kis_1993 if sira = 14; yerel_secim_1994 if sira = 15; kardak_1996 if sira = 16; ocalan_1999 if sira = 17; helsinki_1999 if sira = 18; hazine_krizi if sira = 19; mgk_uyari if sira = 20; sokak_gerilimi if sira = 21; subat_28.gecis if sira = 22; aylik.tek_ay if sira = 23; pazarlik_1996 if sira = 24; rp_kapatma_1998 if sira = 25; yeni_partiler_2001 if sira = 26; liderlik_kongresi if sira = 27; masa if sira = 0
 
 @bitis
 title: Son

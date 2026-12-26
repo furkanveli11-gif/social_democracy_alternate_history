@@ -4,57 +4,59 @@ tags: event
 view-if: year * 12 + month >= 23992 and secim_1999_oldu = 0
 on-arrival: {!
 Q.secim_1999_oldu = 1;
-Q.hukumet = "DSP-MHP-ANAP";
+Q.hukumet = "Seçim sonrası, henüz yok";
+Q.hukumet_uyeleri = "";
+Q.hukumet_sandalye = 0;
+Q.hukumet_cogunluk = 0;
+Q.koalisyon_uyumu = 0;
+Q.iktidarda = 0;
+Q.yeni_hukumet_1999 = 0;
 var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+if(Q.akp_aktif) partiler.push('akp');
 var gecenler = [];
 var gecenToplam = 0;
 for (var p of partiler) {
-    if ((Q[p + '_oy'] || 0) >= 10) {
-        gecenler.push(p);
-        gecenToplam += Q[p + '_oy'];
-    } else {
-        Q[p + '_sandalye'] = 0;
+    var ham = Q[p + '_oy_ham'];
+    if (typeof ham !== 'number' || !isFinite(ham)) ham = Q[p + '_oy'] || 0;
+    // Kesme islemi sayesinde baraj altindaki oy ekranda %10 olarak gorunmez.
+    Q[p + '_oy_sandik'] = Math.floor((ham + 0.0000000001) * 100) / 100;
+    Q[p + '_sandalye'] = 0;
+    if (ham >= 10 - 0.0000000001) {
+        gecenler.push({p:p, oy:ham, kalan:0});
+        gecenToplam += ham;
     }
 }
 var dagitilan = 0;
-for (var i = 0; i < gecenler.length; i++) {
-    var p = gecenler[i];
-    if (i === gecenler.length - 1) {
-        Q[p + '_sandalye'] = 550 - dagitilan;
-    } else {
-        var s = Math.round((Q[p + '_oy'] / gecenToplam) * 550);
-        Q[p + '_sandalye'] = s;
-        dagitilan += s;
+if (gecenToplam > 0) {
+    for (var g of gecenler) {
+        var kota = g.oy / gecenToplam * 550;
+        Q[g.p + '_sandalye'] = Math.floor(kota);
+        g.kalan = kota - Math.floor(kota);
+        dagitilan += Q[g.p + '_sandalye'];
     }
+    gecenler.sort(function(a,b) {
+        return (b.kalan-a.kalan) || (b.oy-a.oy) || (partiler.indexOf(a.p)-partiler.indexOf(b.p));
+    });
+    for (var i=0; i<550-dagitilan; i++) Q[gecenler[i].p + '_sandalye'] += 1;
 }
+// Zayif secim sonucu parti yonetimi uzerinde baski yaratir.
+if(Q.dyp_oy_sandik<10) Q.parti_birligi-=22;
+else if(Q.dyp_oy_sandik<15) Q.parti_birligi-=14;
+else if(Q.dyp_sandalye>=276) Q.parti_birligi+=10;
+else if(Q.dyp_oy_sandik>=25) Q.parti_birligi+=4;
 !}
 
 = 18 Nisan 1999 Genel Seçimi
 
-28 Şubat sürecinin ardından gidilen seçimde **%10 barajı** yeni Meclis'i şekillendirdi:
+Seçimde **%10 barajı** yeni Meclis'i şekillendirdi. [? if subat_oldu = 1 : 28 Şubat süreci ve sonraki siyasi gelişmeler seçim atmosferini etkiledi. ?]
 
-• **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
-• **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
-• **RP/FP:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
-• **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
-• **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
-• **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
+• **DYP:** %[+ dyp_oy_sandik +] → **[+ dyp_sandalye +] sandalye**
+• **ANAP:** %[+ anap_oy_sandik +] → **[+ anap_sandalye +] sandalye**
+• **[+ rp_ad +]:** %[+ rp_oy_sandik +] → **[+ rp_sandalye +] sandalye**
+• **CHP:** %[+ shp_oy_sandik +] → **[+ shp_sandalye +] sandalye**
+• **DSP:** %[+ dsp_oy_sandik +] → **[+ dsp_sandalye +] sandalye**
+• **MHP:** %[+ mhp_oy_sandik +] → **[+ mhp_sandalye +] sandalye**
 
-Seçim sonrası Bülent Ecevit liderliğinde **DSP-MHP-ANAP** koalisyonu kuruldu. Nasıl bir muhalefet izleyeceksin?
+Yeni hükümet henüz kurulmadı. Sandalye dağılımına göre tek başına iktidar veya koalisyon seçenekleri değerlendirilecek.
 
-- @sert: Hükümete karşı sert muhalefet yürüt
-- @merkez: Merkez sağı toparlamaya ve tabanı korumaya odaklan
-
-@sert
-on-arrival: huzur -= 4; kirsal_dyp += 4
-
-Meclis kürsüsünden sert eleştiriler yükseldi. Taban hareketlendi ama siyasi gerilim arttı.
-
-- @root.main: Devam et
-
-@merkez
-on-arrival: huzur += 4; kentli_dyp += 4
-
-Daha dengeli bir dil benimsendi. Kentli seçmenle bağlar kısmen toparlandı.
-
-- @root.main: Devam et
+- @root.main: Koalisyon görüşmelerine geç

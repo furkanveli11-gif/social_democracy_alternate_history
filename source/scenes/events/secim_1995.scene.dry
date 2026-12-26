@@ -4,40 +4,57 @@ tags: event
 view-if: year * 12 + month >= 23952 and secim_oldu = 0
 on-arrival: {!
 Q.secim_oldu = 1;
-Q.hukumet = "seçim sonrası, henüz yok";
+Q.hukumet = "Seçim sonrası, henüz yok";
+Q.hukumet_uyeleri = "";
+Q.hukumet_sandalye = 0;
+Q.hukumet_cogunluk = 0;
+Q.koalisyon_uyumu = 0;
+Q.iktidarda = 0;
+Q.yeni_hukumet = 0;
 var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];
+if(Q.akp_aktif) partiler.push('akp');
 var gecenler = [];
 var gecenToplam = 0;
 for (var p of partiler) {
-    if ((Q[p + '_oy'] || 0) >= 10) {
-        gecenler.push(p);
-        gecenToplam += Q[p + '_oy'];
-    } else {
-        Q[p + '_sandalye'] = 0;
+    var ham = Q[p + '_oy_ham'];
+    if (typeof ham !== 'number' || !isFinite(ham)) ham = Q[p + '_oy'] || 0;
+    // Kesme islemi sayesinde baraj altindaki oy ekranda %10 olarak gorunmez.
+    Q[p + '_oy_sandik'] = Math.floor((ham + 0.0000000001) * 100) / 100;
+    Q[p + '_sandalye'] = 0;
+    if (ham >= 10 - 0.0000000001) {
+        gecenler.push({p:p, oy:ham, kalan:0});
+        gecenToplam += ham;
     }
 }
 var dagitilan = 0;
-for (var i = 0; i < gecenler.length; i++) {
-    var p = gecenler[i];
-    if (i === gecenler.length - 1) {
-        Q[p + '_sandalye'] = 550 - dagitilan;
-    } else {
-        var s = Math.round((Q[p + '_oy'] / gecenToplam) * 550);
-        Q[p + '_sandalye'] = s;
-        dagitilan += s;
+if (gecenToplam > 0) {
+    for (var g of gecenler) {
+        var kota = g.oy / gecenToplam * 550;
+        Q[g.p + '_sandalye'] = Math.floor(kota);
+        g.kalan = kota - Math.floor(kota);
+        dagitilan += Q[g.p + '_sandalye'];
     }
+    gecenler.sort(function(a,b) {
+        return (b.kalan-a.kalan) || (b.oy-a.oy) || (partiler.indexOf(a.p)-partiler.indexOf(b.p));
+    });
+    for (var i=0; i<550-dagitilan; i++) Q[gecenler[i].p + '_sandalye'] += 1;
 }
+// Zayif secim sonucu parti yonetimi uzerinde baski yaratir.
+if(Q.dyp_oy_sandik<10) Q.parti_birligi-=22;
+else if(Q.dyp_oy_sandik<15) Q.parti_birligi-=14;
+else if(Q.dyp_sandalye>=276) Q.parti_birligi+=10;
+else if(Q.dyp_oy_sandik>=25) Q.parti_birligi+=4;
 !}
 
 = 24 Aralık 1995 Genel Seçimi
 
 550 sandalyeli yeni Meclis için sandıklar açıldı. **%10 seçim barajını** aşan partiler Meclis'e girdi:
 
-• **DYP:** %[+ dyp_oy +] → **[+ dyp_sandalye +] sandalye**
-• **ANAP:** %[+ anap_oy +] → **[+ anap_sandalye +] sandalye**
-• **RP:** %[+ rp_oy +] → **[+ rp_sandalye +] sandalye**
-• **CHP:** %[+ shp_oy +] → **[+ shp_sandalye +] sandalye**
-• **DSP:** %[+ dsp_oy +] → **[+ dsp_sandalye +] sandalye**
-• **MHP:** %[+ mhp_oy +] → **[+ mhp_sandalye +] sandalye**
+• **DYP:** %[+ dyp_oy_sandik +] → **[+ dyp_sandalye +] sandalye**
+• **ANAP:** %[+ anap_oy_sandik +] → **[+ anap_sandalye +] sandalye**
+• **[+ rp_ad +]:** %[+ rp_oy_sandik +] → **[+ rp_sandalye +] sandalye**
+• **CHP:** %[+ shp_oy_sandik +] → **[+ shp_sandalye +] sandalye**
+• **DSP:** %[+ dsp_oy_sandik +] → **[+ dsp_sandalye +] sandalye**
+• **MHP:** %[+ mhp_oy_sandik +] → **[+ mhp_sandalye +] sandalye**
 
 - @root.main: Pazarlık masasına dön
