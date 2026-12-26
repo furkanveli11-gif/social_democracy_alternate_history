@@ -2,6 +2,10 @@ title: Danışmanlar
 new-page: true
 
 @cindoruk_menu
+title: H. Cindoruk
+is-pinned-card: true
+tags: danisman
+card-image: img/danismanlar/cindoruk.svg
 new-page: true
 
 <img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
@@ -43,6 +47,10 @@ Meclis'teki yapıcı konuşma kamuoyunda tansiyonu düşürdü.
 - @root.main: Ana ekrana dön
 
 @sezgin_menu
+title: İ. Sezgin
+is-pinned-card: true
+tags: danisman
+card-image: img/danismanlar/sezgin.svg
 new-page: true
 
 <img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
@@ -84,6 +92,10 @@ MGK toplantısı öncesi kritik başlıklarda ön mutabakat sağlandı.
 - @root.main: Ana ekrana dön
 
 @pakdemirli_menu
+title: E. Pakdemirli
+is-pinned-card: true
+tags: danisman
+card-image: img/danismanlar/pakdemirli.svg
 new-page: true
 
 <img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />
@@ -125,6 +137,10 @@ Piyasalara güven veren sıkı para politikasıyla fiyat artışları yavaşlad�
 - @root.main: Ana ekrana dön
 
 @cevheri_menu
+title: N. Cevheri
+is-pinned-card: true
+tags: danisman
+card-image: img/danismanlar/cevheri.svg
 new-page: true
 
 <img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" style="width:95px; height:110px; object-fit:cover; border-radius:6px; float:right; margin-left:12px;" />

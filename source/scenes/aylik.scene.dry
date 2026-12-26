@@ -2,7 +2,7 @@ title: Aylık Karar
 new-page: true
 
 @menu
-view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and (secim_oldu = 0 or yeni_hukumet = 1)
+view-if: koalisyon_kuruldu = 1 and final_oldu = 0 and year * 12 + month < 24035 and (secim_oldu = 0 or yeni_hukumet = 1)
 new-page: true
 on-arrival: {!
 Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1) ? 1 : 0;

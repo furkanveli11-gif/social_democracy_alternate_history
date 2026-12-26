@@ -265,3 +265,18 @@ ul.choices li.unavailable {
   font-size: 11px;
   font-weight: 700;
 }
+
+/* Olay kartları tam genişlik */
+#content ul.choices { display: block !important; }
+#content ul.choices li { display: block !important; width: 100% !important; box-sizing: border-box; }
+#content ul.choices li a { display: block !important; }
+
+/* Kart masası */
+#content ul.decks, #content ul.hand, #content ul.pinned-cards { display:flex; flex-wrap:wrap; gap:10px; padding:0; }
+#content ul.decks li, #content ul.hand li, #content ul.pinned-cards li { list-style:none; width:88px; margin:0; }
+#content li .card, #content li .card-img, #content li .blank-card { width:88px; height:114px; object-fit:cover; }
+#content .card-caption { display:block; text-align:center; font-size:12px; }
+#content li .card { display:block; transition:transform .15s; }
+#content li .card:hover { transform:translateY(-6px); }
+#content li .card, #content li .blank-card { box-sizing:border-box; padding:4px; }
+#content li .card-img { width:80px; height:106px; }

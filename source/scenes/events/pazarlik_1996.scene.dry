@@ -1,4 +1,5 @@
 title: 1996 Koalisyon Pazarlığı
+new-page: true
 tags: event
 view-if: secim_oldu = 1 and yeni_hukumet != 1
 
@@ -14,7 +15,9 @@ Hangi yoldan gideceksin?
 - @muhalefet: Çoğunluk sağlanamıyor, hükümeti diğer partilere bırakıp muhalefete geç
 
 @anayol
+view-if: anayol_denendi = 0
 on-arrival: {!
+Q.anayol_denendi = 1;
 Q.kabul = Q.dyp_sandalye + Q.anap_sandalye;
 Q.ret = 550 - Q.kabul;
 !}
@@ -27,7 +30,7 @@ Kabul: [+ kabul +] | Ret: [+ ret +]
 [? if kabul < 276 : Anayasa Mahkemesi, oylamada toplantı/karar yeter sayısının sağlanamadığına hükmederek güvenoyunu iptal etti. Hükümet düştü. ?]
 
 - @anayol_tamam: Göreve başla
-- @root.main: Pazarlık masasına dön
+- @anayol_geri: Pazarlık masasına dön
 
 @anayol_tamam
 view-if: kabul >= 276
@@ -35,7 +38,9 @@ on-arrival: hukumet = "ANAP-DYP (Anayol)"; yeni_hukumet = 1; ordu_iliskisi += 5
 go-to: root.main
 
 @refahyol
+view-if: refahyol_denendi = 0
 on-arrival: {!
+Q.refahyol_denendi = 1;
 Q.kabul = Math.round((Q.dyp_sandalye + Q.rp_sandalye) * 0.98);
 Q.ret = 545 - Q.kabul;
 !}
@@ -48,11 +53,11 @@ Kabul: [+ kabul +] | Ret: [+ ret +]
 [? if kabul <= ret : DYP ve RP'nin toplam sandalyesi bile güvenoyuna yetmedi. Hükümet kurulamadı. ?]
 
 - @refahyol_tamam: Göreve başla
-- @root.main: Pazarlık masasına dön
+- @ref_geri: Pazarlık masasına dön
 
 @refahyol_tamam
 view-if: kabul > ret
-on-arrival: hukumet = "RP-DYP (Refahyol)"; yeni_hukumet = 1; ordu_iliskisi -= 25; huzur -= 10
+on-arrival: hukumet = "RP-DYP (Refahyol)"; yeni_hukumet = 1; refahyol = 1; ordu_iliskisi -= 25; huzur -= 10
 go-to: root.main
 
 @muhalefet
@@ -61,3 +66,11 @@ on-arrival: hukumet = "ANAP-DSP (Azınlık)"; yeni_hukumet = 1; huzur -= 5
 Koalisyon görüşmeleri tıkandı. DYP muhalefete çekilirken ANAP ve DSP dışarıdan destekli kırılgan bir azınlık hükümeti kurdu.
 
 - @root.main: Devam et
+
+@anayol_geri
+view-if: kabul < 276
+go-to: root.main
+
+@ref_geri
+view-if: kabul <= ret
+go-to: root.main

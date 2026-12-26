@@ -1,7 +1,7 @@
 title: 17 Ağustos 1999 Marmara Depremi
+new-page: true
 tags: event
-view-if: year = 1999 and month = 8 and deprem_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 23996 and deprem_oldu = 0
 on-arrival: {!
 Q.deprem_oldu = 1;
 Q.butce -= 15;

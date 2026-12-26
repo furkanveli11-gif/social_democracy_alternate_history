@@ -1,7 +1,7 @@
 title: 5 Nisan 1994 Ekonomik Krizi
+new-page: true
 tags: event
-view-if: year = 1994 and month = 4 and kriz_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 23932 and kriz_oldu = 0
 on-arrival: kriz_oldu = 1; enflasyon += 35; butce -= 20; huzur -= 12
 
 = 5 Nisan 1994 Ekonomik Krizi

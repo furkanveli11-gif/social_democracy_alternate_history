@@ -1,7 +1,7 @@
 title: Şubat 2001 Ekonomik Krizi
+new-page: true
 tags: event
-view-if: year = 2001 and month = 2 and kriz_2001_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 24014 and kriz_2001_oldu = 0
 on-arrival: {!
 Q.kriz_2001_oldu = 1;
 Q.enflasyon += 25;

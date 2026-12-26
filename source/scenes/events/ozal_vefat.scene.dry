@@ -1,7 +1,7 @@
 title: Turgut Özal'ın Vefatı ve Çankaya Seçimi
+new-page: true
 tags: event
-view-if: year = 1993 and month = 4 and ozal_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 23920 and ozal_oldu = 0
 on-arrival: ozal_oldu = 1
 
 = Turgut Özal'ın Vefatı (17 Nisan 1993)

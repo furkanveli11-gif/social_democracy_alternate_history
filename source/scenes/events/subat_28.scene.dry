@@ -2,7 +2,7 @@ title: 28 Şubat
 subtitle: Millî Güvenlik Kurulu toplandı.
 new-page: true
 tags: event
-view-if: year = 1997 and month >= 2 and susurluk_oldu = 1 and subat_oldu = 0
+view-if: refahyol = 1 and year * 12 + month >= 23966 and susurluk_oldu = 1 and subat_oldu = 0
 
 = 28 Şubat 1997
 

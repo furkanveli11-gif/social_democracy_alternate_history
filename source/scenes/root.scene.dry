@@ -61,62 +61,33 @@ Enflasyon %66 seviyesinde, bütçe açık veriyor ve kamuoyu istikrarlı bir hü
 - @main: Devam et
 
 @main
+on-arrival: {!
+// Sıradaki zorunlu olayı bul; yoksa kart masasına dön
+var t = Q.year * 12 + Q.month;
+Q.iktidarda = (Q.hukumet && Q.hukumet.indexOf('DYP') !== -1 && Q.hukumet.indexOf('muhalefet') === -1) ? 1 : 0;
+var s = 0;
+if (!Q.koalisyon_kuruldu) s = 1;
+else if (!Q.ozal_oldu && t >= 23920) s = 2;
+else if (!Q.kriz_oldu && t >= 23932) s = 3;
+else if (!Q.gb_oldu && t >= 23943) s = 4;
+else if (!Q.secim_oldu && t >= 23952) s = 5;
+else if (Q.secim_oldu && !Q.yeni_hukumet) s = 6;
+else if (Q.refahyol && !Q.susurluk_oldu && t >= 23963) s = 7;
+else if (Q.refahyol && Q.susurluk_oldu && !Q.subat_oldu && t >= 23966) s = 8;
+else if (!Q.secim_1999_oldu && t >= 23992) s = 9;
+else if (!Q.deprem_oldu && t >= 23996) s = 10;
+else if (!Q.kriz_2001_oldu && t >= 24014) s = 11;
+else if (!Q.final_oldu && t >= 24035) s = 12;
+else if (Q.final_oldu) s = 13;
+Q.sira = s;
+Q.deckDescription = 'Desteler: kart çekmek için birine tıkla.';
+Q.handDescription = 'Elin: oynamak için bir karta tıkla.';
+Q.pinnedCardsDescription = (Q.danisman_bekleme > 0) ? 'Danışmanlar: ' + Q.danisman_bekleme + ' ay sonra hazır.' : 'Danışmanlar: hazır.';
+!}
+go-to: koalisyon_1991 if sira = 1; ozal_vefat if sira = 2; nisan_1994 if sira = 3; gumruk_birligi if sira = 4; secim_1995 if sira = 5; pazarlik_1996 if sira = 6; susurluk if sira = 7; subat_28 if sira = 8; secim_1999 if sira = 9; marmara_depremi if sira = 10; kriz_2001 if sira = 11; final_2002 if sira = 12; bitis if sira = 13; masa if sira = 0
+
+@bitis
+title: Son
 new-page: true
 
-<div class="brifing-baslik">
-  <div class="brifing-tarih">ANKARA BRİFİNGİ — [+ month +]/[+ year +]</div>
-  <div class="brifing-rozet">Hükümet: [+ hukumet +]</div>
-</div>
-
-<div class="gosterge-grid">
-  <div class="gosterge-kart [? if enflasyon >= 80 : kritik ?]">
-    <div class="gosterge-etiket">Enflasyon</div>
-    <div class="gosterge-deger">%[+ enflasyon +]</div>
-  </div>
-  <div class="gosterge-kart [? if butce <= 30 : kritik ?]">
-    <div class="gosterge-etiket">Bütçe</div>
-    <div class="gosterge-deger">[+ butce +]</div>
-  </div>
-  <div class="gosterge-kart [? if ordu_iliskisi <= 35 : kritik ?]">
-    <div class="gosterge-etiket">Ordu İlişkisi</div>
-    <div class="gosterge-deger">[+ ordu_iliskisi +]</div>
-  </div>
-  <div class="gosterge-kart [? if huzur <= 35 : kritik ?]">
-    <div class="gosterge-etiket">Huzur</div>
-    <div class="gosterge-deger">[+ huzur +]</div>
-  </div>
-</div>
-
-<div class="danisman-kutu"><div class="danisman-kutu-baslik"><span>Danışmanlar (Tıklayarak seç)</span><span>[? if danisman_bekleme = 0 : <span class="danisman-durum-hazir">Hazır</span> ?][? if danisman_bekleme > 0 : <span class="danisman-durum-bekle">[+ danisman_bekleme +] ay sonra hazır</span> ?]</span></div><div class="danisman-grid"><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')"><img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" /><div class="danisman-isim">H. Cindoruk</div><div class="danisman-rol">Meclis</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')"><img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" /><div class="danisman-isim">İ. Sezgin</div><div class="danisman-rol">Güvenlik</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')"><img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" /><div class="danisman-isim">E. Pakdemirli</div><div class="danisman-rol">Ekonomi</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')"><img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" /><div class="danisman-isim">N. Cevheri</div><div class="danisman-rol">Teşkilat</div></div></div></div>[? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]</span></div><div class="danisman-grid"><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')"><img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" /><div class="danisman-isim">H. Cindoruk</div><div class="danisman-rol">Meclis</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')"><img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" /><div class="danisman-isim">İ. Sezgin</div><div class="danisman-rol">Güvenlik</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')"><img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" /><div class="danisman-isim">E. Pakdemirli</div><div class="danisman-rol">Ekonomi</div></div><div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')"><img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" /><div class="danisman-isim">N. Cevheri</div><div class="danisman-rol">Teşkilat</div></div></div></div> ?][? if danisman_bekleme > 0 : [+ danisman_bekleme +] ay sonra hazır ?]</span>
-  </div>
-  <div class="danisman-grid">
-    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_CINDORUK__')">
-      <img src="img/danismanlar/cindoruk.jpg" onerror="this.src='img/danismanlar/cindoruk.svg'" />
-      <div class="danisman-isim">H. Cindoruk</div>
-      <div class="danisman-rol">Meclis & Uzlaşma</div>
-    </div>
-    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_SEZGIN__')">
-      <img src="img/danismanlar/sezgin.jpg" onerror="this.src='img/danismanlar/sezgin.svg'" />
-      <div class="danisman-isim">İ. Sezgin</div>
-      <div class="danisman-rol">Devlet & Güvenlik</div>
-    </div>
-    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_PAKDEMIRLI__')">
-      <img src="img/danismanlar/pakdemirli.jpg" onerror="this.src='img/danismanlar/pakdemirli.svg'" />
-      <div class="danisman-isim">E. Pakdemirli</div>
-      <div class="danisman-rol">Ekonomi & Maliye</div>
-    </div>
-    <div class="danisman-kart" onclick="danismanAc('__DANISMAN_CEVHERI__')">
-      <img src="img/danismanlar/cevheri.jpg" onerror="this.src='img/danismanlar/cevheri.svg'" />
-      <div class="danisman-isim">N. Cevheri</div>
-      <div class="danisman-rol">Teşkilat & Anadolu</div>
-    </div>
-  </div>
-</div>
-?]
-
-- #event
-- @aylik.menu: Aylık Siyasi Karar (1 ay ilerler)
-- @danismanlar.cindoruk_menu: __DANISMAN_CINDORUK__
-- @danismanlar.sezgin_menu: __DANISMAN_SEZGIN__
-- @danismanlar.pakdemirli_menu: __DANISMAN_PAKDEMIRLI__
-- @danismanlar.cevheri_menu: __DANISMAN_CEVHERI__
+Oyun sona erdi. Yeni bir oyun için Kaydet/Yükle menüsünü kullan ya da sayfayı yenile.

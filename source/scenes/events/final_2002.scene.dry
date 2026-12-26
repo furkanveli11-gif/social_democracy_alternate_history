@@ -1,7 +1,7 @@
 title: 3 Kasım 2002 Genel Seçimi (Final)
+new-page: true
 tags: event
-view-if: year = 2002 and month = 11 and final_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 24035 and final_oldu = 0
 on-arrival: {!
 Q.final_oldu = 1;
 var partiler = ['dyp', 'anap', 'shp', 'rp', 'dsp', 'mhp'];

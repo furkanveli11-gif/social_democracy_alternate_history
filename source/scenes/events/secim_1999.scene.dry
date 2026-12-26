@@ -1,7 +1,7 @@
 title: 18 Nisan 1999 Genel Seçimi
+new-page: true
 tags: event
-view-if: year = 1999 and month = 4 and secim_1999_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 23992 and secim_1999_oldu = 0
 on-arrival: {!
 Q.secim_1999_oldu = 1;
 Q.hukumet = "DSP-MHP-ANAP";

@@ -1,7 +1,7 @@
 title: 24 Aralık 1995 Genel Seçimi
+new-page: true
 tags: event
-view-if: year = 1995 and month = 12 and secim_oldu = 0
-max-visits: 1
+view-if: year * 12 + month >= 23952 and secim_oldu = 0
 on-arrival: {!
 Q.secim_oldu = 1;
 Q.hukumet = "seçim sonrası, henüz yok";

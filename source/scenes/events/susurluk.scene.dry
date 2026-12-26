@@ -2,7 +2,7 @@ title: Susurluk kazası
 subtitle: Devlet, siyaset ve suç dünyası aynı arabada.
 new-page: true
 tags: event
-view-if: year = 1996 and month >= 11 and yeni_hukumet = 1 and susurluk_oldu = 0
+view-if: refahyol = 1 and year * 12 + month >= 23963 and yeni_hukumet = 1 and susurluk_oldu = 0
 
 = Kasım 1996
 

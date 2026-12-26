@@ -1,0 +1,148 @@
+title: Kartlar
+
+@maliye
+title: Bütçe
+new-page: true
+is-card: true
+tags: k_ekonomi
+card-image: img/kart/maliye.svg
+view-if: s_maliye <= year * 12 + month
+
+= Bütçe
+
+Hazine açıkların büyüdüğü uyarısını yapıyor; sendikalar zam istiyor.
+
+- @maliye0: Kamu harcamalarını kıs (+Bütçe, -Enflasyon, -İşçi)
+- @maliye1: İşçi ve memura ek zam ver (+İşçi, +Huzur, -Bütçe)
+
+@maliye0
+on-arrival: butce += 4; enflasyon -= 3; isci_dyp -= 2; s_maliye = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@maliye1
+on-arrival: isci_dyp += 4; huzur += 3; butce -= 4; s_maliye = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@tarim
+title: Tarım
+new-page: true
+is-card: true
+tags: k_ekonomi
+card-image: img/kart/tarim.svg
+view-if: s_tarim <= year * 12 + month
+
+= Tarım
+
+Çiftçiler taban fiyat ve mazot desteği bekliyor.
+
+- @tarim0: Taban fiyatları yükselt (+Kırsal, -Bütçe)
+- @tarim1: Bütçeyi koru, fiyatları sınırlı artır (+Bütçe, -Kırsal)
+
+@tarim0
+on-arrival: kirsal_dyp += 4; muhafazakar_dyp += 2; butce -= 4; s_tarim = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@tarim1
+on-arrival: butce += 3; kirsal_dyp -= 2; s_tarim = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@mgk
+title: Güvenlik
+new-page: true
+is-card: true
+tags: k_devlet
+card-image: img/kart/mgk.svg
+view-if: s_mgk <= year * 12 + month
+
+= Güvenlik
+
+MGK öncesinde güvenlik politikası masada.
+
+- @mgk0: Genelkurmayla uyumu artır (+Ordu, +Milliyetçi)
+- @mgk1: Sivil siyaset ve diyalog vurgusu yap (+Kentli, +Kürt, -Ordu)
+
+@mgk0
+on-arrival: ordu_iliskisi += 4; milliyetci_dyp += 3; s_mgk = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@mgk1
+on-arrival: kentli_dyp += 2; kurt_dyp += 3; ordu_iliskisi -= 3; s_mgk = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@medya
+title: Koalisyon
+new-page: true
+is-card: true
+tags: k_devlet
+card-image: img/kart/medya.svg
+view-if: s_medya <= year * 12 + month
+
+= Koalisyon
+
+Gazeteler koalisyon içi çatlakları manşete taşıyor.
+
+- @medya0: Ortakla basın toplantısı düzenle (+Huzur, +Kentli)
+- @medya1: DYP çizgisini sertçe vurgula (+Muhafazakar, -Huzur)
+
+@medya0
+on-arrival: huzur += 3; kentli_dyp += 2; koalisyon_uyumu += 4; s_medya = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@medya1
+on-arrival: milliyetci_dyp += 3; muhafazakar_dyp += 3; huzur -= 3; koalisyon_uyumu -= 5; s_medya = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@kursu
+title: Kürsü
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/kursu.svg
+view-if: s_kursu <= year * 12 + month
+
+= Kürsü
+
+Parti grubu toplanıyor.
+
+- @kursu0: Sert bir konuşma yap (+Kırsal, +Milliyetçi, -Huzur)
+- @kursu1: Birlik ve istikrar çağrısı yap (+Kentli, +Huzur)
+
+@kursu0
+on-arrival: kirsal_dyp += 3; milliyetci_dyp += 3; huzur -= 3; s_kursu = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@kursu1
+on-arrival: kentli_dyp += 3; huzur += 3; s_kursu = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@teskilat
+title: Teşkilat
+new-page: true
+is-card: true
+tags: k_parti
+card-image: img/kart/teskilat.svg
+view-if: s_teskilat <= year * 12 + month
+
+= Teşkilat
+
+İl teşkilatları genel merkezden hareket bekliyor.
+
+- @teskilat0: Anadolu turuna çık (+Kırsal, +Muhafazakar)
+- @teskilat1: Kentlerde program toplantıları yap (+Kentli, +İşçi)
+
+@teskilat0
+on-arrival: kirsal_dyp += 3; muhafazakar_dyp += 2; s_teskilat = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@teskilat1
+on-arrival: kentli_dyp += 3; isci_dyp += 2; s_teskilat = year * 12 + month + 3; ilerle_adim = 1
+go-to: aylik.ay_ilerlet
+
+@sakin
+title: Sakin dönem
+subtitle: Üç ay ilerle; bir gelişme olursa dur.
+is-card: true
+tags: k_parti
+card-image: img/kart/takvim.svg
+on-arrival: ilerle_adim = 3
+go-to: aylik.ay_ilerlet
