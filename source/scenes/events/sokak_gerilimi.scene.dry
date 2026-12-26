@@ -1,0 +1,34 @@
+title: Sokaklarda Gerilim ve Grev Dalgası
+new-page: true
+tags: event
+max-visits: 1
+view-if: year >= 1992 and huzur <= 25
+
+= Sokaklarda Gerilim ve Grev Dalgası
+
+Büyük şehirlerde art arda gelen işçi eylemleri, memur mitingleri ve esnaf protestoları gündemi kilitledi. Muhalefet meydanlarda erken seçim çağrısı yapıyor.
+
+- @sosyal_paket: Sendikalarla masaya otur, ek zam ve sosyal destek açıkla
+- @guvenlik: Sert güvenlik önlemleri al, grevleri ertele
+- @diyalog: Sivil toplum ve meslek örgütleriyle ulusal uzlaşma zirvesi topla
+
+@sosyal_paket
+on-arrival: huzur += 18; butce -= 12; kentli_dyp += 5; kirsal_dyp += 4
+
+Açıklanan destek paketi meydanları sakinleştirdi ve hükümete nefes aldırdı, ancak Hazine'ye ağır bir fatura çıkardı.
+
+- @root.main: Devam et
+
+@guvenlik
+on-arrival: huzur -= 6; ordu_iliskisi += 8; milliyetci_dyp += 4; kentli_dyp -= 8
+
+Bakanlar Kurulu kararıyla kritik grevler ertelendi. Devlet otoritesi korundu ama büyük şehirlerdeki tepki daha da derinleşti.
+
+- @root.main: Devam et
+
+@diyalog
+on-arrival: huzur += 10; koalisyon_uyumu += 6; butce -= 4
+
+Uzun görüşmelerin ardından tansiyon kısmen düştü. Sorunlar tamamen bitmese de erken seçim baskısı şimdilik savuşturuldu.
+
+- @root.main: Devam et

@@ -1,0 +1,34 @@
+title: Hazine Nakit Krizi
+new-page: true
+tags: event
+max-visits: 1
+view-if: year >= 1992 and butce <= 20
+
+= Hazine Nakit Krizi
+
+Hazine'nin kasası alarm veriyor. Kamu maaşlarını ve yaklaşan iç borç taksitlerini ödemekte zorlanılıyor; piyasalar acil bir adım bekliyor.
+
+- @imf_acil: IMF ile acil stand-by ve kemer sıkma anlaşması yap
+- @kesinti: Kamu yatırımlarını dondur, KİT zamlarına git
+- @emisyon: Merkez Bankası kaynaklarına yüklenip piyasayı rahatlat
+
+@imf_acil
+on-arrival: butce += 22; kentli_dyp -= 6; kirsal_dyp -= 6; huzur -= 8
+
+Dış kaynak girişiyle Hazine nefes aldı, ancak ağır kemer sıkma şartları halkın alım gücünü sert biçimde vurdu.
+
+- @root.main: Devam et
+
+@kesinti
+on-arrival: butce += 14; huzur -= 6; koalisyon_uyumu -= 6
+
+Akaryakıt ve temel kamu hizmetlerine yapılan zamlar bütçeyi bir nebze toparladı ama koalisyon içinde çatlaklar büyüdü.
+
+- @root.main: Devam et
+
+@emisyon
+on-arrival: butce += 8; huzur += 4; kentli_dyp -= 8; ordu_iliskisi -= 4
+
+Maaşlar zamanında ödendi, kısa vadede sokak sakinleşti. Ancak hızla artan fiyatlar orta sınıfın tepkisini çekiyor.
+
+- @root.main: Devam et

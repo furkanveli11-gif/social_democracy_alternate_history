@@ -1,0 +1,36 @@
+title: MGK'dan Sert Uyarı
+new-page: true
+tags: event
+max-visits: 1
+view-if: year >= 1992 and ordu_iliskisi <= 30
+
+= MGK'dan Sert Uyarı
+
+Çankaya'da saatler süren Milli Güvenlik Kurulu toplantısının ardından alışılmadık derecede sert bir bildiri yayımlandı. Askeri kanat, hükümetin son dönemdeki adımlarından duyduğu rahatsızlığı açıkça dile getirdi.
+
+Ankara kulislerinde "hükümetin ömrü kısalıyor" yorumları yapılırken bir karar vermen gerekiyor.
+
+- @geri_adim: MGK tavsiyelerini kabul et, gerilimi düşür
+- @pazarlik: Genelkurmay ile kapalı kapılar ardında orta yol ara
+- @direnis: "Sivil irade esastır" diyerek bildiriye sert çık
+
+@geri_adim
+on-arrival: ordu_iliskisi += 18; muhafazakar_dyp -= 8; huzur += 4
+
+Hükümet MGK kararlarını uygulamaya koyacağını açıkladı. Kışladaki tansiyon düştü ama parti tabanında ciddi bir hayal kırıklığı oluştu.
+
+- @root.main: Devam et
+
+@pazarlik
+on-arrival: ordu_iliskisi += 10; butce -= 6; koalisyon_uyumu -= 5
+
+Savunma bütçesinde yapılan düzenlemeler ve perde arkasındaki görüşmelerle kriz şimdilik ertelendi. Koalisyon ortağın bu tavizden pek memnun değil.
+
+- @root.main: Devam et
+
+@direnis
+on-arrival: ordu_iliskisi -= 10; muhafazakar_dyp += 7; kentli_dyp -= 5; huzur -= 8
+
+Meclis kürsüsünden yapılan sert konuşma tabanda alkış aldı ancak Ankara'da siyaset-asker gerilimi tehlikeli bir eşiğe tırmandı.
+
+- @root.main: Devam et
